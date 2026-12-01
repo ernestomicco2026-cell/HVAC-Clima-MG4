@@ -1,9 +1,9 @@
 {
   "MG4Clima": {
-    "version": "1.4.7",
-    "apk": "releases/MG4Clima-1.4.7.apk",
-    "size": 539553,
-    "sha256": "88b8b93fb40f446d7033274963507b04976a0abc139cd48c5cf7a2a567b13249",
-    "notes": "Invio dei log più sicuro (tramite server ponte); chiudendo MG4 Clima si torna all'app da cui l'hai aperta (anche al launcher MG4 non predefinito); con la guida a destra chiede una volta se invertire anche i sedili; log della tendina più preciso."
+    "version": "1.4.8",
+    "apk": "releases/MG4Clima-1.4.8.apk",
+    "size": 543649,
+    "sha256": "719b29828e6540d846f60ae786e4dcf4786cdf323bf90eb5bcaa0833f358eb10",
+    "notes": "Frecce della temperatura colorate (alzare arancione, abbassare blu), come nel launcher; i pulsanti si illuminano al tocco e si spengono piano, anche col joystick."
   }
 }

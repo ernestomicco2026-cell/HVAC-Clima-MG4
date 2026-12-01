@@ -100,6 +100,7 @@ final class Pannello {
         v.setDashStyle(Store.dashStyle(g));
         v.setDefrostTiles(Store.defrostTiles(g));
         v.setShowLabels(Store.showLabels(g));
+        v.setColoredArrows(Store.coloredArrows(g));   // 1.4.8
         v.theme();
         v.setBackgroundColor(v.BG);
         HvacClient.State s = ClimaGuard.lastState;

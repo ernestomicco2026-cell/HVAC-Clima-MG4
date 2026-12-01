@@ -181,6 +181,8 @@
     <string name="s_quick" formatted="false">Abertura rápida</string>
     <string name="s_quick_sub" formatted="false">Cobre logo a app de climatização original com um ecrã já pronto enquanto o MG4 Clima abre</string>
     <string name="s_labels" formatted="false">Mostrar textos nos botões</string>
+    <string name="s_arrows" formatted="false">Setas da temperatura coloridas</string>
+    <string name="s_arrows_sub" formatted="false">Seta para subir em laranja (quente), para descer em azul (frio)</string>
     <string name="s_labels_sub" formatted="false">Desligado: só ícones maiores, como no ecrã inicial do launcher</string>
     <string name="k_factory" formatted="false">de fábrica</string>
     <string name="k_left_try" formatted="false">Testa se envia códigos próprios (normalmente não)</string>

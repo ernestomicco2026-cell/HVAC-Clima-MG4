@@ -181,6 +181,8 @@
     <string name="s_quick" formatted="false">Hızlı açılış</string>
     <string name="s_quick_sub" formatted="false">MG4 Klima açılırken orijinal klima uygulamasını hazır bir ekranla hemen kapatır</string>
     <string name="s_labels" formatted="false">Düğmelerde yazıları göster</string>
+    <string name="s_arrows" formatted="false">Renkli sıcaklık okları</string>
+    <string name="s_arrows_sub" formatted="false">Artırma oku turuncu (sıcak), azaltma oku mavi (soğuk)</string>
     <string name="s_labels_sub" formatted="false">Kapalı: launcher ana ekranındaki gibi yalnızca daha büyük simgeler</string>
     <string name="k_factory" formatted="false">fabrika</string>
     <string name="k_left_try" formatted="false">Kendi kodlarını gönderip göndermediğini dene (genelde hayır)</string>

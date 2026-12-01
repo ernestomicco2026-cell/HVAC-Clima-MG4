@@ -181,6 +181,8 @@
     <string name="s_quick" formatted="false">Quick opening</string>
     <string name="s_quick_sub" formatted="false">Instantly covers the original climate app with a ready screen while MG4 Climate opens</string>
     <string name="s_labels" formatted="false">Show labels on buttons</string>
+    <string name="s_arrows" formatted="false">Coloured temperature arrows</string>
+    <string name="s_arrows_sub" formatted="false">Arrow to raise in orange (warm), to lower in blue (cool)</string>
     <string name="s_labels_sub" formatted="false">Off: larger icons only, like the launcher home</string>
     <string name="k_factory" formatted="false">factory</string>
     <string name="k_left_try" formatted="false">Check whether it sends its own codes (usually not)</string>

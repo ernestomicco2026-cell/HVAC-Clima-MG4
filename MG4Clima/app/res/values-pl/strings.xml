@@ -181,6 +181,8 @@
     <string name="s_quick" formatted="false">Szybkie otwieranie</string>
     <string name="s_quick_sub" formatted="false">Od razu zakrywa oryginalną aplikację klimatyzacji gotowym ekranem, gdy otwiera się MG4 Klimatyzacja</string>
     <string name="s_labels" formatted="false">Pokaż napisy na przyciskach</string>
+    <string name="s_arrows" formatted="false">Kolorowe strzałki temperatury</string>
+    <string name="s_arrows_sub" formatted="false">Strzałka w górę pomarańczowa (ciepło), w dół niebieska (zimno)</string>
     <string name="s_labels_sub" formatted="false">Wyłączone: tylko większe ikony, jak na ekranie głównym launchera</string>
     <string name="k_factory" formatted="false">fabryczne</string>
     <string name="k_left_try" formatted="false">Sprawdź, czy wysyła własne kody (zwykle nie)</string>

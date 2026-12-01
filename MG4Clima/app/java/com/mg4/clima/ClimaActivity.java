@@ -52,6 +52,7 @@ public final class ClimaActivity extends Activity {
         view.setDashStyle(Store.dashStyle(this));
         view.setDefrostTiles(Store.defrostTiles(this));
         view.setShowLabels(Store.showLabels(this));
+        view.setColoredArrows(Store.coloredArrows(this));   // 1.4.8
         view.setListener(this::onTap);
         root = new FrameLayout(this);
         root.addView(view);
@@ -413,6 +414,12 @@ public final class ClimaActivity extends Activity {
                     Store.setAnimatedAir(this, v);
                     view.setAnimated(v);
                     Store.event(this, "aria animata " + (v ? "accesa" : "spenta"));
+                }), false);
+        s.row(c0, L.s(R.string.s_arrows), L.s(R.string.s_arrows_sub),   // 1.4.8 (issue #17)
+                s.toggle(Store.coloredArrows(this), v -> {
+                    Store.setColoredArrows(this, v);
+                    view.setColoredArrows(v);
+                    Store.event(this, "frecce della temperatura " + (v ? "colorate" : "senza colore"));
                 }), false);
         s.row(c0, L.s(R.string.s_labels), L.s(R.string.s_labels_sub),
                 s.toggle(Store.showLabels(this), v -> {
@@ -877,15 +884,20 @@ public final class ClimaActivity extends Activity {
             keyTest();
             return;
         }
-        if (sheet != null && sheet.showing()) return;   // impostazioni aperte: i tasti non comandano il clima
+        if (sheet != null && sheet.showing()) {   // impostazioni aperte: i tasti non comandano il clima
+            view.joyRelease();   // 1.4.8: niente bagliore rimasto acceso sotto le impostazioni
+            return;
+        }
         if (Store.joystick(this) == Store.JOY_OFF) return;
         String action = Joystick.actionOf(this, Store.JOY_RIGHT, code);
         if (action == null) action = Joystick.actionOf(this, Store.JOY_LEFT, code);
         if (action == null) return;
         if (!down) {
             stopRepeat();
+            view.joyRelease();   // 1.4.8 (issue #19): il bagliore si spegne piano al rilascio (il "lampo")
             return;
         }
+        view.joyPress(flashId(action));   // 1.4.8: bagliore acceso sul pulsante finché il tasto è premuto
         if (lp && repeatAction != null) return;   // già in ripetizione col nostro timer
         // 1.4.0: si aspetta un attimo il tasto rigirato dalla SystemUI: se il joystick è nella modalità clima dell'auto
         // (tasto ★) il clima lo comanda già l'auto, MG4 Clima non manda niente (niente doppi comandi)
@@ -903,8 +915,7 @@ public final class ClimaActivity extends Activity {
                     carModeLogged = true;
                     Store.event(this, "joystick in modalità clima dell'auto (tasto ★): comandi lasciati all'auto, MG4 Clima mostra solo lo stato");
                 }
-                view.flash(flashId(act));
-                return;
+                return;   // 1.4.8: il bagliore è già sul pulsante (joyPress)
             }
             joyAction(code, act, false);
             // ripetizione solo se il tasto è ancora premuto (un tocco breve è già stato rilasciato)
@@ -1003,7 +1014,6 @@ public final class ClimaActivity extends Activity {
         if (!s.connected) esito = "servizio clima non collegato";
         else if (!s.usable()) esito = "auto non accesa";
         if (!repeat || !"inviato".equals(esito)) Store.event(this, "joystick: codice " + code + " → " + what + " → " + esito);
-        view.flash("auto".equals(id) ? "accensione" : id);
         if ("inviato".equals(esito)) command(id);
         else if (repeat) stopRepeat();
     }
@@ -1158,6 +1168,7 @@ public final class ClimaActivity extends Activity {
         Tema.listener = null;
         h.removeCallbacks(autoCloseR);
         ClimaGuard.keyListener(null);   // i tasti tornano subito alle altre app (un tasto già premuto finisce da noi)
+        if (view != null) view.joyRelease();   // 1.4.8: il rilascio potrebbe non arrivare più
         shadeBlock(false);
         ClimaGuard.edges(this, 0);
         joy.unregister();

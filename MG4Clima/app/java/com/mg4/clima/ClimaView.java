@@ -102,6 +102,14 @@ public final class ClimaView extends View {
     /** 1.4.0: scritte sotto le icone (spente = solo icone più grandi, come nella home del launcher). */
     private boolean labels = true;
 
+    /** 1.4.8 (issue #17): frecce della temperatura colorate (▲ caldo, ▼ freddo), come nel launcher. */
+    private boolean coloredArrows = true;
+
+    public void setColoredArrows(boolean on) {
+        coloredArrows = on;
+        invalidate();
+    }
+
     public void setShowLabels(boolean on) {
         labels = on;
         invalidate();
@@ -310,6 +318,7 @@ public final class ClimaView extends View {
      * in entrambi i temi.
      */
     public void theme() {
+        glows.clear();   // 1.4.8: il colore del bagliore cambia tra giorno e notte
         // lo stile realistico è una foto scura: resta sempre con la palette notte (1.3.0)
         day = style != Store.STYLE_PHOTO && Tema.isDay(getContext());
         if (day) {
@@ -421,7 +430,7 @@ public final class ClimaView extends View {
 
         // ---- tasti in basso
         drawTiles(c, usable, on, dir);
-        drawFlash(c);
+        drawGlows(c);   // 1.4.8: bagliore al tocco / joystick sopra i pulsanti
         c.restore();
         // aria animata: prossimo fotogramma tra 40 ms se c'è aria che esce o se il colore sta ancora cambiando
         if (animated && (on && (dir[0] || dir[1] || dir[2]) || Math.abs(warmth - (warm ? 1f : 0f)) > .001f || colorMoving)) postInvalidateDelayed(40);
@@ -766,8 +775,9 @@ public final class ClimaView extends View {
         tile(c, cx0, y, 380, 118, 24, CHIP);
         // 1.4.6 (issue #14): frecce giù/su come il joystick e il pannello originale, sempre ai lati del numero:
         // ▼ a sinistra abbassa, ▲ a destra alza (metà sinistra / metà destra del riquadro, come prima)
-        icon(c, R.drawable.ic_down, cx0 + 26, y + 39, 40, 40, usable ? TEXT : SUB);
-        icon(c, R.drawable.ic_up, cx0 + 380 - 66, y + 39, 40, 40, usable ? TEXT : SUB);
+        // 1.4.8 (issue #17): con "Frecce colorate" (di serie) ▼ in freddo e ▲ in caldo, come nel launcher
+        icon(c, R.drawable.ic_down, cx0 + 26, y + 39, 40, 40, !usable ? SUB : coloredArrows ? FREDDO : TEXT);
+        icon(c, R.drawable.ic_up, cx0 + 380 - 66, y + 39, 40, 40, !usable ? SUB : coloredArrows ? HEAT : TEXT);
         hit("temp-", cx0, y, 190, 118);
         hit("temp+", cx0 + 190, y, 190, 118);
         String t = st.temp < 0 ? "–" : st.temp <= st.tempMin ? "LO" : st.temp >= st.tempMax ? "HI" : String.valueOf(st.temp);
@@ -909,42 +919,155 @@ public final class ClimaView extends View {
         return loop == 0 ? R.drawable.clima_ricircolo_interno : loop == 2 ? R.drawable.clima_ricircolo_auto : R.drawable.clima_aria_esterna;
     }
 
-    // ---- 1.3.3: riscontro dei comandi dal joystick del volante: bordo luminoso sul tasto per mezzo secondo
+    // ---- 1.4.8 (issue #19): bagliore al tocco e col joystick, come nella home del launcher -----------------------
+    // È lo stesso RippleDrawable del launcher (Ui.pressable): colore 0x22000000 di giorno, 0x33FFFFFF di notte, e le
+    // durate di Android. Al tocco si accende dal punto toccato e si spegne piano al rilascio. Col joystick resta acceso
+    // sul pulsante finché il tasto è premuto e si spegne piano al rilascio (il "lampo" del clic).
+    // Prende il posto del contorno di mezzo secondo delle versioni 1.3.3–1.4.7.
 
-    private String flashId;
-    private long flashUntil;
+    private static final int[] PRESSED = {android.R.attr.state_enabled, android.R.attr.state_pressed};
+    private static final int[] RELEASED = {android.R.attr.state_enabled};
+    /** Bagliori per id del pulsante, creati alla prima pressione (coordinate del disegno). */
+    private final java.util.Map<String, android.graphics.drawable.RippleDrawable> glows = new java.util.HashMap<>();
+    private String touchId, joyId;
 
-    /** Evidenzia il tasto con quell'id (es. "temp+", "fan-", "accensione") come riscontro di un comando dal volante. */
-    public void flash(String id) {
-        flashId = id;
-        flashUntil = android.os.SystemClock.uptimeMillis() + 550;
-        invalidate();
-        postInvalidateDelayed(600);
+    private android.graphics.drawable.RippleDrawable glow(String id) {
+        android.graphics.drawable.RippleDrawable d = glows.get(id);
+        if (d != null) return d;
+        RectF b = hitRect(id);
+        if (b == null) return null;
+        android.graphics.drawable.GradientDrawable mask = new android.graphics.drawable.GradientDrawable();
+        mask.setColor(0xFFFFFFFF);
+        if ("accensione".equals(id)) mask.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        else mask.setCornerRadius(half(id) ? 18 : 22);
+        d = new android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(day ? 0x22000000 : 0x33FFFFFF), null, mask);
+        place(id, d, b);
+        d.setCallback(this);
+        glows.put(id, d);
+        return d;
     }
 
-    private void drawFlash(Canvas c) {
-        if (flashId == null) return;
-        if (android.os.SystemClock.uptimeMillis() > flashUntil) {
-            flashId = null;
-            return;
+    /** Metà di un riquadro (temperatura, ventola): il bagliore resta dentro, senza toccare il bordo. */
+    private static boolean half(String id) {
+        return id.startsWith("temp") || id.startsWith("fan");
+    }
+
+    private static void place(String id, Drawable d, RectF b) {
+        int in = half(id) ? 6 : 0;
+        d.setBounds(Math.round(b.left) + in, Math.round(b.top) + in, Math.round(b.right) - in, Math.round(b.bottom) - in);
+    }
+
+    private RectF hitRect(String id) {
+        for (Object[] h : hits) if (id.equals(h[0])) return (RectF) h[1];
+        return null;
+    }
+
+    private void press(String id, float x, float y) {
+        android.graphics.drawable.RippleDrawable d = glow(id);
+        if (d == null) return;
+        d.setHotspot(x, y);
+        d.setState(PRESSED);   // da rilasciato a premuto: parte un bagliore nuovo dal punto toccato
+        invalidate();
+    }
+
+    private void release(String id) {
+        android.graphics.drawable.RippleDrawable d = id == null ? null : glows.get(id);
+        if (d != null) d.setState(RELEASED);
+        invalidate();
+    }
+
+    /** Joystick: bagliore acceso sul pulsante (es. "temp+", "fan-", "accensione") finché non arriva joyRelease(). */
+    public void joyPress(String id) {
+        if (id.equals(joyId)) return;   // tasto tenuto premuto: resta acceso
+        if (joyId != null) release(joyId);
+        RectF b = hitRect(id);
+        if (b == null) return;
+        joyId = id;
+        press(id, b.centerX(), b.centerY());
+        removeCallbacks(joyTimeout);
+        postDelayed(joyTimeout, 15000);   // se il rilascio non arriva, si spegne lo stesso
+    }
+
+    /** Joystick: tasto rilasciato, il bagliore si spegne piano. */
+    public void joyRelease() {
+        removeCallbacks(joyTimeout);
+        String id = joyId;
+        joyId = null;
+        release(id);
+    }
+
+    private final Runnable joyTimeout = this::joyRelease;
+
+    /** Disegna i bagliori nella posizione di adesso (i pulsanti si spostano con guida a destra, sedili, scritte). */
+    private void drawGlows(Canvas c) {
+        for (java.util.Map.Entry<String, android.graphics.drawable.RippleDrawable> e : glows.entrySet()) {
+            RectF b = hitRect(e.getKey());
+            if (b == null) continue;   // pulsante non più mostrato
+            place(e.getKey(), e.getValue(), b);
+            e.getValue().draw(c);
         }
-        for (Object[] h : hits) {
-            if (!flashId.equals(h[0])) continue;
-            RectF b = (RectF) h[1];
-            stroke(TEXT, 5);
-            r.set(b.left + 4, b.top + 4, b.right - 4, b.bottom - 4);
-            c.drawRoundRect(r, 22, 22, p);
-        }
+    }
+
+    @Override
+    protected boolean verifyDrawable(Drawable who) {
+        return glows.containsValue(who) || super.verifyDrawable(who);
+    }
+
+    @Override
+    public void invalidateDrawable(Drawable who) {
+        if (glows.containsValue(who)) invalidate();
+        else super.invalidateDrawable(who);
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        removeCallbacks(joyTimeout);
+        joyId = null;
+        touchId = null;
+        for (android.graphics.drawable.RippleDrawable d : glows.values()) d.setCallback(null);
+        glows.clear();
+        super.onDetachedFromWindow();
     }
 
     // ======================================================================================== tocchi
 
     @Override
     public boolean onTouchEvent(MotionEvent e) {
-        if (e.getAction() == MotionEvent.ACTION_DOWN) return true;
-        if (e.getAction() != MotionEvent.ACTION_UP) return super.onTouchEvent(e);
+        int a = e.getActionMasked();
         float[] pt = {e.getX(), e.getY()};
         toDesign.mapPoints(pt);
+        if (a == MotionEvent.ACTION_DOWN) {   // 1.4.8: il pulsante si illumina dal punto toccato
+            touchId = null;
+            for (Object[] h : hits) {
+                if (((RectF) h[1]).contains(pt[0], pt[1])) {
+                    touchId = (String) h[0];
+                    press(touchId, pt[0], pt[1]);
+                    break;
+                }
+            }
+            return true;
+        }
+        if (a == MotionEvent.ACTION_MOVE) {   // dito uscito dal pulsante: il bagliore si spegne
+            if (touchId != null) {
+                RectF b = hitRect(touchId);
+                if (b == null || !b.contains(pt[0], pt[1])) {
+                    release(touchId);
+                    touchId = null;
+                }
+            }
+            return true;
+        }
+        if (a == MotionEvent.ACTION_CANCEL) {
+            release(touchId);
+            touchId = null;
+            return true;
+        }
+        if (a != MotionEvent.ACTION_UP) return super.onTouchEvent(e);
+        if (touchId != null) {
+            release(touchId);   // si spegne piano dopo il rilascio
+            touchId = null;
+        }
         for (Object[] h : hits) {
             if (((RectF) h[1]).contains(pt[0], pt[1])) {
                 if (listener != null) listener.onTap((String) h[0]);

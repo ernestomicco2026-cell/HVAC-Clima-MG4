@@ -181,6 +181,8 @@
     <string name="s_quick" formatted="false">Apertura rapida</string>
     <string name="s_quick_sub" formatted="false">Copre subito l\'app clima originale con una schermata già pronta, mentre MG4 Clima si apre</string>
     <string name="s_labels" formatted="false">Mostra le scritte sui pulsanti</string>
+    <string name="s_arrows" formatted="false">Frecce della temperatura colorate</string>
+    <string name="s_arrows_sub" formatted="false">Freccia per alzare in arancione (caldo), per abbassare in blu (freddo)</string>
     <string name="s_labels_sub" formatted="false">Spento: solo icone più grandi, come nella home del launcher</string>
     <string name="k_factory" formatted="false">di fabbrica</string>
     <string name="k_left_try" formatted="false">Prova se manda codici suoi (di solito no)</string>

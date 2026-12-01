@@ -181,6 +181,8 @@
     <string name="s_quick" formatted="false">Schnelles Öffnen</string>
     <string name="s_quick_sub" formatted="false">Deckt die Original-Klima-App sofort mit einem fertigen Bildschirm ab, während MG4 Klima öffnet</string>
     <string name="s_labels" formatted="false">Beschriftung der Tasten zeigen</string>
+    <string name="s_arrows" formatted="false">Farbige Temperaturpfeile</string>
+    <string name="s_arrows_sub" formatted="false">Pfeil zum Erhöhen orange (warm), zum Senken blau (kalt)</string>
     <string name="s_labels_sub" formatted="false">Aus: nur größere Symbole, wie auf dem Launcher-Startbildschirm</string>
     <string name="k_factory" formatted="false">Werkseinstellung</string>
     <string name="k_left_try" formatted="false">Prüfen, ob er eigene Codes sendet (meist nicht)</string>

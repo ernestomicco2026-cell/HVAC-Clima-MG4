@@ -237,6 +237,8 @@ S = {
         "MG4 Klima açılırken orijinal klima uygulamasını hazır bir ekranla hemen kapatır",
         "Od razu zakrywa oryginalną aplikację klimatyzacji gotowym ekranem, gdy otwiera się MG4 Klimatyzacja"),
     "s_labels": ("Mostra le scritte sui pulsanti", "Show labels on buttons", "Mostrar textos en los botones", "Beschriftung der Tasten zeigen", "Mostrar textos nos botões", "Afficher les libellés des boutons", "Düğmelerde yazıları göster", "Pokaż napisy na przyciskach"),
+    "s_arrows": ("Frecce della temperatura colorate", "Coloured temperature arrows", "Flechas de temperatura en color", "Farbige Temperaturpfeile", "Setas da temperatura coloridas", "Flèches de température en couleur", "Renkli sıcaklık okları", "Kolorowe strzałki temperatury"),
+    "s_arrows_sub": ("Freccia per alzare in arancione (caldo), per abbassare in blu (freddo)", "Arrow to raise in orange (warm), to lower in blue (cool)", "Flecha para subir en naranja (calor), para bajar en azul (frío)", "Pfeil zum Erhöhen orange (warm), zum Senken blau (kalt)", "Seta para subir em laranja (quente), para descer em azul (frio)", "Flèche pour monter en orange (chaud), pour baisser en bleu (froid)", "Artırma oku turuncu (sıcak), azaltma oku mavi (soğuk)", "Strzałka w górę pomarańczowa (ciepło), w dół niebieska (zimno)"),
     "s_labels_sub": ("Spento: solo icone più grandi, come nella home del launcher", "Off: larger icons only, like the launcher home",
         "Apagado: solo iconos más grandes, como en el inicio del launcher", "Aus: nur größere Symbole, wie auf dem Launcher-Startbildschirm",
         "Desligado: só ícones maiores, como no ecrã inicial do launcher", "Désactivé : icônes plus grandes seules, comme sur l'accueil du launcher",

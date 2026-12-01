@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Clima-1.4.7.apk"><img alt="Scarica / Download 1.4.7" src="https://img.shields.io/badge/Scarica%20%2F%20Download-1.4.7-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Clima-1.4.8.apk"><img alt="Scarica / Download 1.4.8" src="https://img.shields.io/badge/Scarica%20%2F%20Download-1.4.8-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -213,7 +213,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/), poi scegli uno dei due me
 
 **Metodo 1 — Da chiavetta USB (senza computer).** Serve poter aprire un file manager sull'infotainment.
 
-1. Copia `MG4Clima-1.4.7.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Clima-1.4.8.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta, apri il file manager e tocca l'APK.
 3. Se Android dice che non può installare app da questa fonte: tocca **Impostazioni**, attiva **Consenti da questa
    fonte** e torna indietro.
@@ -223,7 +223,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/), poi scegli uno dei due me
 collegato all'auto. Il firmware MG può bloccare l'installazione normale delle app: l'opzione `-f` la permette.
 
 ```bash
-adb install -r -f MG4Clima-1.4.7.apk
+adb install -r -f MG4Clima-1.4.8.apk
 ```
 
 Poi apri il clima come al solito (tasto, barra o launcher): al primo avvio MG4 Clima si attiva da sola.
@@ -286,6 +286,10 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 1.4.8
+- **Frecce della temperatura colorate** (issue #17): la freccia per alzare è arancione (caldo), quella per abbassare è blu (freddo), come nel launcher. Si spengono in Impostazioni › Schermata › «Frecce della temperatura colorate» (accese di serie).
+- **Bagliore al tocco** (issue #19): toccando temperatura, ventola e gli altri pulsanti, il pulsante si illumina e si spegne piano, come nella home del launcher. Col joystick il pulsante resta illuminato finché tieni premuto e si spegne piano quando lasci (prima c'era un contorno).
 
 #### 1.4.7
 - Invio dei log più sicuro (tramite server ponte).
@@ -616,7 +620,7 @@ Download the APK from the [`releases/`](releases/) folder, then choose one of th
 
 **Method 1 — From a USB stick (no computer).** You need to be able to open a file manager on the infotainment.
 
-1. Copy `MG4Clima-1.4.7.apk` to a USB stick formatted as **FAT32** or **exFAT**.
+1. Copy `MG4Clima-1.4.8.apk` to a USB stick formatted as **FAT32** or **exFAT**.
 2. Insert the stick, open the file manager and tap the APK.
 3. If Android says it can't install apps from this source: tap **Settings**, enable **Allow from this source** and go back.
 4. Tap **Install**.
@@ -625,7 +629,7 @@ Download the APK from the [`releases/`](releases/) folder, then choose one of th
 connected to the car. The MG firmware may block normal app installation: the `-f` option allows it.
 
 ```bash
-adb install -r -f MG4Clima-1.4.7.apk
+adb install -r -f MG4Clima-1.4.8.apk
 ```
 
 Then open the climate as usual (button, bar or launcher): on first start MG4 Clima activates itself.
@@ -685,6 +689,10 @@ Even just **€2** is a precious help to keep developing and testing new version
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 1.4.8
+- **Coloured temperature arrows** (issue #17): the arrow to raise is orange (warm), the arrow to lower is blue (cool), like in the launcher. You can turn them off in Settings › Screen › "Coloured temperature arrows" (on by default).
+- **Glow on touch** (issue #19): touching temperature, fan and the other buttons makes the button light up and fade out slowly, like on the launcher home. With the joystick the button stays lit while you hold the key and fades out when you let go (before there was an outline).
 
 #### 1.4.7
 - Safer log upload (through a relay server).

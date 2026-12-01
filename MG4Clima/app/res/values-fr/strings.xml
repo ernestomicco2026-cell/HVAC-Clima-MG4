@@ -181,6 +181,8 @@
     <string name="s_quick" formatted="false">Ouverture rapide</string>
     <string name="s_quick_sub" formatted="false">Couvre aussitôt l\'appli climat d\'origine avec un écran déjà prêt pendant l\'ouverture de MG4 Climat</string>
     <string name="s_labels" formatted="false">Afficher les libellés des boutons</string>
+    <string name="s_arrows" formatted="false">Flèches de température en couleur</string>
+    <string name="s_arrows_sub" formatted="false">Flèche pour monter en orange (chaud), pour baisser en bleu (froid)</string>
     <string name="s_labels_sub" formatted="false">Désactivé : icônes plus grandes seules, comme sur l\'accueil du launcher</string>
     <string name="k_factory" formatted="false">d\'usine</string>
     <string name="k_left_try" formatted="false">Vérifie s\'il envoie ses propres codes (en général non)</string>

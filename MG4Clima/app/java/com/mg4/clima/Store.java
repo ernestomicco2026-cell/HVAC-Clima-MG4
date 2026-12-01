@@ -280,6 +280,15 @@ public final class Store {
         return sp(c).getString("joyEsclusivaDettaglio", "");
     }
 
+    /** 1.4.8 (issue #17): frecce della temperatura colorate (alzare = caldo, abbassare = freddo), accese di serie. */
+    public static boolean coloredArrows(Context c) {
+        return sp(c).getBoolean("frecceColorate", true);
+    }
+
+    public static void setColoredArrows(Context c, boolean on) {
+        sp(c).edit().putBoolean("frecceColorate", on).apply();
+    }
+
     /** 1.4.0: scritte sotto le icone dei pulsanti (accese di default); spente = solo icone più grandi. */
     public static boolean showLabels(Context c) {
         return sp(c).getBoolean("scritte", true);
@@ -545,7 +554,8 @@ public final class Store {
         sb.append("clima.chiusura = ").append(ritorno).append(" · chiusura automatica ")
                 .append(autoClose(c) == 0 ? "mai" : autoClose(c) + " s").append('\n');
         sb.append("clima.proiezione = ").append(ProjectionZone.stateText(c)).append('\n');
-        sb.append("scritte sui pulsanti: ").append(showLabels(c) ? "sì" : "no").append(" · finestra pronta: ")
+        sb.append("scritte sui pulsanti: ").append(showLabels(c) ? "sì" : "no")
+                .append(" · frecce colorate: ").append(coloredArrows(c) ? "sì" : "no").append(" · finestra pronta: ")
                 .append(quickCover(c) ? "sì" : "no").append('\n');
         sb.append("app clima originale: ").append(ClimaGuard.originalLine(c)).append('\n');
         if (!Model.saic(c)) sb.append("temperatura (verifica): ").append(CarAdapterBackend.limitsText()).append('\n');
