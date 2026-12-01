@@ -1,6 +1,6 @@
 # MG4 Clima — HVAC
 
-<p align="center"><img src="docs/notte-scritte.png" alt="MG4 Clima, tema notte (simulazione) · MG4 Clima, night theme (mock-up)" width="100%"></p>
+<p align="center"><img src="docs/hero.png" alt="MG4 Clima per l'infotainment MG4 SWI68, SWI69, SWI132 e SWI133, tema notte e giorno (simulazione) · MG4 Clima for the MG4 SWI68, SWI69, SWI132 and SWI133 infotainment, night and day theme (mock-up)" width="100%"></p>
 
 <p align="center">
 <b>Schermata del clima in stile Tesla per l'infotainment MG4: SWI68, SWI69, SWI132 e SWI133</b><br>
