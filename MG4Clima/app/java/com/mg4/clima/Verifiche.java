@@ -1,0 +1,88 @@
+package com.mg4.clima;
+
+import android.content.Context;
+
+/**
+ * 1.4.9: controlli automatici delle cose nuove o corrette di questa versione. Ogni controllo dà ✓ / ✗ / "non
+ * disponibile su questa auto" (o "non ancora provato"), che non conta come errore. Escono nella diagnostica e in
+ * ogni log inviato (righe "verifica.*"); i controlli legati a un fatto (tendina, AllGo, tema del pannello) scrivono
+ * anche una riga nel log quando il fatto succede.
+ */
+final class Verifiche {
+    static final String OK = "✓", KO = "✗", NA = "non disponibile";
+
+    private Verifiche() {
+    }
+
+    // ---- fatti registrati quando succedono -------------------------------------------------------------------------
+    private static volatile String tendina = NA + " (nessuna apertura dalla barra con la tendina originale)";
+    private static volatile String allgo = NA + " (Android Auto/CarPlay non si è ripreso lo schermo)";
+    private static volatile String temaPannello = NA + " (pannello sovrapposto non ancora mostrato)";
+
+    /** Tendina originale: cosa ha scritto il log e cosa c'era davvero sullo schermo 1,5 s dopo. */
+    static void tendina(Context c, String said, boolean saidClosed, int pageShown) {
+        String r;
+        if (pageShown < 0) r = NA + " (finestra della tendina non riconosciuta su questa auto) · log: " + said;
+        else if (saidClosed == (pageShown == 0)) r = OK + " il log dice il vero: " + said;
+        else r = KO + " il log dice «" + said + "» ma la tendina " + (pageShown == 1 ? "è ancora aperta" : "non c'è più");
+        tendina = r;
+        Store.event(c, "verifica.tendina: " + r);
+    }
+
+    /** AllGo si è ripreso lo schermo dopo l'apertura dalla barra (secondo controllo). */
+    static void allgo(Context c, double sec, boolean panelShown) {
+        String r = (panelShown ? OK + " dopo " + sec + " s → pannello sovrapposto mostrato"
+                : KO + " dopo " + sec + " s → pannello rifiutato dal sistema");
+        allgo = r;
+        Store.event(c, "verifica.allgo: " + r);
+    }
+
+    /** Tema del pannello sovrapposto: deve essere quello di adesso (anche cambiando mentre è aperto). */
+    static void temaPannello(Context c, String when, boolean viewDay, boolean wantDay) {
+        String r = (viewDay == wantDay ? OK : KO) + " " + when + ": pannello " + (viewDay ? "giorno" : "notte")
+                + ", tema " + (wantDay ? "giorno" : "notte");
+        temaPannello = r;
+        Store.event(c, "verifica.tema-pannello: " + r);
+    }
+
+    // ---- controlli fatti al momento ----------------------------------------------------------------------------------
+
+    /** Lato dei comandi: quello scelto, quello disegnato e dove sta davvero il pulsante di accensione. */
+    static String lato(Context c, ClimaView v, String where) {
+        boolean want = Store.controlsRight(c);
+        if (v == null) return NA + " (" + where + " non aperta)";
+        float x = v.powerCenterX();
+        if (Float.isNaN(x)) return NA + " (" + where + " non ancora disegnata)";
+        boolean drawnRight = x > ClimaView.designWidth() / 2;
+        boolean ok = v.controlsRight() == want && drawnRight == want;
+        return (ok ? OK : KO) + " " + where + ": comandi a " + (drawnRight ? "destra" : "sinistra")
+                + " (atteso " + (want ? "destra" : "sinistra") + " · " + Store.sideText(c) + ")";
+    }
+
+    /** Sedili: scelta, guida e scambio davvero attivo nei comandi (SET_DRV_SEAT_PRESS ↔ SET_PSG_SEAT_PRESS). */
+    static String sedili(Context c, HvacClient h, String where) {
+        HvacClient.State s = ClimaGuard.lastState;
+        if (s != null && !s.hasSeatHeat()) return NA + " (questa auto non ha i sedili riscaldati)";
+        if (h == null) return NA + " (" + where + " non aperta)";
+        boolean want = Store.swapSeats(c), is = h.swapping();
+        int drv = HvacClient.SET_DRV_SEAT_PRESS, sent = is ? HvacClient.swapCmd(drv) : drv;
+        boolean cmdOk = (sent == HvacClient.SET_PSG_SEAT_PRESS) == want;
+        return (is == want && cmdOk ? OK : KO) + " " + where + ": tasto guidatore → comando "
+                + (sent == HvacClient.SET_PSG_SEAT_PRESS ? "SET_PSG_SEAT_PRESS" : "SET_DRV_SEAT_PRESS")
+                + " (" + Store.seatsText(c) + ")";
+    }
+
+    /** Tutte le righe, per la diagnostica e i log. Thread qualsiasi. */
+    static String lines(Context c) {
+        StringBuilder sb = new StringBuilder();
+        ClimaActivity a = ClimaActivity.current();
+        sb.append("verifica.lato = ").append(lato(c, a == null ? null : a.climaView(), "schermata")).append('\n');
+        if (Pannello.showing()) sb.append("verifica.lato.pannello = ").append(lato(c, Pannello.view(), "pannello")).append('\n');
+        sb.append("verifica.sedili = ").append(sedili(c, a == null ? Pannello.client() : a.hvac(),
+                a == null ? "schermata/pannello" : "schermata")).append('\n');
+        sb.append("verifica.tendina = ").append(tendina).append('\n');
+        sb.append("verifica.allgo = ").append(allgo).append('\n');
+        sb.append("verifica.tema-pannello = ").append(temaPannello).append('\n');
+        return sb.toString();
+    }
+}

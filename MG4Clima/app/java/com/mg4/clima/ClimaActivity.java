@@ -48,6 +48,7 @@ public final class ClimaActivity extends Activity {
         getWindow().getDecorView().setSystemUiVisibility(IMMERSIVE);
         view = new ClimaView(this);
         view.setRightHand(Store.rightHand(this));
+        view.setControlsRight(Store.controlsRight(this));   // 1.4.9 (issue #18)
         view.setAnimated(Store.animatedAir(this));
         view.setDashStyle(Store.dashStyle(this));
         view.setDefrostTiles(Store.defrostTiles(this));
@@ -235,6 +236,20 @@ public final class ClimaActivity extends Activity {
     /** 1.4.7: la schermata in primo piano, per chiuderla dal gesto sul bordo se l'indietro di sistema non va. */
     private static volatile java.lang.ref.WeakReference<ClimaActivity> front;
 
+    /** 1.4.9 (Verifiche): schermata in primo piano, null se non c'è. */
+    static ClimaActivity current() {
+        java.lang.ref.WeakReference<ClimaActivity> w = front;
+        return w == null ? null : w.get();
+    }
+
+    ClimaView climaView() {
+        return view;
+    }
+
+    HvacClient hvac() {
+        return client;
+    }
+
     /** 1.4.7: chiude la schermata in primo piano come il tasto indietro (mai l'intent HOME). false = non c'era. */
     static boolean closeFront(String how) {
         java.lang.ref.WeakReference<ClimaActivity> w = front;
@@ -385,10 +400,19 @@ public final class ClimaActivity extends Activity {
         boolean rh = Store.rightHand(this);
         s.row(c0, L.s(R.string.s_side), L.s(R.string.s_side_sub),
                 s.choices(new String[]{L.s(R.string.s_left), L.s(R.string.s_right)}, rh ? 1 : 0, i -> {
+                    if ((i == 1) == rh) return;
                     Store.setRightHand(this, i == 1);
-                    view.setRightHand(i == 1);
+                    applySides("guida cambiata");
                     settings();
-                    if (i == 1 && !rh) askSeatsRightHand();   // 1.4.7 (issue #12)
+                }), false);
+        // 1.4.9 (issue #18): lato dei comandi, separato dal disegno
+        int side = Store.controlsSide(this);
+        s.row(c0, L.s(R.string.s_ctrl_side), L.s(R.string.s_ctrl_side_sub),
+                s.choices(new String[]{L.s(R.string.s_ctrl_follow), L.s(R.string.s_left), L.s(R.string.s_right)}, side, i -> {
+                    if (i == side) return;
+                    Store.setControlsSide(this, i);
+                    applySides("lato dei comandi cambiato");
+                    settings();
                 }), false);
         int ds = Store.dashStyle(this);
         s.row(c0, L.s(R.string.s_dash), L.s(R.string.s_dash_sub),
@@ -579,12 +603,14 @@ public final class ClimaActivity extends Activity {
         if (Model.manual(this)) for (int i = 0; i < Model.ALL.length; i++) if (Model.ALL[i].equals(model)) sel = i + 1;
         boolean seats = last.hasSeatHeat();
         s.row(c4, Model.label(model), how, s.choices(names, sel, i -> confirmModel(i == 0 ? "" : Model.ALL[i - 1])), !seats);
-        // 1.4.6 (issue #12): sedili guida/passeggero invertiti (per esempio con la guida a destra)
+        // 1.4.9 (issue #12): sedili Automatico (invertiti con la guida a destra) / Normali / Invertiti
+        int sm = Store.seatsMode(this);
         if (seats) s.row(c4, L.s(R.string.s_swap_seats), L.s(R.string.s_swap_seats_sub),
-                s.toggle(Store.swapSeats(this), v -> {
-                    Store.setSwapSeats(this, v);
-                    client.setSwapSeats(v);
-                    Store.event(this, "sedili: scambio guida/passeggero " + (v ? "acceso" : "spento"));
+                s.choices(new String[]{L.s(R.string.s_seats_auto), L.s(R.string.s_seats_normal), L.s(R.string.s_seats_swapped)}, sm, i -> {
+                    if (i == sm) return;
+                    Store.setSeatsMode(this, i);
+                    applySides("sedili cambiati");
+                    settings();
                 }), true);
 
         // ---- strumenti
@@ -661,27 +687,22 @@ public final class ClimaActivity extends Activity {
     }
 
     /**
-     * 1.4.7 (issue #12): attivata la grafica "Guida a destra", si chiede una volta sola se invertire anche i comandi dei
-     * sedili. Niente cambia senza la risposta; con "No" (o se è già invertito) non si chiede più.
+     * 1.4.9: guida, lato dei comandi e sedili applicati insieme (schermata, comandi dei sedili, pannello) e scritti nel
+     * log: clima.lato e clima.sedili. Si chiama dopo ogni cambio nelle impostazioni.
      */
-    private void askSeatsRightHand() {
-        if (Store.seatsRhdAsked(this) || !last.hasSeatHeat()) return;
-        if (Store.swapSeats(this)) {
-            Store.setSeatsRhdAsked(this);
-            Store.event(this, "clima.sedili: guida a destra accesa, scambio sedili già acceso: non chiesto");
-            return;
-        }
-        Store.event(this, "clima.sedili: guida a destra accesa → domanda sullo scambio dei sedili");
-        sheet.confirm(L.s(R.string.c_seats_rhd), L.s(R.string.c_seats_rhd_msg), L.s(R.string.b_no), L.s(R.string.b_yes), () -> {
-            Store.setSeatsRhdAsked(this);
-            Store.setSwapSeats(this, true);
-            client.setSwapSeats(true);
-            Store.event(this, "clima.sedili: risposta Sì → scambio guida/passeggero acceso");
-            settings();
-        }, () -> {
-            Store.setSeatsRhdAsked(this);
-            Store.event(this, "clima.sedili: risposta No → sedili come prima (scambio spento)");
-        });
+    private void applySides(String why) {
+        view.setRightHand(Store.rightHand(this));
+        view.setControlsRight(Store.controlsRight(this));
+        client.setSwapSeats(Store.swapSeats(this));
+        Pannello.applySides(this);
+        Store.event(this, "clima.lato: " + Store.sideText(this) + " (" + why + ")");
+        Store.event(this, "clima.sedili: " + Store.seatsText(this) + " (" + why + ")");
+        // 1.4.9: controllo automatico dopo il nuovo disegno
+        view.postDelayed(() -> {
+            if (isFinishing()) return;
+            Store.event(this, "verifica.lato: " + Verifiche.lato(this, view, "schermata"));
+            Store.event(this, "verifica.sedili: " + Verifiche.sedili(this, client, "schermata"));
+        }, 300);
     }
 
     private void confirmModel(String m) {
@@ -1140,6 +1161,9 @@ public final class ClimaActivity extends Activity {
     private void diagnostics() {
         Sheet s = sheet.open(L.s(R.string.s_diag), "MG4 Clima " + BuildInfo.version(this));
         currentSheet = DIAG;
+        // 1.4.9: i controlli automatici di questa versione finiscono anche nel log
+        Store.event(this, "verifica (diagnostica aperta): " + Verifiche.lato(this, view, "schermata") + " · "
+                + Verifiche.sedili(this, client, "schermata"));
         s.body(s.card(), Store.text(this));
     }
 

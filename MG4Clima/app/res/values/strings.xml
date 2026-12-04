@@ -48,7 +48,13 @@
     <string name="s_title" formatted="false">Settings</string>
     <string name="s_screen" formatted="false">Screen</string>
     <string name="s_side" formatted="false">Driving side</string>
-    <string name="s_side_sub" formatted="false">Controls and dashboard on the driver\'s side</string>
+    <string name="s_side_sub" formatted="false">Dashboard drawing on the driver\'s side (and the controls, if they follow the driving side)</string>
+    <string name="s_ctrl_side" formatted="false">Controls side</string>
+    <string name="s_ctrl_side_sub" formatted="false">Moves only the controls: the drawing stays as it is</string>
+    <string name="s_ctrl_follow" formatted="false">Follow driving side</string>
+    <string name="s_seats_auto" formatted="false">Automatic</string>
+    <string name="s_seats_normal" formatted="false">Normal</string>
+    <string name="s_seats_swapped" formatted="false">Swapped</string>
     <string name="s_left" formatted="false">Left</string>
     <string name="s_right" formatted="false">Right</string>
     <string name="s_dash" formatted="false">Dashboard</string>
@@ -205,16 +211,12 @@
     <string name="s_theme_auto" formatted="false">Automatic</string>
     <string name="s_theme_light" formatted="false">Light</string>
     <string name="s_theme_dark" formatted="false">Dark</string>
-    <string name="s_swap_seats" formatted="false">Swap driver and passenger seat</string>
-    <string name="s_swap_seats_sub" formatted="false">If heating turns on in the wrong seat (for example with right-hand drive)</string>
+    <string name="s_swap_seats" formatted="false">Seats</string>
+    <string name="s_swap_seats_sub" formatted="false">Automatic: driver and passenger are swapped with right-hand drive</string>
     <string name="r_notice" formatted="false">Notice</string>
     <string name="r_update_title">MG4 Climate %1$s available</string>
     <string name="r_update_msg" formatted="false">There is a new version of MG4 Climate.</string>
     <string name="b_ok" formatted="false">OK</string>
     <string name="b_later" formatted="false">Later</string>
-    <string name="c_seats_rhd" formatted="false">Seats</string>
-    <string name="c_seats_rhd_msg" formatted="false">You chose right-hand drive. Do you also want to swap the driver and passenger seat controls?</string>
-    <string name="b_yes" formatted="false">Yes</string>
-    <string name="b_no" formatted="false">No</string>
     <string name="u_bad_sign" formatted="false">different signature: not installed</string>
 </resources>

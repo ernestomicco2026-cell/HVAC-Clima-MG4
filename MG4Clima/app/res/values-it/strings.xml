@@ -48,7 +48,13 @@
     <string name="s_title" formatted="false">Impostazioni</string>
     <string name="s_screen" formatted="false">Schermata</string>
     <string name="s_side" formatted="false">Lato di guida</string>
-    <string name="s_side_sub" formatted="false">Comandi e cruscotto dal lato del guidatore</string>
+    <string name="s_side_sub" formatted="false">Disegno del cruscotto dal lato del guidatore (e i comandi, se seguono la guida)</string>
+    <string name="s_ctrl_side" formatted="false">Lato dei comandi</string>
+    <string name="s_ctrl_side_sub" formatted="false">Sposta solo i comandi: il disegno resta com\'è</string>
+    <string name="s_ctrl_follow" formatted="false">Segui la guida</string>
+    <string name="s_seats_auto" formatted="false">Automatico</string>
+    <string name="s_seats_normal" formatted="false">Normali</string>
+    <string name="s_seats_swapped" formatted="false">Invertiti</string>
     <string name="s_left" formatted="false">Sinistra</string>
     <string name="s_right" formatted="false">Destra</string>
     <string name="s_dash" formatted="false">Cruscotto</string>
@@ -205,16 +211,12 @@
     <string name="s_theme_auto" formatted="false">Automatico</string>
     <string name="s_theme_light" formatted="false">Chiaro</string>
     <string name="s_theme_dark" formatted="false">Scuro</string>
-    <string name="s_swap_seats" formatted="false">Inverti sedile guida e passeggero</string>
-    <string name="s_swap_seats_sub" formatted="false">Se il riscaldamento si accende sul sedile sbagliato (per esempio con la guida a destra)</string>
+    <string name="s_swap_seats" formatted="false">Sedili</string>
+    <string name="s_swap_seats_sub" formatted="false">Automatico: guidatore e passeggero si invertono con la guida a destra</string>
     <string name="r_notice" formatted="false">Avviso</string>
     <string name="r_update_title">MG4 Clima %1$s disponibile</string>
     <string name="r_update_msg" formatted="false">C\'è una versione nuova di MG4 Clima.</string>
     <string name="b_ok" formatted="false">OK</string>
     <string name="b_later" formatted="false">Più tardi</string>
-    <string name="c_seats_rhd" formatted="false">Sedili</string>
-    <string name="c_seats_rhd_msg" formatted="false">Hai scelto la guida a destra. Vuoi invertire anche i comandi dei sedili, guida e passeggero?</string>
-    <string name="b_yes" formatted="false">Sì</string>
-    <string name="b_no" formatted="false">No</string>
     <string name="u_bad_sign" formatted="false">firma diversa: non installato</string>
 </resources>

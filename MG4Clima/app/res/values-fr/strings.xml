@@ -48,7 +48,13 @@
     <string name="s_title" formatted="false">Réglages</string>
     <string name="s_screen" formatted="false">Écran</string>
     <string name="s_side" formatted="false">Côté conduite</string>
-    <string name="s_side_sub" formatted="false">Commandes et tableau de bord côté conducteur</string>
+    <string name="s_side_sub" formatted="false">Dessin du tableau de bord côté conducteur (et les commandes, si elles suivent la conduite)</string>
+    <string name="s_ctrl_side" formatted="false">Côté des commandes</string>
+    <string name="s_ctrl_side_sub" formatted="false">Déplace seulement les commandes : le dessin reste tel quel</string>
+    <string name="s_ctrl_follow" formatted="false">Suivre la conduite</string>
+    <string name="s_seats_auto" formatted="false">Automatique</string>
+    <string name="s_seats_normal" formatted="false">Normaux</string>
+    <string name="s_seats_swapped" formatted="false">Inversés</string>
     <string name="s_left" formatted="false">Gauche</string>
     <string name="s_right" formatted="false">Droite</string>
     <string name="s_dash" formatted="false">Tableau de bord</string>
@@ -205,16 +211,12 @@
     <string name="s_theme_auto" formatted="false">Automatique</string>
     <string name="s_theme_light" formatted="false">Clair</string>
     <string name="s_theme_dark" formatted="false">Sombre</string>
-    <string name="s_swap_seats" formatted="false">Inverser siège conducteur et passager</string>
-    <string name="s_swap_seats_sub" formatted="false">Si le chauffage s\'allume sur le mauvais siège (par exemple en conduite à droite)</string>
+    <string name="s_swap_seats" formatted="false">Sièges</string>
+    <string name="s_swap_seats_sub" formatted="false">Automatique : conducteur et passager sont inversés en conduite à droite</string>
     <string name="r_notice" formatted="false">Avis</string>
     <string name="r_update_title">MG4 Climat %1$s disponible</string>
     <string name="r_update_msg" formatted="false">Il y a une nouvelle version de MG4 Climat.</string>
     <string name="b_ok" formatted="false">OK</string>
     <string name="b_later" formatted="false">Plus tard</string>
-    <string name="c_seats_rhd" formatted="false">Sièges</string>
-    <string name="c_seats_rhd_msg" formatted="false">Vous avez choisi la conduite à droite. Voulez-vous aussi inverser les commandes des sièges conducteur et passager ?</string>
-    <string name="b_yes" formatted="false">Oui</string>
-    <string name="b_no" formatted="false">Non</string>
     <string name="u_bad_sign" formatted="false">signature différente : non installé</string>
 </resources>

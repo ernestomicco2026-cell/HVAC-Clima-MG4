@@ -168,21 +168,62 @@ public final class Store {
     }
 
     /** 1.4.6 (issue #12): scambio dei sedili guida/passeggero (comandi e letture), spento di serie. */
+    /** 1.4.9 (issue #12): sedili guida/passeggero. Automatico = invertiti con la guida a destra (di serie). */
+    public static final int SEATS_AUTO = 0, SEATS_NORMAL = 1, SEATS_SWAPPED = 2;
+
+    /** Scelta dei sedili. Chi nella 1.4.6–1.4.8 aveva acceso l'inversione a mano la ritrova come Invertiti. */
+    public static int seatsMode(Context c) {
+        SharedPreferences p = sp(c);
+        if (p.contains("sedili")) return Math.max(SEATS_AUTO, Math.min(SEATS_SWAPPED, p.getInt("sedili", SEATS_AUTO)));
+        return p.getBoolean("scambiaSedili", false) ? SEATS_SWAPPED : SEATS_AUTO;
+    }
+
+    public static void setSeatsMode(Context c, int mode) {
+        sp(c).edit().putInt("sedili", mode).remove("scambiaSedili").apply();
+    }
+
+    /** Sedili invertiti adesso: Invertiti, oppure Automatico con la guida a destra. */
     public static boolean swapSeats(Context c) {
-        return sp(c).getBoolean("scambiaSedili", false);
+        int m = seatsMode(c);
+        return m == SEATS_SWAPPED || (m == SEATS_AUTO && rightHand(c));
     }
 
-    public static void setSwapSeats(Context c, boolean on) {
-        sp(c).edit().putBoolean("scambiaSedili", on).apply();
+    static String seatsModeName(int m) {
+        return m == SEATS_SWAPPED ? "invertiti" : m == SEATS_NORMAL ? "normali" : "automatico";
     }
 
-    /** 1.4.7 (issue #12): domanda "invertire anche i sedili?" già fatta (una volta sola, alla guida a destra). */
-    public static boolean seatsRhdAsked(Context c) {
-        return sp(c).getBoolean("sediliDestraChiesto", false);
+    /** 1.4.9 (issue #18): lato dei comandi. Segui la guida (di serie) / Sinistra / Destra: solo i comandi, non il disegno. */
+    public static final int SIDE_FOLLOW = 0, SIDE_LEFT = 1, SIDE_RIGHT = 2;
+
+    public static int controlsSide(Context c) {
+        int v = sp(c).getInt("latoComandi", SIDE_FOLLOW);
+        return v < SIDE_FOLLOW || v > SIDE_RIGHT ? SIDE_FOLLOW : v;
     }
 
-    public static void setSeatsRhdAsked(Context c) {
-        sp(c).edit().putBoolean("sediliDestraChiesto", true).apply();
+    public static void setControlsSide(Context c, int side) {
+        sp(c).edit().putInt("latoComandi", side).apply();
+    }
+
+    /** Comandi a destra adesso. */
+    public static boolean controlsRight(Context c) {
+        int s = controlsSide(c);
+        return s == SIDE_RIGHT || (s == SIDE_FOLLOW && rightHand(c));
+    }
+
+    /** 1.4.9: riga clima.lato (guida, scelta, lato effettivo). */
+    static String sideText(Context c) {
+        return "guida " + (rightHand(c) ? "destra" : "sinistra") + " · scelta " + sideName(controlsSide(c))
+                + " · comandi a " + (controlsRight(c) ? "destra" : "sinistra");
+    }
+
+    /** 1.4.9: riga clima.sedili (guida, scelta, sedili effettivi). */
+    static String seatsText(Context c) {
+        return "guida " + (rightHand(c) ? "destra" : "sinistra") + " · scelta " + seatsModeName(seatsMode(c))
+                + " · comandi dei sedili " + (swapSeats(c) ? "invertiti (guidatore ↔ passeggero)" : "normali");
+    }
+
+    static String sideName(int s) {
+        return s == SIDE_RIGHT ? "destra" : s == SIDE_LEFT ? "sinistra" : "segui la guida";
     }
 
     /** 1.4.6: tema di MG4 Clima: Automatico (come il launcher/sistema), Chiaro, Scuro. */
@@ -545,8 +586,12 @@ public final class Store {
         sb.append("tema = ").append(Tema.stateText(c)).append('\n');
         sb.append("sedili = guida rilevata dall'auto: non disponibile (l'app clima originale non la legge e non scambia i sedili)")
                 .append(" · guida nella grafica: ").append(rightHand(c) ? "destra" : "sinistra")
-                .append(" · scambio guida/passeggero: ").append(swapSeats(c) ? "sì (opzione)" : "no").append('\n');
+                .append(" · clima.lato = comandi ").append(controlsRight(c) ? "destra" : "sinistra")
+                .append(" (scelta: ").append(sideName(controlsSide(c))).append(")")
+                .append(" · clima.sedili = ").append(seatsModeName(seatsMode(c)))
+                .append(" → ").append(swapSeats(c) ? "invertiti" : "normali").append('\n');
         sb.append("clima.avvio = ").append(ClimaGuard.avvioText()).append('\n');
+        sb.append(Verifiche.lines(c));   // 1.4.9: controlli automatici (✓ / ✗ / non disponibile)
         sb.append("clima.aperta = ").append(ClimaActivity.apertaText()).append(" · davanti ").append(ClimaGuard.foreground())
                 .append(" · pannello ").append(Pannello.stateText()).append('\n');
         String hr = com.mg4.homerescue.HomeRescue.last(c);

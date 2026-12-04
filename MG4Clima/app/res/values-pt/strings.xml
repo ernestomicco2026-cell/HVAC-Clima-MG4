@@ -48,7 +48,13 @@
     <string name="s_title" formatted="false">Definições</string>
     <string name="s_screen" formatted="false">Ecrã</string>
     <string name="s_side" formatted="false">Lado de condução</string>
-    <string name="s_side_sub" formatted="false">Comandos e tablier do lado do condutor</string>
+    <string name="s_side_sub" formatted="false">Desenho do tablier do lado do condutor (e os comandos, se seguirem o lado de condução)</string>
+    <string name="s_ctrl_side" formatted="false">Lado dos comandos</string>
+    <string name="s_ctrl_side_sub" formatted="false">Move só os comandos: o desenho fica como está</string>
+    <string name="s_ctrl_follow" formatted="false">Seguir a condução</string>
+    <string name="s_seats_auto" formatted="false">Automático</string>
+    <string name="s_seats_normal" formatted="false">Normais</string>
+    <string name="s_seats_swapped" formatted="false">Trocados</string>
     <string name="s_left" formatted="false">Esquerda</string>
     <string name="s_right" formatted="false">Direita</string>
     <string name="s_dash" formatted="false">Tablier</string>
@@ -205,16 +211,12 @@
     <string name="s_theme_auto" formatted="false">Automático</string>
     <string name="s_theme_light" formatted="false">Claro</string>
     <string name="s_theme_dark" formatted="false">Escuro</string>
-    <string name="s_swap_seats" formatted="false">Trocar banco do condutor e do passageiro</string>
-    <string name="s_swap_seats_sub" formatted="false">Se o aquecimento liga no banco errado (por exemplo, com condução à direita)</string>
+    <string name="s_swap_seats" formatted="false">Bancos</string>
+    <string name="s_swap_seats_sub" formatted="false">Automático: condutor e passageiro trocam com a condução à direita</string>
     <string name="r_notice" formatted="false">Aviso</string>
     <string name="r_update_title">MG4 Clima %1$s disponível</string>
     <string name="r_update_msg" formatted="false">Há uma versão nova do MG4 Clima.</string>
     <string name="b_ok" formatted="false">OK</string>
     <string name="b_later" formatted="false">Mais tarde</string>
-    <string name="c_seats_rhd" formatted="false">Bancos</string>
-    <string name="c_seats_rhd_msg" formatted="false">Escolheste a condução à direita. Queres trocar também os comandos dos bancos do condutor e do passageiro?</string>
-    <string name="b_yes" formatted="false">Sim</string>
-    <string name="b_no" formatted="false">Não</string>
     <string name="u_bad_sign" formatted="false">assinatura diferente: não instalado</string>
 </resources>

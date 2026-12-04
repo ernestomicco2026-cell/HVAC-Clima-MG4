@@ -36,7 +36,8 @@ public final class ClimaView extends View {
     private static final float DW = 1920, DH = 720, W = 1880;
 
     private HvacClient.State st = new HvacClient.State();
-    private boolean rhd, day;
+    /** rhd = disegno con la guida a destra (cruscotto specchiato); ctrlRight = comandi a destra (1.4.9, issue #18). */
+    private boolean rhd, ctrlRight, day;
     private Listener listener;
 
     // colori: PALETTE MG4 (1.4.3), uguale al launcher; nessun accento, attivo = colore del testo
@@ -220,11 +221,12 @@ public final class ClimaView extends View {
     private void drawImageDash(Canvas c, boolean on, boolean[] dir, int fan, int col, boolean frontDef, boolean wheelHot) {
         Geo g = style == Store.STYLE_PHOTO ? PHOTO : DRAWN;
         c.save();
+        // 1.4.9: il cruscotto sta dalla parte opposta ai comandi; lo specchio dipende solo dalla guida
+        c.translate(ctrlRight ? W - IX - IW : IX, IY);
         if (rhd) {
-            c.translate(W, 0);
+            c.translate(IW, 0);
             c.scale(-1, 1);
         }
-        c.translate(IX, IY);
         r.set(0, 0, IW, IH);
         path.reset();
         path.addRoundRect(r, 26, 26, Path.Direction.CW);
@@ -304,6 +306,30 @@ public final class ClimaView extends View {
     public void setRightHand(boolean on) {
         rhd = on;
         invalidate();
+    }
+
+    /** 1.4.9 (issue #18): comandi (colonna, ✕/⚙, ordine dei tasti) a destra o a sinistra, il disegno non cambia. */
+    public void setControlsRight(boolean on) {
+        ctrlRight = on;
+        invalidate();
+    }
+
+    boolean controlsRight() {
+        return ctrlRight;
+    }
+
+    /** 1.4.9 (Verifiche): centro del pulsante di accensione nel disegno, NaN se la schermata non è ancora disegnata. */
+    float powerCenterX() {
+        try {
+            RectF b = hitRect("accensione");
+            return b == null ? Float.NaN : b.centerX();
+        } catch (RuntimeException e) {   // lista dei pulsanti rifatta mentre la si legge
+            return Float.NaN;
+        }
+    }
+
+    static float designWidth() {
+        return W;
     }
 
     public void setState(HvacClient.State s) {
@@ -397,7 +423,7 @@ public final class ClimaView extends View {
         long nowMs = android.os.SystemClock.uptimeMillis();
         if (animStart == 0) animStart = nowMs;
         phase = (nowMs - animStart) / 1000f;
-        float cx = rhd ? 750 : 1130;
+        float cx = ctrlRight ? 750 : 1130;   // 1.4.9: centro del cruscotto, dalla parte opposta ai comandi
 
         // ---- cruscotto: a immagini (1.2.0); se le immagini non si caricano, il disegno classico di prima
         if (ensureImages()) {
@@ -417,8 +443,8 @@ public final class ClimaView extends View {
         drawDriverColumn(c, usable, on);
 
         // ---- chiudi (nell'angolo) e impostazioni accanto (lato passeggero)
-        float xx = rhd ? 40 : W - 40 - 72;
-        float gx = rhd ? 40 + 72 + 16 : W - 40 - 72 - 16 - 72;
+        float xx = ctrlRight ? 40 : W - 40 - 72;
+        float gx = ctrlRight ? 40 + 72 + 16 : W - 40 - 72 - 16 - 72;
         tile(c, xx, 40, 72, 72, 22, CHIP);
         icon(c, R.drawable.ic_close, xx + 9, 40 + 16, 54, 40, SUB);
         hit("chiudi", xx, 40, 72, 72);
@@ -426,7 +452,7 @@ public final class ClimaView extends View {
         icon(c, R.drawable.ic_gear, gx + 9, 40 + 16, 54, 40, SUB);
         hit("impostazioni", gx, 40, 72, 72);
         // sotto la colonna dei comandi: solo la direzione automatica (la versione è nelle impostazioni, 1.2.0)
-        if (on && st.blowerMode == 7) text(c, L.s(R.string.v_dir_auto), rhd ? W - 40 : 40, 500, 17, SUB, rhd ? Paint.Align.RIGHT : Paint.Align.LEFT, regular);
+        if (on && st.blowerMode == 7) text(c, L.s(R.string.v_dir_auto), ctrlRight ? W - 40 : 40, 500, 17, SUB, ctrlRight ? Paint.Align.RIGHT : Paint.Align.LEFT, regular);
 
         // ---- tasti in basso
         drawTiles(c, usable, on, dir);
@@ -749,7 +775,7 @@ public final class ClimaView extends View {
     }
 
     private void drawDriverColumn(Canvas c, boolean usable, boolean on) {
-        float cx0 = rhd ? W - 40 - 380 : 40, top = 34;
+        float cx0 = ctrlRight ? W - 40 - 380 : 40, top = 34;
         // accensione grande
         float pcx = cx0 + 52, pcy = top + 52;
         if (on) {
@@ -823,7 +849,7 @@ public final class ClimaView extends View {
             if ((id.equals("parabrezza") || id.equals("lunotto")) && !defrostTiles) continue;
             order.add(id);
         }
-        if (rhd) {
+        if (ctrlRight) {   // 1.4.9: l'ordine dei tasti segue il lato dei comandi
             List<String> lead = new ArrayList<>(order.subList(0, 3));
             List<String> rest = new ArrayList<>(order.subList(3, order.size()));
             java.util.Collections.reverse(rest);
@@ -894,7 +920,7 @@ public final class ClimaView extends View {
             float areaTop = top + 10, areaBot = top + h - (labels ? 38 : 10) - (marks ? 16 : 0);
             float iy = (areaTop + areaBot) / 2 - ih / 2;
             if (text) iw = ih * 2;
-            boolean flip = seat && (id.equals("sedilePasseggero") != rhd);   // solo i sedili: quello a destra guarda a sinistra
+            boolean flip = seat && (id.equals("sedilePasseggero") != ctrlRight);   // solo i sedili: quello a destra guarda a sinistra
             if (flip) {
                 c.save();
                 c.scale(-1, 1, mx, 0);

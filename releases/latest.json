@@ -1,9 +1,9 @@
 {
   "MG4Clima": {
-    "version": "1.4.8",
-    "apk": "releases/MG4Clima-1.4.8.apk",
-    "size": 543649,
-    "sha256": "719b29828e6540d846f60ae786e4dcf4786cdf323bf90eb5bcaa0833f358eb10",
-    "notes": "Frecce della temperatura colorate (alzare arancione, abbassare blu), come nel launcher; i pulsanti si illuminano al tocco e si spengono piano, anche col joystick."
+    "version": "1.4.9",
+    "apk": "releases/MG4Clima-1.4.9.apk",
+    "size": 547745,
+    "sha256": "1d6082a9255dc70b9cefdcc462b51a02e84d8d4bac59529007d2c45d7b5fd736",
+    "notes": "Comandi a destra o a sinistra (Impostazioni › Schermata › Lato dei comandi); con la guida a destra i sedili guidatore e passeggero si invertono da soli (Sedili: Automatico / Normali / Invertiti); controlli automatici nella diagnostica."
   }
 }

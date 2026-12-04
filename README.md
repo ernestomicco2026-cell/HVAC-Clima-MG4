@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Clima-1.4.8.apk"><img alt="Scarica / Download 1.4.8" src="https://img.shields.io/badge/Scarica%20%2F%20Download-1.4.8-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Clima-1.4.9.apk"><img alt="Scarica / Download 1.4.9" src="https://img.shields.io/badge/Scarica%20%2F%20Download-1.4.9-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -63,6 +63,12 @@
 <sub><b>Guida a destra</b>: comandi e cruscotto dal lato del guidatore · <i><b>Right-hand drive</b>: controls and dashboard on the driver's side</i></sub></td>
 <td width="50%" valign="top"><img src="docs/swi68-auto-spenta.png" alt="Auto spenta" width="100%"><br>
 <sub><b>Auto spenta</b>: la schermata mostra solo lo stato · <i><b>Car off</b>: the screen only shows the state</i></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/comandi-destra-notte.png" alt="Comandi a destra" width="100%"><br>
+<sub><b>Comandi a destra</b> con la guida a sinistra · <i><b>Controls on the right</b> with left-hand drive</i></sub></td>
+<td width="50%" valign="top"><img src="docs/guida-destra-comandi-sinistra-giorno.png" alt="Comandi a sinistra con la guida a destra" width="100%"><br>
+<sub><b>Comandi a sinistra</b> con la guida a destra · <i><b>Controls on the left</b> with right-hand drive</i></sub></td>
 </tr>
 </table>
 
@@ -124,7 +130,9 @@ dell'auto e gli stessi comandi dell'app originale: premere un tasto di MG4 Clima
   una MG4), da scegliere nelle impostazioni.
 - **Dal lato del guidatore**: accensione, temperatura un grado alla volta fino a **LO** e **HI**, ventola (OFF / 1…11 /
   A = automatica; da AUTO riparte dall'ultima velocità; come nell'originale, "ventola −" alla velocità minima spegne il
-  clima e "ventola +" a clima spento lo riaccende). Con la guida a destra la schermata si specchia.
+  clima e "ventola +" a clima spento lo riaccende). Con la guida a destra la schermata si specchia. I comandi possono
+  anche stare dall'altra parte: Impostazioni › Schermata › «Lato dei comandi» (Segui la guida / Sinistra / Destra).
+  Con la guida a destra i sedili guidatore e passeggero si invertono da soli (Sedili: Automatico / Normali / Invertiti).
 - **Pulsanti in basso**, con le **icone dei tasti fisici dell'auto** (stile ISO): AUTO (con l'intensità bassa / media /
   alta), A/C, ECO, aria al vetro / al viso / ai piedi (combinabili come nell'originale), **ricircolo** (un'icona per stato:
   interno, aria esterna, automatico), parabrezza e lunotto (facoltativi: l'auto ha già i tasti), volante e sedili
@@ -213,7 +221,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/), poi scegli uno dei due me
 
 **Metodo 1 — Da chiavetta USB (senza computer).** Serve poter aprire un file manager sull'infotainment.
 
-1. Copia `MG4Clima-1.4.8.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Clima-1.4.9.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta, apri il file manager e tocca l'APK.
 3. Se Android dice che non può installare app da questa fonte: tocca **Impostazioni**, attiva **Consenti da questa
    fonte** e torna indietro.
@@ -223,7 +231,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/), poi scegli uno dei due me
 collegato all'auto. Il firmware MG può bloccare l'installazione normale delle app: l'opzione `-f` la permette.
 
 ```bash
-adb install -r -f MG4Clima-1.4.8.apk
+adb install -r -f MG4Clima-1.4.9.apk
 ```
 
 Poi apri il clima come al solito (tasto, barra o launcher): al primo avvio MG4 Clima si attiva da sola.
@@ -286,6 +294,11 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 1.4.9
+- **Comandi a destra o a sinistra** (issue #18): nuova voce Impostazioni › Schermata › «Lato dei comandi»: Segui la guida (di serie), Sinistra o Destra. Con Sinistra o Destra si spostano solo i comandi, il disegno del cruscotto resta com'è. Vale anche per il pannello sopra Android Auto e CarPlay.
+- **Sedili con la guida a destra** (issue #12): con la guida a destra i comandi dei sedili guidatore e passeggero si invertono da soli. L'opzione ora è «Sedili: Automatico / Normali / Invertiti» (Automatico di serie; chi aveva acceso l'inversione a mano la ritrova come Invertiti). Il popup della 1.4.7 non c'è più.
+- **Controlli automatici** nella diagnostica e nei log (righe `verifica.*`): lato dei comandi, sedili, tendina originale, Android Auto che si riprende lo schermo, tema del pannello sovrapposto.
 
 #### 1.4.8
 - **Frecce della temperatura colorate** (issue #17): la freccia per alzare è arancione (caldo), quella per abbassare è blu (freddo), come nel launcher. Si spengono in Impostazioni › Schermata › «Frecce della temperatura colorate» (accese di serie).
@@ -533,7 +546,9 @@ commands as the original app: pressing an MG4 Clima button is like pressing the 
   the settings.
 - **On the driver's side**: power, temperature one degree at a time up to **LO** and **HI**, fan (OFF / 1…11 / A =
   automatic; from AUTO it restarts from the last speed; like the original, "fan −" at the lowest speed switches the
-  climate off and "fan +" with the climate off switches it back on). With right-hand drive the screen is mirrored.
+  climate off and "fan +" with the climate off switches it back on). With right-hand drive the screen is mirrored. The
+  controls can also sit on the other side: Settings › Screen › "Controls side" (Follow driving side / Left / Right).
+  With right-hand drive the driver and passenger seats are swapped automatically (Seats: Automatic / Normal / Swapped).
 - **Buttons at the bottom**, with the **icons of the car's physical buttons** (ISO style): AUTO (with low / medium /
   high intensity), A/C, ECO, air to the windscreen / face / feet (combinable like the original), **recirculation** (one
   icon per state: inside, fresh air, automatic), windscreen and rear window demist (optional: the car already has the
@@ -620,7 +635,7 @@ Download the APK from the [`releases/`](releases/) folder, then choose one of th
 
 **Method 1 — From a USB stick (no computer).** You need to be able to open a file manager on the infotainment.
 
-1. Copy `MG4Clima-1.4.8.apk` to a USB stick formatted as **FAT32** or **exFAT**.
+1. Copy `MG4Clima-1.4.9.apk` to a USB stick formatted as **FAT32** or **exFAT**.
 2. Insert the stick, open the file manager and tap the APK.
 3. If Android says it can't install apps from this source: tap **Settings**, enable **Allow from this source** and go back.
 4. Tap **Install**.
@@ -629,7 +644,7 @@ Download the APK from the [`releases/`](releases/) folder, then choose one of th
 connected to the car. The MG firmware may block normal app installation: the `-f` option allows it.
 
 ```bash
-adb install -r -f MG4Clima-1.4.8.apk
+adb install -r -f MG4Clima-1.4.9.apk
 ```
 
 Then open the climate as usual (button, bar or launcher): on first start MG4 Clima activates itself.
@@ -689,6 +704,11 @@ Even just **€2** is a precious help to keep developing and testing new version
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 1.4.9
+- **Controls on the right or on the left** (issue #18): new item Settings › Screen › "Controls side": Follow driving side (default), Left or Right. With Left or Right only the controls move, the dashboard drawing stays as it is. It also applies to the panel over Android Auto and CarPlay.
+- **Seats with right-hand drive** (issue #12): with right-hand drive the driver and passenger seat controls are swapped automatically. The option is now "Seats: Automatic / Normal / Swapped" (Automatic by default; if you had turned the swap on by hand you will find it as Swapped). The 1.4.7 popup is gone.
+- **Automatic checks** in the diagnostics and in the logs (`verifica.*` lines): controls side, seats, original drop-down, Android Auto taking the screen back, theme of the overlay panel.
 
 #### 1.4.8
 - **Coloured temperature arrows** (issue #17): the arrow to raise is orange (warm), the arrow to lower is blue (cool), like in the launcher. You can turn them off in Settings › Screen › "Coloured temperature arrows" (on by default).

@@ -43,6 +43,15 @@ final class Pannello {
         return hiddenAt > 0 && android.os.SystemClock.elapsedRealtime() - hiddenAt < ms;
     }
 
+    /** 1.4.9 (Verifiche): vista e client del pannello aperto, null se chiuso. */
+    static ClimaView view() {
+        return view;
+    }
+
+    static HvacClient client() {
+        return client;
+    }
+
     static boolean showing() {
         return view != null;
     }
@@ -75,7 +84,9 @@ final class Pannello {
                     if (pv == null) return;
                     pv.theme();
                     pv.setBackgroundColor(pv.BG);
+                    Verifiche.temaPannello(g, "cambio con il pannello aperto", pv.isDayTheme(), Tema.isDay(g));   // 1.4.9
                 };
+                Verifiche.temaPannello(g, "apertura", v.isDayTheme(), Tema.isDay(g));   // 1.4.9
                 Store.event(g, "clima.pannello: mostrato sopra " + under + " · finestra " + type
                         + (refused.length() > 0 ? " (rifiutate: " + refused + ")" : ""));
                 return true;
@@ -96,6 +107,7 @@ final class Pannello {
     private static ClimaView build(ClimaGuard g) {
         ClimaView v = new ClimaView(g);
         v.setRightHand(Store.rightHand(g));
+        v.setControlsRight(Store.controlsRight(g));   // 1.4.9 (issue #18): stessa scelta della schermata
         v.setAnimated(Store.animatedAir(g));
         v.setDashStyle(Store.dashStyle(g));
         v.setDefrostTiles(Store.defrostTiles(g));
@@ -159,6 +171,19 @@ final class Pannello {
     /** Dal servizio a ogni cambio di app davanti: senza proiezione davanti il pannello non serve. */
     static void onForeground(String pkg) {
         if (view != null && pkg != null && !ProjectionZone.isProjection(pkg)) hide("davanti " + pkg);
+    }
+
+    /** 1.4.9: guida, lato dei comandi e sedili cambiati nelle impostazioni: il pannello aperto li segue. */
+    static void applySides(Context c) {
+        main.post(() -> {
+            ClimaView v = view;
+            HvacClient h = client;
+            if (v != null) {
+                v.setRightHand(Store.rightHand(c));
+                v.setControlsRight(Store.controlsRight(c));
+            }
+            if (h != null) h.setSwapSeats(Store.swapSeats(c));
+        });
     }
 
     static String stateText() {

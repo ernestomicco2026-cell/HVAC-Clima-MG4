@@ -48,7 +48,13 @@
     <string name="s_title" formatted="false">Einstellungen</string>
     <string name="s_screen" formatted="false">Bildschirm</string>
     <string name="s_side" formatted="false">Lenkradseite</string>
-    <string name="s_side_sub" formatted="false">Bedienung und Armaturenbrett auf der Fahrerseite</string>
+    <string name="s_side_sub" formatted="false">Armaturenbrett auf der Fahrerseite (und die Bedienung, wenn sie der Lenkradseite folgt)</string>
+    <string name="s_ctrl_side" formatted="false">Seite der Bedienung</string>
+    <string name="s_ctrl_side_sub" formatted="false">Verschiebt nur die Bedienung: die Zeichnung bleibt, wie sie ist</string>
+    <string name="s_ctrl_follow" formatted="false">Wie Lenkrad</string>
+    <string name="s_seats_auto" formatted="false">Automatisch</string>
+    <string name="s_seats_normal" formatted="false">Normal</string>
+    <string name="s_seats_swapped" formatted="false">Getauscht</string>
     <string name="s_left" formatted="false">Links</string>
     <string name="s_right" formatted="false">Rechts</string>
     <string name="s_dash" formatted="false">Armaturenbrett</string>
@@ -205,16 +211,12 @@
     <string name="s_theme_auto" formatted="false">Automatisch</string>
     <string name="s_theme_light" formatted="false">Hell</string>
     <string name="s_theme_dark" formatted="false">Dunkel</string>
-    <string name="s_swap_seats" formatted="false">Fahrer- und Beifahrersitz tauschen</string>
-    <string name="s_swap_seats_sub" formatted="false">Wenn die Heizung im falschen Sitz angeht (zum Beispiel bei Rechtslenkung)</string>
+    <string name="s_swap_seats" formatted="false">Sitze</string>
+    <string name="s_swap_seats_sub" formatted="false">Automatisch: Fahrer und Beifahrer werden bei Rechtslenkung getauscht</string>
     <string name="r_notice" formatted="false">Hinweis</string>
     <string name="r_update_title">MG4 Klima %1$s verfügbar</string>
     <string name="r_update_msg" formatted="false">Es gibt eine neue Version von MG4 Klima.</string>
     <string name="b_ok" formatted="false">OK</string>
     <string name="b_later" formatted="false">Später</string>
-    <string name="c_seats_rhd" formatted="false">Sitze</string>
-    <string name="c_seats_rhd_msg" formatted="false">Du hast Rechtslenkung gewählt. Sollen auch die Sitzbedienungen von Fahrer und Beifahrer getauscht werden?</string>
-    <string name="b_yes" formatted="false">Ja</string>
-    <string name="b_no" formatted="false">Nein</string>
     <string name="u_bad_sign" formatted="false">andere Signatur: nicht installiert</string>
 </resources>

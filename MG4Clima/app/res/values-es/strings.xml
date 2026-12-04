@@ -48,7 +48,13 @@
     <string name="s_title" formatted="false">Ajustes</string>
     <string name="s_screen" formatted="false">Pantalla</string>
     <string name="s_side" formatted="false">Lado de conducción</string>
-    <string name="s_side_sub" formatted="false">Mandos y salpicadero del lado del conductor</string>
+    <string name="s_side_sub" formatted="false">Dibujo del salpicadero del lado del conductor (y los mandos, si siguen el lado de conducción)</string>
+    <string name="s_ctrl_side" formatted="false">Lado de los mandos</string>
+    <string name="s_ctrl_side_sub" formatted="false">Mueve solo los mandos: el dibujo se queda como está</string>
+    <string name="s_ctrl_follow" formatted="false">Según la conducción</string>
+    <string name="s_seats_auto" formatted="false">Automático</string>
+    <string name="s_seats_normal" formatted="false">Normales</string>
+    <string name="s_seats_swapped" formatted="false">Invertidos</string>
     <string name="s_left" formatted="false">Izquierda</string>
     <string name="s_right" formatted="false">Derecha</string>
     <string name="s_dash" formatted="false">Salpicadero</string>
@@ -205,16 +211,12 @@
     <string name="s_theme_auto" formatted="false">Automático</string>
     <string name="s_theme_light" formatted="false">Claro</string>
     <string name="s_theme_dark" formatted="false">Oscuro</string>
-    <string name="s_swap_seats" formatted="false">Invertir asiento del conductor y del pasajero</string>
-    <string name="s_swap_seats_sub" formatted="false">Si la calefacción se enciende en el asiento equivocado (por ejemplo, con volante a la derecha)</string>
+    <string name="s_swap_seats" formatted="false">Asientos</string>
+    <string name="s_swap_seats_sub" formatted="false">Automático: conductor y pasajero se invierten con el volante a la derecha</string>
     <string name="r_notice" formatted="false">Aviso</string>
     <string name="r_update_title">MG4 Clima %1$s disponible</string>
     <string name="r_update_msg" formatted="false">Hay una versión nueva de MG4 Clima.</string>
     <string name="b_ok" formatted="false">OK</string>
     <string name="b_later" formatted="false">Más tarde</string>
-    <string name="c_seats_rhd" formatted="false">Asientos</string>
-    <string name="c_seats_rhd_msg" formatted="false">Has elegido el volante a la derecha. ¿Quieres invertir también los mandos de los asientos del conductor y del pasajero?</string>
-    <string name="b_yes" formatted="false">Sí</string>
-    <string name="b_no" formatted="false">No</string>
     <string name="u_bad_sign" formatted="false">firma distinta: no instalado</string>
 </resources>

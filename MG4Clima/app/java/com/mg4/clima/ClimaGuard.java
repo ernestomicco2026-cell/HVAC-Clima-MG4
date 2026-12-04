@@ -356,16 +356,43 @@ public final class ClimaGuard extends AccessibilityService {
         } else if (sec == 1) {
             Store.event(this, "clima.barra #" + n + ": MG4 Clima non è davanti (davanti " + now + ")"
                     + (tendina ? ": tendina originale lasciata" : ""));
+            if (tendina) checkTendina("tendina originale lasciata (MG4 Clima non davanti)", false);
         }
     }
 
     /** 1.4.5 (5a): il log dice se la tendina si è chiusa davvero o è rimasta (impostazione "lascia il pannello"). */
     private String closeTendina(String why) {
         lastCollapse = 0;
-        if (collapse(why)) return panel ? " → chiusura della tendina originale chiesta" : " → tendina originale chiusa";
-        return Store.panelMode(this) == Store.PANEL_LEAVE
+        boolean closed = collapse(why);
+        String r = closed ? (panel ? " → chiusura della tendina originale chiesta" : " → tendina originale chiusa")
+                : Store.panelMode(this) == Store.PANEL_LEAVE
                 ? " → tendina originale lasciata (impostazione «lascia il pannello»)" : " → tendina originale non chiusa";
+        checkTendina(r.substring(3), closed);
+        return r;
     }
+
+    /** 1.4.9 (Verifiche): 1,5 s dopo si guarda se la tendina c'è davvero, per sapere se il log ha detto il vero. */
+    private void checkTendina(String said, boolean closed) {
+        mainH.postDelayed(() -> Verifiche.tendina(this, said, closed, hvacPageNow()), 1500);
+    }
+
+    /** 1.4.9: la finestra "hvac page" adesso: 1 = c'è, 0 = non c'è, -1 = su questa auto non si è mai vista (non si sa). */
+    private int hvacPageNow() {
+        try {
+            java.util.List<android.view.accessibility.AccessibilityWindowInfo> ws = getWindows();
+            if (ws != null) for (android.view.accessibility.AccessibilityWindowInfo w : ws) {
+                CharSequence t = w == null ? null : w.getTitle();
+                if (t != null && t.toString().toLowerCase(java.util.Locale.ROOT).contains("hvac page")) {
+                    hvacPageEverSeen = true;
+                    return 1;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return hvacPageEverSeen ? 0 : -1;
+    }
+
+    private boolean hvacPageEverSeen;
 
     /**
      * 1.4.6: la proiezione è tornata davanti entro 12 s dall'apertura dalla barra senza che MG4 Clima si sia chiusa
@@ -379,6 +406,7 @@ public final class ClimaGuard extends AccessibilityService {
         boolean ok = Pannello.show(this, pkg);
         Store.event(this, "clima.barra #" + barOpenN + ": " + pkg + " si è ripreso lo schermo dopo " + (dt / 100) / 10.0
                 + " s → " + (ok ? "MG4 Clima come pannello sovrapposto" : "pannello rifiutato"));
+        Verifiche.allgo(this, (dt / 100) / 10.0, ok);   // 1.4.9
     }
 
     /**
@@ -441,6 +469,7 @@ public final class ClimaGuard extends AccessibilityService {
             }
         } catch (Throwable ignored) {
         }
+        if (shown) hvacPageEverSeen = true;   // 1.4.9
         if (shown == hvacPageShown) return;
         hvacPageShown = shown;
         if (!shown) return;
@@ -564,6 +593,7 @@ public final class ClimaGuard extends AccessibilityService {
         ProjectionZone.hide(this, "servizio chiuso");
         filterOn = false;
         if (bg != null) bg.removeCallbacksAndMessages(null);
+        mainH.removeCallbacksAndMessages(null);   // 1.4.9: anche i controlli della tendina in attesa
         if (hvac != null) hvac.stop();
         super.onDestroy();
     }
@@ -1000,6 +1030,7 @@ public final class ClimaGuard extends AccessibilityService {
             if (v == null) return;
             hideCover(null);
             v.setRightHand(Store.rightHand(this));
+            v.setControlsRight(Store.controlsRight(this));   // 1.4.9
             v.setDashStyle(Store.dashStyle(this));
             v.setDefrostTiles(Store.defrostTiles(this));
             v.setShowLabels(Store.showLabels(this));

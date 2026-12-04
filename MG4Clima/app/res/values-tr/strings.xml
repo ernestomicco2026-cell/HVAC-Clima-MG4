@@ -48,7 +48,13 @@
     <string name="s_title" formatted="false">Ayarlar</string>
     <string name="s_screen" formatted="false">Ekran</string>
     <string name="s_side" formatted="false">Direksiyon tarafı</string>
-    <string name="s_side_sub" formatted="false">Kontroller ve gösterge paneli sürücü tarafında</string>
+    <string name="s_side_sub" formatted="false">Gösterge paneli çizimi sürücü tarafında (kontroller direksiyonu takip ediyorsa onlar da)</string>
+    <string name="s_ctrl_side" formatted="false">Kontrol tarafı</string>
+    <string name="s_ctrl_side_sub" formatted="false">Yalnızca kontrolleri taşır: çizim olduğu gibi kalır</string>
+    <string name="s_ctrl_follow" formatted="false">Direksiyona göre</string>
+    <string name="s_seats_auto" formatted="false">Otomatik</string>
+    <string name="s_seats_normal" formatted="false">Normal</string>
+    <string name="s_seats_swapped" formatted="false">Değiştirilmiş</string>
     <string name="s_left" formatted="false">Sol</string>
     <string name="s_right" formatted="false">Sağ</string>
     <string name="s_dash" formatted="false">Gösterge paneli</string>
@@ -205,16 +211,12 @@
     <string name="s_theme_auto" formatted="false">Otomatik</string>
     <string name="s_theme_light" formatted="false">Açık</string>
     <string name="s_theme_dark" formatted="false">Koyu</string>
-    <string name="s_swap_seats" formatted="false">Sürücü ve yolcu koltuğunu değiştir</string>
-    <string name="s_swap_seats_sub" formatted="false">Isıtma yanlış koltukta açılıyorsa (örneğin sağdan direksiyonlu araçlarda)</string>
+    <string name="s_swap_seats" formatted="false">Koltuklar</string>
+    <string name="s_swap_seats_sub" formatted="false">Otomatik: sağdan direksiyonda sürücü ve yolcu yer değiştirir</string>
     <string name="r_notice" formatted="false">Duyuru</string>
     <string name="r_update_title">MG4 Klima %1$s mevcut</string>
     <string name="r_update_msg" formatted="false">MG4 Klima\'nın yeni bir sürümü var.</string>
     <string name="b_ok" formatted="false">Tamam</string>
     <string name="b_later" formatted="false">Sonra</string>
-    <string name="c_seats_rhd" formatted="false">Koltuklar</string>
-    <string name="c_seats_rhd_msg" formatted="false">Sağdan direksiyonu seçtiniz. Sürücü ve yolcu koltuğu kumandalarını da değiştirmek ister misiniz?</string>
-    <string name="b_yes" formatted="false">Evet</string>
-    <string name="b_no" formatted="false">Hayır</string>
     <string name="u_bad_sign" formatted="false">farklı imza: yüklenmedi</string>
 </resources>

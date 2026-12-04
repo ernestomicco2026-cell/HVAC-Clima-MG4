@@ -257,15 +257,21 @@ public final class HvacClient {
         backend.send(swapSeats ? swapCmd(cmd) : cmd, arg);
     }
 
-    // ---- 1.4.6 (issue #12): "Inverti sedile guida e passeggero" (opzione, spenta di serie) -----------------------
+    // ---- 1.4.6 (issue #12) / 1.4.9: sedili guida/passeggero invertiti -------------------------------------------
     // L'app clima originale non scambia niente: usa i comandi "guidatore" e "passeggero" del servizio così come sono
-    // (nessuna configurazione di guida a destra letta). Per chi ha i sedili invertiti l'opzione scambia comandi E
-    // letture qui, una volta sola per schermata, pannello, joystick e verifica.
+    // (nessuna configurazione di guida a destra letta). Dalla 1.4.9 lo scambio è automatico con la guida a destra
+    // (Store.swapSeats: Automatico / Normali / Invertiti) e vale per comandi E letture, qui, una volta sola per
+    // schermata, pannello, joystick e verifica.
 
     private volatile boolean swapSeats;
 
     public void setSwapSeats(boolean on) {
         swapSeats = on;
+    }
+
+    /** 1.4.9: per il controllo automatico (Verifiche). */
+    boolean swapping() {
+        return swapSeats;
     }
 
     static int swapCmd(int cmd) {
