@@ -35,8 +35,16 @@ final class Comandi {
     private int pendTemp = -1, pendFan = -1, lastManualFan = 4;
     private long pendTempAt, pendFanAt;
 
+    private int lastDir = Integer.MIN_VALUE;
+
     void onState(HvacClient.State s) {
         last = s;
+        // 1.4.10 (issue #20): valore grezzo della direzione → direzioni capite, solo quando cambia
+        if (s.connected && s.blowerMode != lastDir) {
+            lastDir = s.blowerMode;
+            String r = Verifiche.direzione(s);
+            Store.event(ctx, "clima.direzione: grezzo " + s.blowerMode + " → " + Verifiche.dirText(s) + " · verifica.direzione " + r);
+        }
         if (s.fan >= 1 && s.fan <= 11) lastManualFan = s.fan;
     }
 
@@ -117,6 +125,9 @@ final class Comandi {
             case "viso":
             case "piedi":
                 direction(id, s);
+                break;
+            case "sbrinRapido":   // 1.4.10: sbrinamento rapido acceso/spento (ripristino)
+                SbrinamentoRapido.toggle(ctx);
                 break;
             case "parabrezza":
                 checked("parabrezza", s.frontDefrost == 1 ? HvacClient.FRONT_DEFROST_CLOSE : HvacClient.FRONT_DEFROST_OPEN,

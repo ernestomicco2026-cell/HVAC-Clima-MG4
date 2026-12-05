@@ -55,6 +55,11 @@
     <string name="s_seats_auto" formatted="false">Automático</string>
     <string name="s_seats_normal" formatted="false">Normales</string>
     <string name="s_seats_swapped" formatted="false">Invertidos</string>
+    <string name="t_quick_defrost_tile" formatted="false">Rápido</string>
+    <string name="t_quick_defrost_left">Rápido · %1$d min</string>
+    <string name="s_quick_defrost" formatted="false">Desempañado rápido: duración</string>
+    <string name="s_quick_defrost_sub" formatted="false">Después de este tiempo el clima vuelve a como estaba</string>
+    <string name="u_minutes">%1$d min</string>
     <string name="s_left" formatted="false">Izquierda</string>
     <string name="s_right" formatted="false">Derecha</string>
     <string name="s_dash" formatted="false">Salpicadero</string>

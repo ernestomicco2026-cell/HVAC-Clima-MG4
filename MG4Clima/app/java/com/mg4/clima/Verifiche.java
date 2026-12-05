@@ -72,6 +72,36 @@ final class Verifiche {
                 + " (" + Store.seatsText(c) + ")";
     }
 
+    // ---- 1.4.10 --------------------------------------------------------------------------------------------------
+
+    /** Direzioni capite dal valore grezzo (0..6 come l'originale, 7 = decisa dall'auto in AUTO). */
+    static String dirText(HvacClient.State s) {
+        if (s.blowerMode == 7) return "decisa dall'auto (AUTO): flusso tenue verso il viso";
+        if (s.blowerMode < 0) return "non letta";
+        boolean[] d = s.directions();
+        if (!d[0] && !d[1] && !d[2]) return "valore sconosciuto";
+        StringBuilder b = new StringBuilder();
+        if (d[0]) b.append("parabrezza ");
+        if (d[1]) b.append("viso ");
+        if (d[2]) b.append("piedi ");
+        return b.toString().trim().replace(' ', '+');
+    }
+
+    private static volatile String direzione = NA + " (direzione non ancora letta)";
+
+    /** Ogni valore letto deve diventare almeno una direzione (o AUTO): altrimenti l'aria non si disegna. */
+    static String direzione(HvacClient.State s) {
+        String r;
+        if (s.blowerMode < 0) r = NA + " (l'auto non dice la direzione)";
+        else if (s.blowerMode == 7) r = OK + " 7 = AUTO, flusso tenue verso il viso";
+        else {
+            boolean[] d = s.directions();
+            r = d[0] || d[1] || d[2] ? OK + " " + s.blowerMode + " = " + dirText(s) : KO + " valore " + s.blowerMode + " non tradotto: aria non disegnata";
+        }
+        direzione = r;
+        return r;
+    }
+
     /** Tutte le righe, per la diagnostica e i log. Thread qualsiasi. */
     static String lines(Context c) {
         StringBuilder sb = new StringBuilder();
@@ -83,6 +113,9 @@ final class Verifiche {
         sb.append("verifica.tendina = ").append(tendina).append('\n');
         sb.append("verifica.allgo = ").append(allgo).append('\n');
         sb.append("verifica.tema-pannello = ").append(temaPannello).append('\n');
+        sb.append("verifica.direzione = ").append(direzione).append('\n');   // 1.4.10
+        sb.append("verifica.sbrinamentoRapido = ").append(SbrinamentoRapido.lastCheck).append('\n');
+        sb.append("verifica.log = ").append(LogSend.ruleCheck(c)).append('\n');
         return sb.toString();
     }
 }

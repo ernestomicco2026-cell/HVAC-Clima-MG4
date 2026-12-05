@@ -55,6 +55,11 @@
     <string name="s_seats_auto" formatted="false">Automatique</string>
     <string name="s_seats_normal" formatted="false">Normaux</string>
     <string name="s_seats_swapped" formatted="false">Inversés</string>
+    <string name="t_quick_defrost_tile" formatted="false">Rapide</string>
+    <string name="t_quick_defrost_left">Rapide · %1$d min</string>
+    <string name="s_quick_defrost" formatted="false">Désembuage rapide : durée</string>
+    <string name="s_quick_defrost_sub" formatted="false">Ensuite la clim revient comme avant</string>
+    <string name="u_minutes">%1$d min</string>
     <string name="s_left" formatted="false">Gauche</string>
     <string name="s_right" formatted="false">Droite</string>
     <string name="s_dash" formatted="false">Tableau de bord</string>

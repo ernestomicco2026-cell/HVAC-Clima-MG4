@@ -55,6 +55,11 @@
     <string name="s_seats_auto" formatted="false">Automatycznie</string>
     <string name="s_seats_normal" formatted="false">Normalne</string>
     <string name="s_seats_swapped" formatted="false">Zamienione</string>
+    <string name="t_quick_defrost_tile" formatted="false">Szybkie</string>
+    <string name="t_quick_defrost_left">Szybkie · %1$d min</string>
+    <string name="s_quick_defrost" formatted="false">Szybkie odmrażanie: czas</string>
+    <string name="s_quick_defrost_sub" formatted="false">Po tym czasie klimatyzacja wraca do poprzednich ustawień</string>
+    <string name="u_minutes">%1$d min</string>
     <string name="s_left" formatted="false">Lewa</string>
     <string name="s_right" formatted="false">Prawa</string>
     <string name="s_dash" formatted="false">Deska rozdzielcza</string>

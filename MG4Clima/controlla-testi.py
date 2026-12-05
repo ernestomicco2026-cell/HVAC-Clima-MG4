@@ -63,7 +63,7 @@ for k, v in S.items():
 # 4. testi per l'utente scritti nel codice
 pat = re.compile(r'(?:toast|setText|makeText|setTitle|setMessage)\s*\((?:[^()"]*,\s*)?"([^"]*[A-Za-zÀ-ÿ][^"]*)"')
 view_pat = re.compile(r'\btext\(c,\s*"([^"]*[A-Za-zÀ-ÿ]{3,}[^"]*)"')
-allowed = {"LO", "HI", "OFF", "A", "AUTO", "AUTO ·", "A/C", "ECO", "–"}   # sigle uguali in tutte le lingue
+allowed = {"MAX", "LO", "HI", "OFF", "A", "AUTO", "AUTO ·", "A/C", "ECO", "–"}   # sigle uguali in tutte le lingue
 for p, text in src.items():
     for n, line in enumerate(text.split("\n"), 1):
         if "Store.event" in line or "log(" in line or "lp.setTitle" in line:   # titoli interni delle finestre

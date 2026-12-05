@@ -108,6 +108,7 @@ public final class LogSend {
         Context ctx = c.getApplicationContext();
         String text = Store.text(ctx);
         Store.markSent();
+        Store.clearPending(ctx);   // 1.4.10: le righe in attesa sono nel testo (se l'invio fallisce restano in coda)
         new Thread(() -> {
             String r;
             try {
@@ -146,7 +147,13 @@ public final class LogSend {
                 http = put(path, data);
             } catch (Exception e) {
                 enqueue(ctx, path, data);
-                Store.event(ctx, "log.invio: via ponte · " + name + " · errore " + e.getClass().getSimpleName() + ", resta in coda");
+                // 1.4.10: senza rete (UnknownHostException) una riga al giorno, non una per log
+                boolean noNet = e instanceof java.net.UnknownHostException || e.getCause() instanceof java.net.UnknownHostException;
+                if (!noNet || !day.equals(netDay)) {
+                    if (noNet) netDay = day;
+                    Store.event(ctx, "log.invio: via ponte · " + name + " · errore " + e.getClass().getSimpleName()
+                            + ", resta in coda" + (noNet ? " (senza rete: questa riga una volta al giorno)" : ""));
+                }
                 return "non inviato (rete), riprovo al prossimo invio";
             }
             int o = outcome(http);
@@ -170,6 +177,49 @@ public final class LogSend {
             Store.event(ctx, "log.invio: via ponte · " + name + " · HTTP " + http + ", resta in coda");
             return "non inviato (HTTP " + http + "), riprovo al prossimo invio";
         }
+    }
+
+    private static volatile String netDay = "";
+
+    /** 1.4.10: log "uscita" solo se c'è un fatto da guardare; altrimenti le righe aspettano il giornaliero. */
+    static void onExit(Context c) {
+        if (Store.notableUnsent()) {
+            String why = Store.notableWhy();
+            Store.event(c, "log.regola: uscita inviata (fatto da guardare: " + why + ")");
+            send(c, "uscita", null);
+            lastRule = "uscita inviata (fatto: " + why + ")";
+        } else if (Store.unsent()) {
+            lastRule = "uscita non inviata: niente di nuovo, righe tenute per il giornaliero";
+            Store.event(c, "log.regola: uscita senza fatti nuovi, righe tenute per il log giornaliero");
+        }
+    }
+
+    private static volatile String lastRule = "nessuna uscita ancora in questa sessione";
+
+    /** 1.4.10: al primo avvio del giorno, un log "giornaliero" con le righe del giorno prima (se ce ne sono). */
+    static void dailyIfNeeded(Context c) {
+        Context a = c.getApplicationContext();
+        String today = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
+        android.content.SharedPreferences p = a.createDeviceProtectedStorageContext().getSharedPreferences("mg4clima_log", Context.MODE_PRIVATE);
+        String last = p.getString("giornaliero", "");
+        if (today.equals(last)) return;
+        p.edit().putString("giornaliero", today).apply();
+        if (last.isEmpty()) return;   // prima volta con la 1.4.10: si parte da oggi
+        if (Store.hasPending(a)) {
+            Store.event(a, "log.regola: log giornaliero con le righe dal " + last);
+            send(a, "giornaliero", null);
+        }
+    }
+
+    /** 1.4.10: controllo automatico della regola dei log (verifica.log). */
+    static String ruleCheck(Context c) {
+        android.content.SharedPreferences p = c.getApplicationContext().createDeviceProtectedStorageContext()
+                .getSharedPreferences("mg4clima_log", Context.MODE_PRIVATE);
+        String last = p.getString("giornaliero", "");
+        String today = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
+        if (last.isEmpty()) return Verifiche.NA + " (giornaliero non ancora controllato)";
+        return (today.equals(last) ? Verifiche.OK + " giornaliero controllato oggi" : Verifiche.KO + " giornaliero fermo al " + last)
+                + " · " + lastRule + (Store.notableUnsent() ? " · fatto da inviare: " + Store.notableWhy() : "");
     }
 
     private static boolean keyPaused() {

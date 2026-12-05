@@ -185,15 +185,17 @@ public final class ClimaActivity extends Activity {
         super.onStart();
         client.start(this::onState);
         h.post(clock);
+        LogSend.dailyIfNeeded(this);   // 1.4.10
     }
 
     @Override
     protected void onStop() {
         resumed = false;   // 1.4.5: anche se onPause non bastasse
         // diagnostica nei log quando si esce (se ci sono eventi nuovi, al massimo ogni 2 minuti)
+        // 1.4.10: solo se c'è un fatto da guardare (errore, ✗, novità, sostituzione); altrimenti il log giornaliero
         if (Store.unsent() && System.currentTimeMillis() - lastSend > 120_000) {
-            lastSend = System.currentTimeMillis();
-            LogSend.send(this, "uscita", null);
+            if (Store.notableUnsent()) lastSend = System.currentTimeMillis();
+            LogSend.onExit(this);
         }
         client.stop();
         h.removeCallbacks(clock);
@@ -451,6 +453,15 @@ public final class ClimaActivity extends Activity {
                     view.setShowLabels(v);
                     Store.event(this, "scritte sui pulsanti " + (v ? "mostrate" : "nascoste"));
                 }), false);
+        // 1.4.10: durata dello sbrinamento rapido (5 / 10 / 15 minuti, 10 di serie)
+        final int[] qd = {5, 10, 15};
+        int qdNow = Store.quickDefrostMinutes(this);
+        s.row(c0, L.s(R.string.s_quick_defrost), L.s(R.string.s_quick_defrost_sub),
+                s.choices(new String[]{L.f(R.string.u_minutes, 5), L.f(R.string.u_minutes, 10), L.f(R.string.u_minutes, 15)},
+                        qdNow == 5 ? 0 : qdNow == 15 ? 2 : 1, i -> {
+                            Store.setQuickDefrostMinutes(this, qd[i]);
+                            Store.event(this, "clima.sbrinamentoRapido: durata " + qd[i] + " min");
+                        }), false);
         s.row(c0, L.s(R.string.s_defrost_tiles), L.s(R.string.s_defrost_tiles_sub),
                 s.toggle(Store.defrostTiles(this), v -> {
                     Store.setDefrostTiles(this, v);

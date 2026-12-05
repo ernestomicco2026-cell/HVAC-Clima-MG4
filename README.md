@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Clima-1.4.9.apk"><img alt="Scarica / Download 1.4.9" src="https://img.shields.io/badge/Scarica%20%2F%20Download-1.4.9-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Clima-1.4.10.apk"><img alt="Scarica / Download 1.4.10" src="https://img.shields.io/badge/Scarica%20%2F%20Download-1.4.10-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -69,6 +69,12 @@
 <sub><b>Comandi a destra</b> con la guida a sinistra · <i><b>Controls on the right</b> with left-hand drive</i></sub></td>
 <td width="50%" valign="top"><img src="docs/guida-destra-comandi-sinistra-giorno.png" alt="Comandi a sinistra con la guida a destra" width="100%"><br>
 <sub><b>Comandi a sinistra</b> con la guida a destra · <i><b>Controls on the left</b> with right-hand drive</i></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/sbrinamento-rapido-giorno.png" alt="Tasto Sbrinamento rapido" width="100%"><br>
+<sub><b>Sbrinamento rapido</b> (tasto «Rapido») · <i><b>Quick defrost</b> ("Quick" button)</i></sub></td>
+<td width="50%" valign="top"><img src="docs/sbrinamento-rapido-acceso-notte.png" alt="Sbrinamento rapido acceso" width="100%"><br>
+<sub><b>Sbrinamento rapido acceso</b>, minuti che mancano · <i><b>Quick defrost on</b>, minutes left</i></sub></td>
 </tr>
 </table>
 
@@ -221,7 +227,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/), poi scegli uno dei due me
 
 **Metodo 1 — Da chiavetta USB (senza computer).** Serve poter aprire un file manager sull'infotainment.
 
-1. Copia `MG4Clima-1.4.9.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Clima-1.4.10.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta, apri il file manager e tocca l'APK.
 3. Se Android dice che non può installare app da questa fonte: tocca **Impostazioni**, attiva **Consenti da questa
    fonte** e torna indietro.
@@ -231,7 +237,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/), poi scegli uno dei due me
 collegato all'auto. Il firmware MG può bloccare l'installazione normale delle app: l'opzione `-f` la permette.
 
 ```bash
-adb install -r -f MG4Clima-1.4.9.apk
+adb install -r -f MG4Clima-1.4.10.apk
 ```
 
 Poi apri il clima come al solito (tasto, barra o launcher): al primo avvio MG4 Clima si attiva da sola.
@@ -294,6 +300,11 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 1.4.10
+- **Animazioni dell'aria di nuovo visibili sulla SWI69 e SWI132** (issue #20): con la direzione decisa dall'auto (AUTO, valore 7) si vede un flusso tenue verso il viso con la scritta «Direzione dell'aria automatica». Nel log ogni cambio di direzione è scritto con il valore dell'auto e cosa vuol dire.
+- **Nuovo tasto Sbrinamento rapido** («Rapido», icona del parabrezza con MAX): accende insieme parabrezza, lunotto, ventola al massimo, aria sul parabrezza e A/C. Ripremendolo, o dopo 5 / 10 / 15 minuti (Impostazioni › Schermata, 10 di serie), rimette com'era quello che aveva cambiato.
+- **Meno log: uno al giorno se va tutto bene.** Chiudendo l'app il log parte solo se c'è stato un errore o una novità; il resto arriva in un log «giornaliero» il giorno dopo. Senza rete, una sola riga al giorno.
 
 #### 1.4.9
 - **Comandi a destra o a sinistra** (issue #18): nuova voce Impostazioni › Schermata › «Lato dei comandi»: Segui la guida (di serie), Sinistra o Destra. Con Sinistra o Destra si spostano solo i comandi, il disegno del cruscotto resta com'è. Vale anche per il pannello sopra Android Auto e CarPlay.
@@ -635,7 +646,7 @@ Download the APK from the [`releases/`](releases/) folder, then choose one of th
 
 **Method 1 — From a USB stick (no computer).** You need to be able to open a file manager on the infotainment.
 
-1. Copy `MG4Clima-1.4.9.apk` to a USB stick formatted as **FAT32** or **exFAT**.
+1. Copy `MG4Clima-1.4.10.apk` to a USB stick formatted as **FAT32** or **exFAT**.
 2. Insert the stick, open the file manager and tap the APK.
 3. If Android says it can't install apps from this source: tap **Settings**, enable **Allow from this source** and go back.
 4. Tap **Install**.
@@ -644,7 +655,7 @@ Download the APK from the [`releases/`](releases/) folder, then choose one of th
 connected to the car. The MG firmware may block normal app installation: the `-f` option allows it.
 
 ```bash
-adb install -r -f MG4Clima-1.4.9.apk
+adb install -r -f MG4Clima-1.4.10.apk
 ```
 
 Then open the climate as usual (button, bar or launcher): on first start MG4 Clima activates itself.
@@ -704,6 +715,11 @@ Even just **€2** is a precious help to keep developing and testing new version
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 1.4.10
+- **Air animations visible again on the SWI69 and SWI132** (issue #20): when the car decides the direction (AUTO, value 7) a soft flow towards the face is shown with "Automatic air direction". Every direction change is logged with the car's value and its meaning.
+- **New Quick defrost button** ("Quick", windscreen icon with MAX): turns on windscreen, rear window, fan at maximum, air to the windscreen and A/C together. Pressing it again, or after 5 / 10 / 15 minutes (Settings › Screen, 10 by default), puts back what it changed.
+- **Fewer logs: one a day if all is well.** When the app closes a log is sent only after an error or something new; the rest arrives in one "daily" log the next day. Without network, a single line per day.
 
 #### 1.4.9
 - **Controls on the right or on the left** (issue #18): new item Settings › Screen › "Controls side": Follow driving side (default), Left or Right. With Left or Right only the controls move, the dashboard drawing stays as it is. It also applies to the panel over Android Auto and CarPlay.

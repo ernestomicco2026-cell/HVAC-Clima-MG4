@@ -229,6 +229,12 @@ public final class HvacClient {
         backend.unbind();
     }
 
+    /** 1.4.10: esegue un lavoro sul thread del clima (per lo sbrinamento rapido). */
+    public void post(Runnable r) {
+        Handler b = bg;
+        if (b != null) b.post(r);
+    }
+
     public boolean running() {
         return running;
     }

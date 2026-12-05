@@ -55,6 +55,11 @@
     <string name="s_seats_auto" formatted="false">Automatisch</string>
     <string name="s_seats_normal" formatted="false">Normal</string>
     <string name="s_seats_swapped" formatted="false">Getauscht</string>
+    <string name="t_quick_defrost_tile" formatted="false">Schnell</string>
+    <string name="t_quick_defrost_left">Schnell · %1$d min</string>
+    <string name="s_quick_defrost" formatted="false">Schnell-Enteisen: Dauer</string>
+    <string name="s_quick_defrost_sub" formatted="false">Danach kehrt das Klima zum vorherigen Zustand zurück</string>
+    <string name="u_minutes">%1$d Min.</string>
     <string name="s_left" formatted="false">Links</string>
     <string name="s_right" formatted="false">Rechts</string>
     <string name="s_dash" formatted="false">Armaturenbrett</string>

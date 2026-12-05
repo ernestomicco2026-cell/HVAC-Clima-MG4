@@ -1,9 +1,9 @@
 {
   "MG4Clima": {
-    "version": "1.4.9",
-    "apk": "releases/MG4Clima-1.4.9.apk",
-    "size": 547745,
-    "sha256": "1d6082a9255dc70b9cefdcc462b51a02e84d8d4bac59529007d2c45d7b5fd736",
-    "notes": "Comandi a destra o a sinistra (Impostazioni › Schermata › Lato dei comandi); con la guida a destra i sedili guidatore e passeggero si invertono da soli (Sedili: Automatico / Normali / Invertiti); controlli automatici nella diagnostica."
+    "version": "1.4.10",
+    "apk": "releases/MG4Clima-1.4.10.apk",
+    "size": 555937,
+    "sha256": "bba91a87fcd345f3af2b08d09ceeaeb119f065173af4b0c61371e9cf65f8f445",
+    "notes": "Animazioni dell'aria di nuovo visibili sulla SWI69 e SWI132 (anche con la direzione in AUTO); nuovo tasto Sbrinamento rapido; meno log: uno al giorno se va tutto bene."
   }
 }

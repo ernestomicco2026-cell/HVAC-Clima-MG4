@@ -168,6 +168,24 @@ public final class Store {
     }
 
     /** 1.4.6 (issue #12): scambio dei sedili guida/passeggero (comandi e letture), spento di serie. */
+    /** 1.4.10: sbrinamento rapido: durata in minuti (5 / 10 / 15, 10 di serie) e "acceso, da rimettere com'era". */
+    public static int quickDefrostMinutes(Context c) {
+        int m = sp(c).getInt("sbrinamentoRapidoMin", 10);
+        return m == 5 || m == 15 ? m : 10;
+    }
+
+    public static void setQuickDefrostMinutes(Context c, int m) {
+        sp(c).edit().putInt("sbrinamentoRapidoMin", m).apply();
+    }
+
+    static boolean quickDefrostPending(Context c) {
+        return sp(c).getBoolean("sbrinamentoRapidoAcceso", false);
+    }
+
+    static void setQuickDefrostPending(Context c, boolean on) {
+        sp(c).edit().putBoolean("sbrinamentoRapidoAcceso", on).apply();
+    }
+
     /** 1.4.9 (issue #12): sedili guida/passeggero. Automatico = invertiti con la guida a destra (di serie). */
     public static final int SEATS_AUTO = 0, SEATS_NORMAL = 1, SEATS_SWAPPED = 2;
 
@@ -545,10 +563,102 @@ public final class Store {
 
     public static synchronized void markSent() {
         sentCount = eventCount;
+        notable = false;
+    }
+
+    // ---- 1.4.10: meno log ------------------------------------------------------------------------------------------
+    // Il log "uscita" parte solo se dall'ultimo invio c'è stato un fatto da guardare (errore, ✗, novità di versione,
+    // sostituzione accesa/spenta). Le altre righe restano in un file (anche se il processo si chiude) e partono nel
+    // log "giornaliero" al primo avvio del giorno dopo, o con "Invia log".
+    private static final java.util.regex.Pattern NOTABLE = java.util.regex.Pattern.compile(
+            "✗|[Ee]rrore|ERRORE|Exception|eccezione|non riuscit|fallit|novità della|sostituzione (attivata|spenta)");
+    private static final java.util.regex.Pattern NET = java.util.regex.Pattern.compile(
+            "UnknownHost|Unable to resolve|senza rete|log\\.invio");
+    private static boolean notable;
+    private static String notableWhy = "";
+    /** Righe rimaste nel file da un processo precedente (null = non ancora lette). */
+    private static String before;
+
+    static boolean isNotable(String what) {
+        return NOTABLE.matcher(what).find() && !NET.matcher(what).find();
+    }
+
+    /** Fatto da guardare dall'ultimo invio (per il log "uscita"). */
+    public static synchronized boolean notableUnsent() {
+        return notable;
+    }
+
+    static synchronized String notableWhy() {
+        return notableWhy;
+    }
+
+    private static File pendingFile(Context c) {
+        return new File(c.getApplicationContext().createDeviceProtectedStorageContext().getFilesDir(), "eventi-da-inviare.txt");
+    }
+
+    private static void loadBefore(Context c) {
+        if (before != null) return;
+        before = "";
+        try {
+            File f = pendingFile(c);
+            if (f.exists() && f.length() > 0) {
+                byte[] b = new byte[(int) Math.min(f.length(), 300_000)];
+                try (java.io.RandomAccessFile r = new java.io.RandomAccessFile(f, "r")) {
+                    r.seek(f.length() - b.length);
+                    r.readFully(b);
+                }
+                before = new String(b, "UTF-8");
+            }
+        } catch (Throwable e) {
+            Log.w(TAG, "eventi in attesa: " + e);
+        }
+    }
+
+    private static void appendPending(Context c, String line) {
+        try {
+            File f = pendingFile(c);
+            if (f.length() > 400_000) {   // tetto: si tiene la parte finale (gli ultimi 200 KB del file)
+                byte[] b = new byte[200_000];
+                try (java.io.RandomAccessFile r = new java.io.RandomAccessFile(f, "r")) {
+                    r.seek(f.length() - b.length);
+                    r.readFully(b);
+                }
+                try (FileOutputStream o = new FileOutputStream(f)) {
+                    o.write(b);
+                }
+            }
+            try (FileOutputStream o = new FileOutputStream(f, true)) {
+                o.write((line + "\n").getBytes("UTF-8"));
+            }
+        } catch (Throwable e) {
+            Log.w(TAG, "eventi in attesa: " + e);
+        }
+    }
+
+    /** Righe in attesa di invio (anche di processi precedenti), per il log giornaliero. */
+    static synchronized boolean hasPending(Context c) {
+        loadBefore(c);
+        return eventCount != sentCount || !before.isEmpty() || pendingFile(c).length() > 0;
+    }
+
+    /** Dopo un invio: il file degli eventi in attesa si svuota (le righe sono nel log appena preparato). */
+    static synchronized void clearPending(Context c) {
+        loadBefore(c);
+        before = "";
+        try {
+            new FileOutputStream(pendingFile(c)).close();
+        } catch (Throwable ignored) {
+        }
     }
 
     public static synchronized void event(Context c, String what) {
         eventCount++;
+        if (isNotable(what) && !notable) {   // 1.4.10
+            notable = true;
+            notableWhy = what.length() > 80 ? what.substring(0, 80) : what;
+        }
+        loadBefore(c);
+        appendPending(c, new SimpleDateFormat("dd/MM HH:mm:ss", Locale.US).format(new Date()) + "  " + what);
         String line = new SimpleDateFormat("HH:mm:ss", Locale.US).format(new Date()) + "  " + what;
         Log.i(TAG, what);
         EVENTS.addLast(line);
@@ -611,6 +721,8 @@ public final class Store {
         sb.append("\n== STATO LETTO ==\n").append(lastState).append('\n');
         sb.append("\n== EVENTI ==\n");
         for (String e : EVENTS) sb.append(e).append('\n');
+        // 1.4.10: righe di sessioni precedenti non ancora inviate (il processo si è chiuso prima del log)
+        if (before != null && !before.isEmpty()) sb.append("\neventi di prima, non ancora inviati:\n").append(before);
         return sb.toString();
     }
 

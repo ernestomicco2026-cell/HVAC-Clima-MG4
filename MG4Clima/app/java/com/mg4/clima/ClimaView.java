@@ -205,13 +205,21 @@ public final class ClimaView extends View {
         return m == MODE_HEAT ? C_HEAT : m == MODE_COOL ? C_COOL : C_KEEP;
     }
 
+    /** 1.4.10: 1 = aria normale, meno di 1 = flusso tenue (direzione decisa dall'auto in AUTO). */
+    private float flowAlpha = 1f;
+
+    /** Opacità dei flussi (0..255 → maschera ARGB) con il flusso tenue applicato. */
+    private int fa(int a) {
+        return Math.round(a * flowAlpha) << 24;
+    }
+
     /** Un soffio: traccia tenue fissa + tratti che scorrono. */
     private void stream(Canvas c, Path pa, float w, int color, float[] dash, float offset) {
         stroke(color, w);
-        p.setAlpha(56);
+        p.setAlpha(Math.round(56 * flowAlpha));
         c.drawPath(pa, p);
         stroke(color, w);
-        p.setAlpha(animated ? 242 : 200);
+        p.setAlpha(Math.round((animated ? 242 : 200) * flowAlpha));
         p.setPathEffect(new DashPathEffect(dash, animated ? offset : 0));
         c.drawPath(pa, p);
         p.setPathEffect(null);
@@ -405,6 +413,11 @@ public final class ClimaView extends View {
 
         boolean usable = st.usable(), on = st.on();
         boolean[] dir = st.directions();
+        // 1.4.10 (issue #20): direzione 7 = decisa dall'auto in AUTO (SWI68/69/132/133): l'auto non dice quale,
+        // quindi un flusso tenue verso il viso (con la scritta "Direzione dell'aria automatica" sotto la colonna)
+        boolean autoAir = on && st.blowerMode == 7;
+        boolean[] flow = autoAir ? new boolean[]{false, true, false} : dir;
+        flowAlpha = autoAir ? .45f : 1f;
         int fan = st.fan == HvacClient.FAN_AUTO ? Math.max(1, st.fanMax / 2) : Math.max(0, st.fan);
         boolean warm = st.temp >= 25;
         float target = warm ? 1f : 0f;
@@ -427,14 +440,14 @@ public final class ClimaView extends View {
 
         // ---- cruscotto: a immagini (1.2.0); se le immagini non si caricano, il disegno classico di prima
         if (ensureImages()) {
-            drawImageDash(c, on, dir, fan, flowColor, st.frontDefrost == 1, st.wheel == 3);
+            drawImageDash(c, on, flow, fan, flowColor, st.frontDefrost == 1, st.wheel == 3);
         } else {
             c.save();
             if (rhd) {
                 c.translate(2 * cx, 0);
                 c.scale(-1, 1);
             }
-            drawDash(c, cx, on, dir, fan, fl, fl2, st.frontDefrost == 1, st.wheel == 3);
+            drawDash(c, cx, on, flow, fan, fl, fl2, st.frontDefrost == 1, st.wheel == 3);
             c.restore();
             drawDashTexts(c, cx);
         }
@@ -459,7 +472,7 @@ public final class ClimaView extends View {
         drawGlows(c);   // 1.4.8: bagliore al tocco / joystick sopra i pulsanti
         c.restore();
         // aria animata: prossimo fotogramma tra 40 ms se c'è aria che esce o se il colore sta ancora cambiando
-        if (animated && (on && (dir[0] || dir[1] || dir[2]) || Math.abs(warmth - (warm ? 1f : 0f)) > .001f || colorMoving)) postInvalidateDelayed(40);
+        if (animated && (on && (flow[0] || flow[1] || flow[2]) || Math.abs(warmth - (warm ? 1f : 0f)) > .001f || colorMoving)) postInvalidateDelayed(40);
     }
 
     private void drawDash(Canvas c, float cx, boolean on, boolean[] dir, int fan, int fl, int fl2, boolean frontDef, boolean wheelHot) {
@@ -528,7 +541,7 @@ public final class ClimaView extends View {
                     p.setPathEffect(new DashPathEffect(new float[]{22, 30}, -(phase * sp) + k * 17));
                 }
                 stroke(0xFF000000, 4.5f);
-                p.setShader(new LinearGradient(x0, y0, x2, y2, (fl & 0xFFFFFF) | (animated ? 0xE6000000 : 0x99000000),
+                p.setShader(new LinearGradient(x0, y0, x2, y2, (fl & 0xFFFFFF) | fa(animated ? 0xE6 : 0x99),
                         fl2 & 0xFFFFFF, Shader.TileMode.CLAMP));
                 c.drawPath(path, p);
                 p.setPathEffect(null);
@@ -587,7 +600,7 @@ public final class ClimaView extends View {
                         p.setPathEffect(new DashPathEffect(new float[]{34, 40}, -(phase * speed) + k * 23 + o * .37f));
                     }
                     stroke(0xFF000000, w);
-                    p.setShader(new LinearGradient(x0, y0, x2, y2, (fl & 0xFFFFFF) | (animated ? 0xF2000000 : 0xD9000000),
+                    p.setShader(new LinearGradient(x0, y0, x2, y2, (fl & 0xFFFFFF) | fa(animated ? 0xF2 : 0xD9),
                             fl2 & 0xFFFFFF, Shader.TileMode.CLAMP));
                     c.drawPath(path, p);
                     p.setPathEffect(null);
@@ -840,8 +853,8 @@ public final class ClimaView extends View {
     }
 
     private void drawTiles(Canvas c, boolean usable, boolean on, boolean[] dir) {
-        String[] ids = {"auto", "ac", "eco", "vetro", "viso", "piedi", "ricircolo", "parabrezza", "lunotto", "volante",
-                "sedileGuida", "sedilePasseggero"};
+        String[] ids = {"auto", "ac", "eco", "vetro", "viso", "piedi", "ricircolo", "sbrinRapido", "parabrezza", "lunotto",
+                "volante", "sedileGuida", "sedilePasseggero"};
         List<String> order = new ArrayList<>();
         for (String id : ids) {
             if (id.startsWith("sedile") && !st.hasSeatHeat()) continue;
@@ -877,6 +890,10 @@ public final class ClimaView extends View {
                     active = on && (st.loop == 0 || st.loop == 2);
                     ic = recircIcon(st.loop);
                     label = L.s(st.loop == 0 ? R.string.t_recirc : st.loop == 2 ? R.string.t_recirc_auto : R.string.t_fresh);
+                    break;
+                case "sbrinRapido":   // 1.4.10: sbrinamento rapido (icona del parabrezza con "MAX")
+                    hot = SbrinamentoRapido.active(); active = hot; ic = R.drawable.clima_sbrinamento_anteriore;
+                    label = hot ? L.f(R.string.t_quick_defrost_left, SbrinamentoRapido.minutesLeft()) : L.s(R.string.t_quick_defrost_tile);
                     break;
                 case "parabrezza": hot = st.frontDefrost == 1; active = hot; ic = R.drawable.clima_sbrinamento_anteriore; label = L.s(R.string.t_front); break;
                 case "lunotto": hot = st.rearDefrost == 1; active = hot; ic = R.drawable.clima_sbrinamento_posteriore; label = L.s(R.string.t_rear); break;
@@ -927,6 +944,7 @@ public final class ClimaView extends View {
             }
             icon(c, ic, mx - iw / 2, iy, iw, ih, fg);
             if (flip) c.restore();
+            if (id.equals("sbrinRapido")) text(c, "MAX", x + tw - 12, top + 26, 15, fg, Paint.Align.RIGHT, bold);   // sigla uguale in tutte le lingue
             float my = areaBot + 6;
             if (seat) for (int i = 0; i < 3; i++) rr(c, mx - 33 + i * 26, my, 20, 6, 3, i < level ? HEAT : TRACK, 0, 0);
             if (dashes) {   // 1.2.0: intensità di AUTO (bassa / media / alta), si cambia toccando AUTO

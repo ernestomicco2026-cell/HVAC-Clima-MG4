@@ -55,6 +55,11 @@
     <string name="s_seats_auto" formatted="false">Otomatik</string>
     <string name="s_seats_normal" formatted="false">Normal</string>
     <string name="s_seats_swapped" formatted="false">Değiştirilmiş</string>
+    <string name="t_quick_defrost_tile" formatted="false">Hızlı</string>
+    <string name="t_quick_defrost_left">Hızlı · %1$d dk</string>
+    <string name="s_quick_defrost" formatted="false">Hızlı buz çözme: süre</string>
+    <string name="s_quick_defrost_sub" formatted="false">Bu süreden sonra klima önceki haline döner</string>
+    <string name="u_minutes">%1$d dk</string>
     <string name="s_left" formatted="false">Sol</string>
     <string name="s_right" formatted="false">Sağ</string>
     <string name="s_dash" formatted="false">Gösterge paneli</string>

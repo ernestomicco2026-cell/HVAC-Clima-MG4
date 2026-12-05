@@ -545,6 +545,8 @@ public final class ClimaGuard extends AccessibilityService {
         instance = this;
         connectedAt = up;
         avvio("servizio collegato");   // 1.4.6: riga clima.avvio
+        SbrinamentoRapido.onServiceStart(this);   // 1.4.10
+        LogSend.dailyIfNeeded(this);   // 1.4.10: il log "giornaliero" del giorno prima
         // 1.4.6 (issue #15): l'app davanti si legge subito, non solo dal prossimo evento di finestra
         main.post(() -> {
             String top = topPackage();
