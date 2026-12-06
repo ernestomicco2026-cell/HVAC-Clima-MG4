@@ -201,7 +201,7 @@
     <string name="b_try" formatted="false">Try</string>
     <string name="n_title">What\'s new in %1$s</string>
     <string name="n_sub" formatted="false">What changes in this version</string>
-    <string name="n_body" formatted="false">• With Android Auto the first touch on the top bar opens MG4 Climate straight away\n• The dark theme chosen in the launcher is always followed; new Theme option: Automatic, Light, Dark\n• Temperature with up/down arrows and fan with left/right, like the joystick\n• New option to swap the driver and passenger seat\n• The panel over Android Auto and CarPlay changes theme while open</string>
+    <string name="n_body" formatted="false">• On Wi-Fi updates download by themselves; on the car\'s mobile data MG4 Climate asks first (Settings › Version and updates)\n• New icon, matching the other MG4 apps\n• Uninstall is at the bottom of the settings, in red, and puts everything back first</string>
     <string name="s_joy_conflict" formatted="false">Another app uses the joystick</string>
     <string name="s_joy_conflict_sub">%1$s can take the same steering-wheel keys: turn the joystick off in the other app to use it with MG4 Climate</string>
     <string name="s_proj" formatted="false">Climate during Android Auto and CarPlay</string>
@@ -222,6 +222,13 @@
     <string name="r_update_title">MG4 Climate %1$s available</string>
     <string name="r_update_msg" formatted="false">There is a new version of MG4 Climate.</string>
     <string name="b_ok" formatted="false">OK</string>
+    <string name="s_data_ask" formatted="false">On mobile data: ask first</string>
+    <string name="s_data_ask_sub" formatted="false">On Wi-Fi updates download by themselves. On the car\'s mobile data MG4 Climate asks before downloading.</string>
+    <string name="c_data_title">Update %1$s</string>
+    <string name="c_data_msg">You are connected through the car\'s mobile data, which has few MB. Download %1$s MB anyway?</string>
+    <string name="u_wait_data">Waiting for Wi-Fi (%1$s MB): on mobile data I only download with your OK</string>
+    <string name="u_paused" formatted="false">Download paused: the network switched to mobile data. On Wi-Fi it resumes where it stopped.</string>
+    <string name="b_download" formatted="false">Download</string>
     <string name="b_later" formatted="false">Later</string>
     <string name="u_bad_sign" formatted="false">different signature: not installed</string>
 </resources>

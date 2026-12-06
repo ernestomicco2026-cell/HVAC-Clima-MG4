@@ -201,7 +201,7 @@
     <string name="b_try" formatted="false">Probar</string>
     <string name="n_title">Novedades de la %1$s</string>
     <string name="n_sub" formatted="false">Qué cambia en esta versión</string>
-    <string name="n_body" formatted="false">• Con Android Auto el primer toque en la barra superior abre MG4 Clima de inmediato\n• El tema oscuro elegido en el launcher se sigue siempre; nueva opción Tema: Automático, Claro, Oscuro\n• Temperatura con flechas arriba/abajo y ventilador con izquierda/derecha, como el joystick\n• Nueva opción para invertir el asiento del conductor y el del pasajero\n• El panel sobre Android Auto y CarPlay cambia de tema aunque esté abierto</string>
+    <string name="n_body" formatted="false">• Con Wi-Fi las actualizaciones se descargan solas; con los datos móviles del coche MG4 Clima pregunta antes (Ajustes › Versión y actualizaciones)\n• Nuevo icono, igual que las otras apps MG4\n• Desinstalar está al final de los ajustes, en rojo, y antes deja todo como estaba</string>
     <string name="s_joy_conflict" formatted="false">Otra app usa el joystick</string>
     <string name="s_joy_conflict_sub">%1$s puede tomar las mismas teclas del volante: desactiva el joystick en la otra app para usarlo con MG4 Clima</string>
     <string name="s_proj" formatted="false">Clima durante Android Auto y CarPlay</string>
@@ -222,6 +222,13 @@
     <string name="r_update_title">MG4 Clima %1$s disponible</string>
     <string name="r_update_msg" formatted="false">Hay una versión nueva de MG4 Clima.</string>
     <string name="b_ok" formatted="false">OK</string>
+    <string name="s_data_ask" formatted="false">Con datos móviles: preguntar antes</string>
+    <string name="s_data_ask_sub" formatted="false">Con Wi-Fi las actualizaciones se descargan solas. Con los datos móviles del coche MG4 Clima pregunta antes de descargar.</string>
+    <string name="c_data_title">Actualización %1$s</string>
+    <string name="c_data_msg">Estás conectado con los datos móviles del coche, que tienen pocos MB. ¿Descargo igualmente %1$s MB?</string>
+    <string name="u_wait_data">Esperando el Wi-Fi (%1$s MB): con datos móviles solo descargo con tu permiso</string>
+    <string name="u_paused" formatted="false">Descarga en pausa: la red pasó a datos móviles. Con Wi-Fi sigue donde se quedó.</string>
+    <string name="b_download" formatted="false">Descargar</string>
     <string name="b_later" formatted="false">Más tarde</string>
     <string name="u_bad_sign" formatted="false">firma distinta: no instalado</string>
 </resources>

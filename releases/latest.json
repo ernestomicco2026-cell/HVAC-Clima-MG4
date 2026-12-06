@@ -1,9 +1,9 @@
 {
   "MG4Clima": {
-    "version": "1.4.10",
-    "apk": "releases/MG4Clima-1.4.10.apk",
-    "size": 555937,
-    "sha256": "bba91a87fcd345f3af2b08d09ceeaeb119f065173af4b0c61371e9cf65f8f445",
-    "notes": "Animazioni dell'aria di nuovo visibili sulla SWI69 e SWI132 (anche con la direzione in AUTO); nuovo tasto Sbrinamento rapido; meno log: uno al giorno se va tutto bene."
+    "version": "1.5.0",
+    "apk": "releases/MG4Clima-1.5.0.apk",
+    "size": 580889,
+    "sha256": "baa9eee8b58ab016f00f8f32a25cff408c346a86e8793f373eb2f23751386962",
+    "notes": "In Wi-Fi gli aggiornamenti si scaricano da soli, con la connessione dati MG4 Clima chiede prima; icona nuova; Disinstalla rosso in fondo alle impostazioni."
   }
 }

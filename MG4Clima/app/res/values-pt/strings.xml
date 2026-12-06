@@ -201,7 +201,7 @@
     <string name="b_try" formatted="false">Testar</string>
     <string name="n_title">Novidades da %1$s</string>
     <string name="n_sub" formatted="false">O que muda nesta versão</string>
-    <string name="n_body" formatted="false">• Com o Android Auto o primeiro toque na barra superior abre logo o MG4 Clima\n• O tema escuro escolhido no launcher é sempre seguido; nova opção Tema: Automático, Claro, Escuro\n• Temperatura com setas cima/baixo e ventilador com esquerda/direita, como o joystick\n• Nova opção para trocar o banco do condutor e o do passageiro\n• O painel sobre o Android Auto e o CarPlay muda de tema mesmo aberto</string>
+    <string name="n_body" formatted="false">• Com Wi-Fi as atualizações transferem-se sozinhas; com os dados móveis do carro o MG4 Clima pergunta antes (Definições › Versão e atualizações)\n• Novo ícone, igual às outras apps MG4\n• Desinstalar está no fim das definições, a vermelho, e antes repõe tudo como estava</string>
     <string name="s_joy_conflict" formatted="false">Outra app usa o joystick</string>
     <string name="s_joy_conflict_sub">%1$s pode ficar com as mesmas teclas do volante: desative o joystick na outra app para o usar com o MG4 Clima</string>
     <string name="s_proj" formatted="false">Clima durante o Android Auto e o CarPlay</string>
@@ -222,6 +222,13 @@
     <string name="r_update_title">MG4 Clima %1$s disponível</string>
     <string name="r_update_msg" formatted="false">Há uma versão nova do MG4 Clima.</string>
     <string name="b_ok" formatted="false">OK</string>
+    <string name="s_data_ask" formatted="false">Com dados móveis: perguntar antes</string>
+    <string name="s_data_ask_sub" formatted="false">Com Wi-Fi as atualizações transferem-se sozinhas. Com os dados móveis do carro o MG4 Clima pergunta antes de transferir.</string>
+    <string name="c_data_title">Atualização %1$s</string>
+    <string name="c_data_msg">Estás ligado pelos dados móveis do carro, que têm poucos MB. Transfiro mesmo assim %1$s MB?</string>
+    <string name="u_wait_data">À espera do Wi-Fi (%1$s MB): com dados móveis só transfiro com o teu OK</string>
+    <string name="u_paused" formatted="false">Transferência em pausa: a rede passou para dados móveis. Com Wi-Fi continua onde parou.</string>
+    <string name="b_download" formatted="false">Transferir</string>
     <string name="b_later" formatted="false">Mais tarde</string>
     <string name="u_bad_sign" formatted="false">assinatura diferente: não instalado</string>
 </resources>

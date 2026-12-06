@@ -15,6 +15,8 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- invio della diagnostica nel repository privato dei log -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 1.5.0: Wi-Fi o connessione dati dell'auto, per la regola degli scaricamenti (permesso normale, dato da Android) -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- chiudere il menù a tendina che il sistema apre all'accensione del clima -->
     <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
     <!-- bloccare il menù a tendina mentre MG4 Clima è aperta (firma di sistema) -->
@@ -34,7 +36,7 @@
 
     <application
         android:label="@string/app_name"
-        android:icon="@drawable/ic_clima"
+        android:icon="@mipmap/ic_clima"
         android:allowBackup="false"
         android:hardwareAccelerated="true"
         android:directBootAware="true"
@@ -87,6 +89,13 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
+
+        <!-- 1.5.0: lavoro pianificato che parte solo col Wi-Fi (NETWORK_TYPE_UNMETERED) per riprendere uno scaricamento -->
+        <service
+            android:name=".AttesaWifi"
+            android:directBootAware="true"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <!-- 1.4.5: HomeRescue, copiata da Mg4-Launcher-SWI68/extra/HomeRescue (classe autonoma) -->
         <receiver android:name="com.mg4.homerescue.HomeRescue" android:exported="true">

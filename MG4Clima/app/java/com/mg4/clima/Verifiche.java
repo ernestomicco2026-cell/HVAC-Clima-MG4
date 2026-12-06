@@ -87,6 +87,9 @@ final class Verifiche {
         return b.toString().trim().replace(' ', '+');
     }
 
+    /** 1.5.0: ripristino prima della disinstallazione (scritto da {@link Ripristino}). */
+    static volatile String disinstalla = NA + " (disinstallazione non richiesta)";
+
     private static volatile String direzione = NA + " (direzione non ancora letta)";
 
     /** Ogni valore letto deve diventare almeno una direzione (o AUTO): altrimenti l'aria non si disegna. */
@@ -116,6 +119,8 @@ final class Verifiche {
         sb.append("verifica.direzione = ").append(direzione).append('\n');   // 1.4.10
         sb.append("verifica.sbrinamentoRapido = ").append(SbrinamentoRapido.lastCheck).append('\n');
         sb.append("verifica.log = ").append(LogSend.ruleCheck(c)).append('\n');
+        sb.append("verifica.rete = ").append(Rete.check(c)).append('\n');   // 1.5.0
+        sb.append("verifica.disinstalla = ").append(disinstalla).append('\n');   // 1.5.0
         return sb.toString();
     }
 }

@@ -201,7 +201,7 @@
     <string name="b_try" formatted="false">Dene</string>
     <string name="n_title">%1$s sürümünde yenilikler</string>
     <string name="n_sub" formatted="false">Bu sürümde neler değişiyor</string>
-    <string name="n_body" formatted="false">• Android Auto açıkken üst çubuğa ilk dokunuş MG4 Klima\'yı hemen açar\n• Launcher\'da seçilen koyu tema her zaman izlenir; yeni Tema seçeneği: Otomatik, Açık, Koyu\n• Joystick gibi: sıcaklık yukarı/aşağı, fan sol/sağ oklarla\n• Sürücü ve yolcu koltuğunu değiştirmek için yeni seçenek\n• Android Auto ve CarPlay üzerindeki panel açıkken de temayı değiştirir</string>
+    <string name="n_body" formatted="false">• Wi-Fi\'de güncellemeler kendiliğinden iner; aracın mobil verisinde MG4 Klima önce sorar (Ayarlar › Sürüm ve güncellemeler)\n• Diğer MG4 uygulamalarıyla aynı yeni simge\n• Kaldır, ayarların en altında ve kırmızı; önce her şeyi eski haline getirir</string>
     <string name="s_joy_conflict" formatted="false">Başka bir uygulama joysticki kullanıyor</string>
     <string name="s_joy_conflict_sub">%1$s aynı direksiyon tuşlarını alabilir: MG4 Klima ile kullanmak için diğer uygulamada joysticki kapat</string>
     <string name="s_proj" formatted="false">Android Auto ve CarPlay sırasında klima</string>
@@ -222,6 +222,13 @@
     <string name="r_update_title">MG4 Klima %1$s mevcut</string>
     <string name="r_update_msg" formatted="false">MG4 Klima\'nın yeni bir sürümü var.</string>
     <string name="b_ok" formatted="false">Tamam</string>
+    <string name="s_data_ask" formatted="false">Mobil veride: önce sor</string>
+    <string name="s_data_ask_sub" formatted="false">Wi-Fi\'de güncellemeler kendiliğinden iner. Aracın mobil verisinde MG4 Klima indirmeden önce sorar.</string>
+    <string name="c_data_title">%1$s güncellemesi</string>
+    <string name="c_data_msg">Aracın mobil verisiyle bağlısın ve az MB\'ı var. Yine de %1$s MB indirilsin mi?</string>
+    <string name="u_wait_data">Wi-Fi bekleniyor (%1$s MB): mobil veride yalnızca onayınla indiririm</string>
+    <string name="u_paused" formatted="false">İndirme duraklatıldı: ağ mobil veriye geçti. Wi-Fi\'de kaldığı yerden devam eder.</string>
+    <string name="b_download" formatted="false">İndir</string>
     <string name="b_later" formatted="false">Sonra</string>
     <string name="u_bad_sign" formatted="false">farklı imza: yüklenmedi</string>
 </resources>

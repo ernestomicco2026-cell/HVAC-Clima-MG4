@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 1.5.0: icona sul modello comune delle app MG4 (come MG4 Energia): riquadro scuro 15171B, ventola bianca
+     F2F3F5, riga sotto nel colore dell'app (caldo FF7A3D). Generata da tools/make_icon.py -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#15171B" android:pathData="M24,8h60a16,16 0 0 1 16,16v60a16,16 0 0 1 -16,16h-60a16,16 0 0 1 -16,-16v-60a16,16 0 0 1 16,-16z"/>
-    <path android:fillColor="#F2F3F5" android:pathData="M54,54 C46,44 47,30 57,29 C66,29 64,44 54,54Z"/>
-    <path android:fillColor="#F2F3F5" android:pathData="M54,54 C66,52 77,61 72,69 C67,77 57,66 54,54Z"/>
-    <path android:fillColor="#FF7A3D" android:pathData="M54,54 C48,65 35,70 32,61 C30,52 44,52 54,54Z"/>
-    <path android:fillColor="#15171B" android:pathData="M54,49a5,5 0 1 1 0,10a5,5 0 1 1 0,-10z"/>
+    android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
+    <path android:fillColor="#FF15171B" android:pathData="M20,0h56a20,20 0 0 1 20,20v56a20,20 0 0 1 -20,20h-56a20,20 0 0 1 -20,-20v-56a20,20 0 0 1 20,-20z" />
+    <path android:fillColor="#FFF2F3F5" android:pathData="M48,46 C37.12,32.4 38.48,13.36 52.08,12 C64.32,12 61.6,32.4 48,46Z" />
+    <path android:fillColor="#FFF2F3F5" android:pathData="M48,46 C64.32,43.28 79.28,55.52 72.48,66.4 C65.68,77.28 52.08,62.32 48,46Z" />
+    <path android:fillColor="#FFF2F3F5" android:pathData="M48,46 C39.84,60.96 22.16,67.76 18.08,55.52 C15.36,43.28 34.4,43.28 48,46Z" />
+    <path android:fillColor="#FF15171B" android:pathData="M48,39.5a6.5,6.5 0 1 1 0,13 a6.5,6.5 0 1 1 0,-13 z" />
+    <path android:fillColor="#FFFF7A3D" android:pathData="M20,86h56v4h-56z" />
 </vector>

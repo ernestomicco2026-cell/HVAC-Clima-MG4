@@ -17,7 +17,8 @@ import java.net.URL;
  *   <li>controllo di releases/latest.json circa 2 minuti dopo il collegamento e poi ogni 6 ore (thread a parte);</li>
  *   <li>aggiornamento forzato se "minima" (dentro "MG4Clima") è più nuova della versione installata: solo ad auto
  *       ferma (velocità letta e uguale a 0), solo con size e sha256 presenti, stessa firma, al massimo 3 tentativi
- *       per versione; se la velocità non si legge non forza e resta l'avviso;</li>
+ *       per versione; se la velocità non si legge non forza e resta l'avviso; 1.5.0: con la connessione dati
+ *       chiede prima (Updater), col Wi-Fi scarica da solo;</li>
  *   <li>avvisi da releases/avvisi.json: per versione, nella lingua dell'app (riserva inglese), una volta sola per id;
  *       "importante" si rimostra a ogni accensione finché non si preme OK.</li>
  * </ul>
@@ -125,11 +126,18 @@ final class Remote {
             if (bg != null) bg.postDelayed(() -> checkUpdate(ctx), RETRY_STOPPED_MS);
             return;
         }
+        // 1.5.0: con la connessione dati anche l'obbligatorio chiede prima; la domanda non conta come tentativo
+        Updater up = Updater.get(ctx);
+        if (up.wouldAsk()) {
+            updState = base + " · forzato: connessione dati, chiesto l'ok (col Wi-Fi parte da solo)";
+            main.post(() -> up.installForced(r));
+            return;
+        }
         Store.setForcedTries(ctx, r.version, tries + 1);
         updState = base + " · forzato: tentativo " + (tries + 1) + "/" + MAX_TRIES + " ad auto ferma";
         Store.event(ctx, "aggiornamento forzato alla " + r.version + " (minima " + r.minima + "): tentativo " + (tries + 1)
                 + "/" + MAX_TRIES);
-        main.post(() -> Updater.get(ctx).install(r));
+        main.post(() -> up.installForced(r));
     }
 
     /** Velocità dell'auto in km/h (NaN se non si legge). */

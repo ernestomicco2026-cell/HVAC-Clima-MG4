@@ -201,7 +201,7 @@
     <string name="b_try" formatted="false">Tester</string>
     <string name="n_title">Nouveautés de la %1$s</string>
     <string name="n_sub" formatted="false">Ce qui change dans cette version</string>
-    <string name="n_body" formatted="false">• Avec Android Auto, le premier appui sur la barre du haut ouvre tout de suite MG4 Climat\n• Le thème sombre choisi dans le launcher est toujours suivi ; nouvelle option Thème : Automatique, Clair, Sombre\n• Température avec flèches haut/bas et ventilation avec gauche/droite, comme le joystick\n• Nouvelle option pour inverser le siège conducteur et le siège passager\n• Le panneau au-dessus d\'Android Auto et CarPlay change de thème même ouvert</string>
+    <string name="n_body" formatted="false">• En Wi-Fi les mises à jour se téléchargent seules ; avec les données mobiles de la voiture, MG4 Climat demande d\'abord (Réglages › Version et mises à jour)\n• Nouvelle icône, comme les autres applis MG4\n• Désinstaller est en bas des réglages, en rouge, et remet d\'abord tout comme avant</string>
     <string name="s_joy_conflict" formatted="false">Une autre appli utilise le joystick</string>
     <string name="s_joy_conflict_sub">%1$s peut prendre les mêmes touches du volant : désactive le joystick dans l\'autre appli pour l\'utiliser avec MG4 Climat</string>
     <string name="s_proj" formatted="false">Climat pendant Android Auto et CarPlay</string>
@@ -222,6 +222,13 @@
     <string name="r_update_title">MG4 Climat %1$s disponible</string>
     <string name="r_update_msg" formatted="false">Il y a une nouvelle version de MG4 Climat.</string>
     <string name="b_ok" formatted="false">OK</string>
+    <string name="s_data_ask" formatted="false">Avec les données mobiles : demander d\'abord</string>
+    <string name="s_data_ask_sub" formatted="false">En Wi-Fi les mises à jour se téléchargent toutes seules. Avec les données mobiles de la voiture, MG4 Climat demande avant de télécharger.</string>
+    <string name="c_data_title">Mise à jour %1$s</string>
+    <string name="c_data_msg">Tu es connecté avec les données mobiles de la voiture, qui ont peu de Mo. Télécharger quand même %1$s Mo ?</string>
+    <string name="u_wait_data">En attente du Wi-Fi (%1$s Mo) : avec les données mobiles je télécharge seulement avec ton accord</string>
+    <string name="u_paused" formatted="false">Téléchargement en pause : le réseau est passé aux données mobiles. En Wi-Fi il reprend là où il s\'était arrêté.</string>
+    <string name="b_download" formatted="false">Télécharger</string>
     <string name="b_later" formatted="false">Plus tard</string>
     <string name="u_bad_sign" formatted="false">signature différente : non installé</string>
 </resources>

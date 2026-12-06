@@ -179,6 +179,17 @@ final class Sheet {
         return b;
     }
 
+    /** 1.5.0: rosso degli avvisi della palette MG4 (Confirm.DANGER del launcher SWI68), mai arancione. */
+    static final int DANGER = 0xFFE5484D;
+
+    /** 1.5.0: pulsante rosso con le scritte bianche (Disinstalla), come nel launcher. */
+    TextView danger(String label, View.OnClickListener l) {
+        TextView b = button(label, l);
+        b.setTextColor(0xFFFFFFFF);
+        b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), round(DANGER, dp(16)), round(0xFF000000, dp(16))));
+        return b;
+    }
+
     /** 1.4.0: punto di un elenco (popup "Novità"): testo normale su più righe. */
     void bullet(LinearLayout card, String s, boolean last) {
         TextView t = tv(s, 21, text, false);
@@ -237,8 +248,17 @@ final class Sheet {
         confirm(title, msg, cancel, ok, onOk, null);
     }
 
+    /** 1.5.0: conferma di un'azione che non si annulla (Disinstalla): pulsante di destra rosso. */
+    void confirmDanger(String title, String msg, String cancel, String ok, Runnable onOk) {
+        confirm(title, msg, cancel, ok, onOk, null, true);
+    }
+
     /** 1.4.7: come sopra, con un'azione anche per il pulsante di sinistra (onCancel può essere null). */
     void confirm(String title, String msg, String cancel, String ok, Runnable onOk, Runnable onCancel) {
+        confirm(title, msg, cancel, ok, onOk, onCancel, false);
+    }
+
+    private void confirm(String title, String msg, String cancel, String ok, Runnable onOk, Runnable onCancel, boolean red) {
         FrameLayout dim = new FrameLayout(c);
         dim.setBackgroundColor(0xB3000000);
         dim.setClickable(true);
@@ -258,8 +278,8 @@ final class Sheet {
             host.removeView(dim);
             onOk.run();
         });
-        okb.setTextColor(panel);
-        okb.setBackground(round(text, dp(16)));
+        okb.setTextColor(red ? 0xFFFFFFFF : panel);
+        okb.setBackground(round(red ? DANGER : text, dp(16)));
         btns.addView(okb, margins(-2, dp(60), dp(12), 0, 0, 0));
         box.addView(btns, margins(-1, -2, 0, dp(24), 0, 0));
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(dp(820), -2, Gravity.CENTER);

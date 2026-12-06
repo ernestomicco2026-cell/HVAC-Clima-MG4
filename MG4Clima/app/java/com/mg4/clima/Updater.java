@@ -26,12 +26,16 @@ import java.net.URL;
  * Aggiornamento di MG4 Clima dalle impostazioni, come MG4 Launcher: legge releases/latest.json del repository GitHub
  * (voce "MG4Clima", un solo APK per tutti i modelli), scarica l'APK, controlla dimensione, impronta SHA-256 (se c'è),
  * pacchetto e versione, e lo installa con PackageInstaller (firma di piattaforma: nessuna conferma).
+ * 1.5.0: regola delle reti (vedi {@link Rete}): in Wi-Fi scarica da solo, con la connessione dati chiede prima
+ * (anche per gli aggiornamenti obbligatori); se a metà si passa ai dati mette in pausa e riprende col Wi-Fi.
  */
 final class Updater {
     private static final String REPO = "ernestomicco2026-cell/HVAC-Clima-MG4";
     private static final String API = "https://api.github.com/repos/" + REPO + "/contents/";
     private static final String RAW = "https://raw.githubusercontent.com/" + REPO + "/main/";
     private static final String KEY = "MG4Clima";
+    /** 1.5.0: solo per le prove sul banco (server locale); in auto resta sempre null. */
+    static volatile String testBase;
     private static final String ACTION_RESULT = "com.mg4.clima.UPDATE_RESULT";
 
     static final class Release {
@@ -64,6 +68,7 @@ final class Updater {
         HandlerThread t = new HandlerThread("mg4-clima-update");
         t.start();
         bg = new Handler(t.getLooper());
+        Rete.watch(c, () -> onWifi("rete"));   // 1.5.0
     }
 
     void setListener(Listener l) {
@@ -109,34 +114,219 @@ final class Updater {
         });
     }
 
-    /** Scarica e installa la versione trovata. */
+    // ---- 1.5.0: regola Wi-Fi / connessione dati -----------------------------------------------------------------
+    /** Aggiornamento in attesa di una risposta (connessione dati) o del Wi-Fi. */
+    static final class Ask {
+        final Release r;
+        /** "aggiornamento" (dalle impostazioni) o "aggiornamento obbligatorio" (minima, da Remote). */
+        final String cosa;
+        /** true = scaricamento iniziato e messo in pausa a metà. */
+        final boolean paused;
+        final long done;
+
+        Ask(Release r, String cosa, boolean paused, long done) {
+            this.r = r;
+            this.cosa = cosa;
+            this.paused = paused;
+            this.done = done;
+        }
+
+        /** MB ancora da scaricare. */
+        double mb() {
+            long tot = r.size > 0 ? r.size : 0;
+            return Math.max(0, tot - done) / 1048576.0;
+        }
+    }
+
+    /** Domanda da mostrare (null = nessuna). */
+    private volatile Ask question;
+    /** Lavoro da riprendere appena torna il Wi-Fi (null = nessuno). */
+    private volatile Ask waiting;
+    /** Ok dato per scaricare con i dati (vale per lo scaricamento in corso). */
+    private volatile boolean dataOk;
+    /** La schermata mostra la domanda (sul thread principale). */
+    static volatile Runnable askListener;
+
+    Ask question() {
+        return question;
+    }
+
+    /** Con la rete di adesso, uno scaricamento chiederebbe prima? */
+    boolean wouldAsk() {
+        return !Rete.now(ctx).wifi() && Store.askOnData(ctx);
+    }
+
+    static String mbText(double mb) {
+        return String.format(L.locale(), "%.1f", Math.max(0.1, mb));   // virgola o punto secondo la lingua dell'app
+    }
+
+    private static String mbLog(double mb) {
+        return String.format(java.util.Locale.US, "%.1f MB", mb);
+    }
+
+    /** Scarica e installa la versione trovata (dalle impostazioni). */
     void install(Release r) {
+        start(r, "aggiornamento");
+    }
+
+    /** Aggiornamento obbligatorio (Remote, "minima"): stessa regola, anche lui chiede con i dati. */
+    void installForced(Release r) {
+        start(r, "aggiornamento obbligatorio");
+    }
+
+    private void start(Release r, String cosa) {
         if (busy || r == null || r.apk.isEmpty()) return;
+        Ask q = question;
+        if (q != null && q.r.version.equals(r.version)) {   // domanda già aperta per questa versione
+            showAsk();
+            return;
+        }
+        Rete.Stato net = Rete.now(ctx);
+        boolean ask = !net.wifi() && Store.askOnData(ctx);
+        File f = new File(ctx.getCacheDir(), "aggiornamento.apk");
+        long have = partialOf(f, r);
+        Ask a = new Ask(r, cosa, have > 0, have);
+        Store.event(ctx, "aggiornamento.rete: " + net.nome() + " (" + net.come + ") · " + cosa + " " + r.version + " · "
+                + mbLog(a.mb()) + " · chiesto: " + (ask ? "sì" : "no"));
+        if (ask) {
+            askNow(a);
+            return;
+        }
+        dataOk = !net.wifi();   // domanda spenta: i dati sono ammessi
+        run(a, net.nome(), false);
+    }
+
+    private void askNow(Ask a) {
+        question = a;
+        waiting = a;
+        Rete.scheduleWifiJob(ctx);
+        status(a.paused ? L.s(R.string.u_paused) : L.f(R.string.u_wait_data, mbText(a.mb())), a.r, false);
+        showAsk();
+    }
+
+    private void showAsk() {
+        main.post(() -> {
+            Runnable l = askListener;
+            if (l != null) l.run();
+        });
+    }
+
+    /** "Scarica": ok a usare la connessione dati per questo scaricamento. */
+    void accept() {
+        Ask a = question;
+        if (a == null) return;
+        question = null;
+        waiting = null;
+        Rete.cancelWifiJob(ctx);
+        Store.event(ctx, "aggiornamento.rete: dati · " + a.cosa + " " + a.r.version + " · " + mbLog(a.mb()) + " · chiesto · accettato");
+        dataOk = true;
+        run(a, "dati", true);
+    }
+
+    /** "Più tardi": non si scarica niente. Una pausa a metà o un obbligatorio ripartono da soli col Wi-Fi. */
+    void later() {
+        Ask a = question;
+        if (a == null) return;
+        question = null;
+        boolean keep = a.paused || a.cosa.endsWith("obbligatorio");
+        if (!keep) {
+            waiting = null;
+            Rete.cancelWifiJob(ctx);
+        }
+        Store.event(ctx, "aggiornamento.rete: dati · " + a.cosa + " " + a.r.version + " · " + mbLog(a.mb()) + " · chiesto · rifiutato"
+                + (keep ? " (riparte da solo col Wi-Fi)" : ""));
+        status(keep ? L.f(R.string.u_wait_data, mbText(a.mb())) : L.f(R.string.u_available, a.r.version), a.r, false);
+    }
+
+    /** È tornato il Wi-Fi (richiamata della rete o lavoro pianificato): si riprende il lavoro in attesa. */
+    void onWifi(String from) {
+        bg.post(() -> {
+            Ask a = waiting;
+            if (a == null || busy) return;
+            if (!Rete.now(ctx).wifi()) return;
+            waiting = null;
+            question = null;
+            Rete.cancelWifiJob(ctx);
+            File f = new File(ctx.getCacheDir(), "aggiornamento.apk");
+            long have = partialOf(f, a.r);
+            Store.event(ctx, "aggiornamento.rete: wifi tornato (" + from + ") · " + a.cosa + " " + a.r.version
+                    + (have > 0 ? " · riprendo da " + mbLog(have / 1048576.0) : " · scarico"));
+            dataOk = false;
+            run(new Ask(a.r, a.cosa, have > 0, have), "wifi", false);
+        });
+    }
+
+    /** Byte già scaricati di questa versione (file a metà rimasto da una pausa), 0 se non ce ne sono. */
+    private long partialOf(File f, Release r) {
+        if (!f.exists() || r.size <= 0 || !r.version.equals(partialVersion)) return 0;
+        long l = f.length();
+        return l > 0 && l < r.size ? l : 0;
+    }
+
+    private volatile String partialVersion = "";
+
+    /** Errore che ferma lo scaricamento per la regola della rete (il file a metà resta). */
+    private static final class Paused extends Exception {
+        private static final long serialVersionUID = 1L;
+        final long done;
+
+        Paused(long done) {
+            super("pausa");
+            this.done = done;
+        }
+    }
+
+    private void run(Ask a, String rete, boolean withOk) {
+        Release r = a.r;
+        busy = true;
         status(L.s(R.string.u_downloading), r, true);
+        Rete.downloadStarted(rete, !"wifi".equals(rete) && Store.askOnData(ctx), withOk);
         bg.post(() -> {
             File f = new File(ctx.getCacheDir(), "aggiornamento.apk");
             try {
+                partialVersion = r.version;
                 try {
-                    download(RAW + r.apk, "application/octet-stream", f, r);
+                    download((testBase != null ? testBase : RAW) + r.apk, "application/octet-stream", f, r);
                     if (!good(f, r)) throw new Exception("file diverso");
+                } catch (Paused p) {
+                    throw p;
                 } catch (Exception first) {
+                    if (pauseNeeded()) throw new Paused(f.exists() ? f.length() : 0);
                     Store.event(ctx, "aggiornamenti: download diretto non riuscito (" + first.getMessage() + "), provo l'API");
+                    //noinspection ResultOfMethodCallIgnored
+                    f.delete();
                     download(API + r.apk, "application/vnd.github.raw", f, r);
                 }
                 if (!good(f, r)) throw new Exception(L.s(R.string.u_bad_file));
                 PackageInfo pi = ctx.getPackageManager().getPackageArchiveInfo(f.getPath(), 0);
                 if (pi == null || !ctx.getPackageName().equals(pi.packageName)) throw new Exception(L.s(R.string.u_not_app));
                 if (!sameSignature(f)) throw new Exception(L.s(R.string.u_bad_sign));   // 1.4.2
+                dataOk = false;
                 status(L.f(R.string.u_installing, pi.versionName), r, true);
                 Store.event(ctx, "aggiornamenti: installo " + pi.versionName);
                 installApk(f);
+            } catch (Paused p) {
+                // 1.5.0: la rete è passata dal Wi-Fi ai dati a metà: pausa, file tenuto, domanda
+                busy = false;
+                dataOk = false;
+                Ask q = new Ask(r, a.cosa, true, p.done);
+                Store.event(ctx, "aggiornamento.rete: da wifi a dati a metà (" + mbLog(p.done / 1048576.0) + " su "
+                        + mbLog(r.size / 1048576.0) + ") · " + a.cosa + " " + r.version + " · pausa · chiesto");
+                askNow(q);
             } catch (Exception e) {
+                dataOk = false;
                 status(L.f(R.string.u_failed, msg(e)), r, false);
                 Store.event(ctx, "aggiornamenti: non riuscito " + e);
+                partialVersion = "";
                 //noinspection ResultOfMethodCallIgnored
                 f.delete();
             }
         });
+    }
+
+    /** Lo scaricamento va fermato: niente Wi-Fi, domanda accesa e nessun ok per i dati. */
+    private boolean pauseNeeded() {
+        return !dataOk && Store.askOnData(ctx) && !Rete.now(ctx).wifi();
     }
 
     private static boolean good(File f, Release r) {
@@ -230,21 +420,33 @@ final class Updater {
         }
     }
 
+    /** 1.5.0: riprende da dove era (Range) se c'è un file a metà di questa versione; si ferma se la rete passa ai dati. */
     private void download(String url, String accept, File out, Release r) throws Exception {
+        long from = partialOf(out, r);
+        if (from == 0 && out.exists()) //noinspection ResultOfMethodCallIgnored
+            out.delete();
         HttpURLConnection c = open(url, accept);
+        if (from > 0) c.setRequestProperty("Range", "bytes=" + from + "-");
         int code = c.getResponseCode();
-        if (code != 200) {
+        if (code == 200 && from > 0) {
+            Store.event(ctx, "aggiornamento.rete: il server non riprende da metà, riparto da zero");
+            from = 0;
+        } else if (code != 200 && code != 206) {
             c.disconnect();
             throw new Exception(code == 404 ? L.s(R.string.u_apk_missing) : "HTTP " + code);
         }
-        long total = r.size > 0 ? r.size : c.getContentLengthLong();
-        try (InputStream in = c.getInputStream(); OutputStream os = new FileOutputStream(out)) {
+        long total = r.size > 0 ? r.size : from + c.getContentLengthLong();
+        long done = from;
+        try (InputStream in = c.getInputStream(); OutputStream os = new FileOutputStream(out, from > 0)) {
             byte[] buf = new byte[65536];
-            long done = 0;
-            int last = -1, n;
+            int last = -1, n, chunks = 0;
             while ((n = in.read(buf)) > 0) {
                 os.write(buf, 0, n);
                 done += n;
+                if (++chunks % 2 == 0 && pauseNeeded()) {   // ogni 128 kB si guarda la rete
+                    os.flush();
+                    throw new Paused(done);
+                }
                 if (total > 0) {
                     int pct = (int) Math.min(100, done * 100 / total);
                     if (pct / 10 != last / 10) {
@@ -253,6 +455,9 @@ final class Updater {
                     }
                 }
             }
+        } catch (java.io.IOException io) {
+            if (pauseNeeded()) throw new Paused(out.length());   // la connessione è caduta passando ai dati
+            throw io;
         } finally {
             c.disconnect();
         }

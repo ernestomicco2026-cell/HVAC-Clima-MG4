@@ -227,6 +227,8 @@ public final class ClimaActivity extends Activity {
         ClimaGuard.refreshFilter(this);   // 1.4.2: controlla che il flag del filtro sia davvero acceso
         h.postDelayed(this::maybeNews, 1500);
         h.postDelayed(this::maybeRemote, 3000);   // 1.4.2: avvisi da remoto e versione nuova
+        Updater.askListener = this::maybeAskData;   // 1.5.0: domanda della connessione dati
+        h.postDelayed(this::maybeAskData, 1000);
     }
 
     /**
@@ -592,7 +594,13 @@ public final class ClimaActivity extends Activity {
         View ub = up.busy() ? s.busyButton("…")
                 : rel != null && rel.newer ? s.primary(L.s(R.string.b_update), v -> confirmUpdate(rel))
                 : s.button(L.s(R.string.b_check), v -> up.check());
-        updText = s.row(c3, L.f(R.string.s_version, BuildInfo.version(this)), ut, ub, true);
+        updText = s.row(c3, L.f(R.string.s_version, BuildInfo.version(this)), ut, ub, false);
+        // 1.5.0: regola delle reti (in Wi-Fi da soli, con la connessione dati si chiede prima)
+        s.row(c3, L.s(R.string.s_data_ask), L.s(R.string.s_data_ask_sub),
+                s.toggle(Store.askOnData(this), v -> {
+                    Store.setAskOnData(this, v);
+                    Store.event(this, "aggiornamento.rete: opzione «chiedi prima con i dati» " + (v ? "accesa" : "spenta"));
+                }), true);
         up.setListener((text, r, busy) -> {
             if (!settingsShowing()) return;
             if (busy && updText != null) updText.setText(text);
@@ -649,12 +657,14 @@ public final class ClimaActivity extends Activity {
         s.row(c5, L.s(R.string.s_keys), L.s(R.string.s_keys_sub), s.button(L.s(R.string.b_open), v -> keyTest()), false);
         s.row(c5, L.s(R.string.s_test), L.s(R.string.s_test_sub), s.button(L.s(AutoTest.resumable(this, "test")
                 ? R.string.b_resume : R.string.b_start), v -> confirmTest()), false);
-        s.row(c5, L.s(R.string.s_uninstall), L.s(R.string.s_uninstall_sub),
-                s.button(L.s(R.string.b_uninstall), v -> confirmUninstall()), false);
         s.row(c5, L.s(R.string.s_diag), L.s(R.string.s_diag_sub), s.button(L.s(R.string.b_show), v -> diagnostics()), false);
         s.row(c5, L.s(R.string.s_send_diag), L.s(R.string.s_send_diag_sub),
                 s.button(L.s(R.string.b_send), v -> LogSend.send(this, "manuale", r -> h.post(() -> toast(
                         "ok".equals(r) ? L.s(R.string.a_diag_sent) : r)))), true);
+        // 1.5.0: Disinstalla in fondo, in una scheda a sé, pulsante ROSSO della palette (Confirm.DANGER del launcher SWI68)
+        LinearLayout c6 = s.card();
+        s.row(c6, L.s(R.string.s_uninstall), L.s(R.string.s_uninstall_sub),
+                s.danger(L.s(R.string.b_uninstall), v -> confirmUninstall()), true);
     }
 
     /** Impostazione dell'app clima originale: si manda all'auto e la pagina si ridisegna appena l'auto risponde. */
@@ -693,9 +703,37 @@ public final class ClimaActivity extends Activity {
     }
 
     private void confirmUpdate(Updater.Release r) {
+        Updater up = Updater.get(this);
+        if (up.wouldAsk()) {   // 1.5.0: con i dati la domanda della rete (con i MB) fa anche da conferma
+            up.install(r);
+            return;
+        }
         sheet.confirm(L.s(R.string.c_update), L.f(R.string.c_update_msg, r.version) + (r.notes.isEmpty() ? "" : "\n\n" + r.notes),
                 L.s(R.string.b_cancel), L.s(R.string.b_update), () -> Updater.get(this).install(r));
     }
+
+    /**
+     * 1.5.0: domanda prima di scaricare con la connessione dati dell'auto. "Più tardi" è la scelta di serie (pulsante
+     * evidenziato): chi non tocca niente o chiude non scarica niente.
+     */
+    private void maybeAskData() {
+        Updater up = Updater.get(this);
+        Updater.Ask a = up.question();
+        if (a == null || isFinishing() || !resumed || testRunning || askShowing) return;
+        if (sheet == null) sheet = new Sheet(this, root, view);
+        askShowing = true;
+        String msg = L.f(R.string.c_data_msg, Updater.mbText(a.mb()))
+                + (a.paused ? "\n\n" + L.s(R.string.u_paused) : "");
+        sheet.confirm(L.f(R.string.c_data_title, a.r.version), msg, L.s(R.string.b_download), L.s(R.string.b_later), () -> {
+            askShowing = false;
+            up.later();
+        }, () -> {
+            askShowing = false;
+            up.accept();
+        });
+    }
+
+    private boolean askShowing;
 
     /**
      * 1.4.9: guida, lato dei comandi e sedili applicati insieme (schermata, comandi dei sedili, pannello) e scritti nel
@@ -1129,6 +1167,7 @@ public final class ClimaActivity extends Activity {
      */
     private void maybeRemote() {
         if (isFinishing() || !resumed || testRunning || (sheet != null && sheet.showing())) return;
+        if (askShowing || Updater.get(this).question() != null) return;   // 1.5.0: prima la domanda della rete
         if (sheet == null) sheet = new Sheet(this, root, view);
         Remote.Notice n = Remote.pending();
         Updater.Release r = Remote.latest();
@@ -1198,6 +1237,7 @@ public final class ClimaActivity extends Activity {
     @Override
     protected void onPause() {
         resumed = false;
+        Updater.askListener = null;   // 1.5.0: la domanda dei dati si mostra solo con la schermata davanti
         front = null;
         aperta(false, "onPause");   // 1.4.5
         Tema.listener = null;
@@ -1239,14 +1279,16 @@ public final class ClimaActivity extends Activity {
 
     /** Disinstallazione di MG4 Clima (1.3.0): come nel launcher, ma senza toccare l'accessibilità (Android la toglie col pacchetto). */
     private void confirmUninstall() {
-        sheet.confirm(L.s(R.string.s_uninstall), L.s(R.string.c_uninstall_msg), L.s(R.string.b_cancel), L.s(R.string.b_uninstall), () -> {
+        sheet.confirmDanger(L.s(R.string.s_uninstall), L.s(R.string.c_uninstall_msg), L.s(R.string.b_cancel), L.s(R.string.b_uninstall), () -> {
             sheet.close();
-            uninstallSelf();
+            Store.event(this, "disinstallazione richiesta");
+            // 1.5.0: prima si rimette tutto com'era (sbrinamento, pannello, tendina, accessibilità, app originale)
+            shadeBlock(false);
+            Ripristino.prima(this, this::uninstallSelf);
         });
     }
 
     private void uninstallSelf() {
-        Store.event(this, "disinstallazione richiesta");
         final String action = "com.mg4.clima.UNINSTALL_RESULT";
         try {
             android.content.pm.PackageInstaller inst = getPackageManager().getPackageInstaller();
@@ -1268,18 +1310,23 @@ public final class ClimaActivity extends Activity {
                             }
                         }
                     }
-                    if (st != android.content.pm.PackageInstaller.STATUS_SUCCESS)
+                    if (st != android.content.pm.PackageInstaller.STATUS_SUCCESS) {
+                        Ripristino.undo(ctx);   // 1.5.0: MG4 Clima resta, quindi torna attiva come prima
                         h.post(() -> toast(L.f(R.string.a_uninstall_failed, msg == null ? "codice " + st : msg)));
+                    }
                 }
             }, new android.content.IntentFilter(action));
             android.app.PendingIntent pi = android.app.PendingIntent.getBroadcast(this, 0,
                     new Intent(action).setPackage(getPackageName()), android.app.PendingIntent.FLAG_UPDATE_CURRENT);
             inst.uninstall(getPackageName(), pi.getIntentSender());
+            // 1.5.0: se dopo un minuto MG4 Clima è ancora qui (disinstallazione annullata senza risposta), torna attiva
+            h.postDelayed(() -> Ripristino.undo(getApplicationContext()), 60_000);
         } catch (Throwable e) {
             try {
                 startActivity(new Intent(Intent.ACTION_DELETE, android.net.Uri.parse("package:" + getPackageName()))
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             } catch (Throwable e2) {
+                Ripristino.undo(this);
                 toast(L.f(R.string.a_uninstall_failed, e2.getClass().getSimpleName()));
             }
         }

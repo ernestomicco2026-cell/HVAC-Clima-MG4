@@ -35,6 +35,15 @@ public final class Store {
         sp(c).edit().putBoolean("sostituisci", on).apply();
     }
 
+    /** 1.5.0: con la connessione dati dell'auto chiedere prima di scaricare un aggiornamento (acceso di serie). */
+    public static boolean askOnData(Context c) {
+        return sp(c).getBoolean("datiChiediPrima", true);
+    }
+
+    public static void setAskOnData(Context c, boolean on) {
+        sp(c).edit().putBoolean("datiChiediPrima", on).apply();
+    }
+
     /** Chiudere il menù a tendina che il sistema apre quando si accende/spegne il clima. */
     /** Pannello clima di sistema (1.1.0): 0 lascia, 1 chiudi solo con MG4 Clima aperto, 2 chiudi sempre. */
     public static final int PANEL_LEAVE = 0, PANEL_WITH_APP = 1, PANEL_ALWAYS = 2;

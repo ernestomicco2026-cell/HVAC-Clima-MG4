@@ -201,7 +201,7 @@
     <string name="b_try" formatted="false">Testen</string>
     <string name="n_title">Neu in %1$s</string>
     <string name="n_sub" formatted="false">Was sich in dieser Version ändert</string>
-    <string name="n_body" formatted="false">• Mit Android Auto öffnet die erste Berührung der oberen Leiste sofort MG4 Klima\n• Das im Launcher gewählte dunkle Design wird immer übernommen; neue Option Design: Automatisch, Hell, Dunkel\n• Temperatur mit Pfeilen hoch/runter und Gebläse mit links/rechts, wie am Joystick\n• Neue Option, um Fahrer- und Beifahrersitz zu tauschen\n• Das Fenster über Android Auto und CarPlay wechselt das Design auch im geöffneten Zustand</string>
+    <string name="n_body" formatted="false">• Im WLAN laden Updates selbst; mit den mobilen Daten des Autos fragt MG4 Klima vorher (Einstellungen › Version und Updates)\n• Neues Symbol, passend zu den anderen MG4-Apps\n• Deinstallieren steht ganz unten in den Einstellungen, in Rot, und stellt vorher alles wieder her</string>
     <string name="s_joy_conflict" formatted="false">Eine andere App nutzt den Joystick</string>
     <string name="s_joy_conflict_sub">%1$s kann dieselben Lenkradtasten übernehmen: schalte den Joystick in der anderen App aus, um ihn mit MG4 Klima zu nutzen</string>
     <string name="s_proj" formatted="false">Klima während Android Auto und CarPlay</string>
@@ -222,6 +222,13 @@
     <string name="r_update_title">MG4 Klima %1$s verfügbar</string>
     <string name="r_update_msg" formatted="false">Es gibt eine neue Version von MG4 Klima.</string>
     <string name="b_ok" formatted="false">OK</string>
+    <string name="s_data_ask" formatted="false">Bei mobilen Daten: vorher fragen</string>
+    <string name="s_data_ask_sub" formatted="false">Im WLAN werden Updates selbst geladen. Mit den mobilen Daten des Autos fragt MG4 Klima vor dem Herunterladen.</string>
+    <string name="c_data_title">Update %1$s</string>
+    <string name="c_data_msg">Du bist über die mobilen Daten des Autos verbunden, die nur wenige MB haben. Trotzdem %1$s MB herunterladen?</string>
+    <string name="u_wait_data">Warte auf WLAN (%1$s MB): mit mobilen Daten lade ich nur mit deinem OK</string>
+    <string name="u_paused" formatted="false">Download pausiert: das Netz ist auf mobile Daten gewechselt. Im WLAN geht es dort weiter, wo es stand.</string>
+    <string name="b_download" formatted="false">Herunterladen</string>
     <string name="b_later" formatted="false">Später</string>
     <string name="u_bad_sign" formatted="false">andere Signatur: nicht installiert</string>
 </resources>
