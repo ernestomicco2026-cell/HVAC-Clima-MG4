@@ -120,6 +120,9 @@ final class Verifiche {
         sb.append("verifica.sbrinamentoRapido = ").append(SbrinamentoRapido.lastCheck).append('\n');
         sb.append("verifica.log = ").append(LogSend.ruleCheck(c)).append('\n');
         sb.append("verifica.rete = ").append(Rete.check(c)).append('\n');   // 1.5.0
+        sb.append("verifica.tema = ").append(Tema.check()).append('\n');   // 1.5.1
+        sb.append("verifica.rumore = ").append(Verifiche.OK).append(" righe ripetute tenute fuori in questo avvio: sistema riavviato ")
+                .append(Store.deadHidden).append(", errori di rete ").append(Store.netHidden).append('\n');   // 1.5.1
         sb.append("verifica.disinstalla = ").append(disinstalla).append('\n');   // 1.5.0
         return sb.toString();
     }

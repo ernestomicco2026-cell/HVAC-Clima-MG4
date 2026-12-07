@@ -250,7 +250,7 @@ public final class ClimaView extends View {
             path.reset();
             path.moveTo(x0, g.glassY0);
             path.cubicTo(x0, g.glassY0 - (g.glassY0 - g.glassY1) * .28f, x2 - t * 30, g.glassY1 + (g.glassY0 - g.glassY1) * .3f, x2, g.glassY1);
-            stream(c, path, 4, col, new float[]{22, 30}, -(phase * sp * .8f) + k * 17);
+            stream(c, path, 5.5f, col, new float[]{26, 26}, -(phase * sp * .8f) + k * 17);
         }
         if (frontDef) for (int k = 0; k < 9; k++) {
             float x = 160 + k * 135;
@@ -268,7 +268,7 @@ public final class ClimaView extends View {
         int scr = TEXT;
         flatText(c, time, g.clockX, g.clockY, g.clockSize, scr, Paint.Align.CENTER);
         flatText(c, tempText(), g.tempX, g.tempY, g.tempSize, scr, Paint.Align.LEFT);
-        if (!Float.isNaN(st.outTemp)) flatText(c, L.f(R.string.v_out_short, Math.round(st.outTemp)), g.outX, g.outY, g.outSize, 0xFF9BA1A9, Paint.Align.LEFT);
+        // 1.5.1: la temperatura esterna è già nella colonna, sullo schermo del cruscotto non si ripete
         fill(0xFF262A30);
         c.drawCircle(g.dotX, g.dotY, g.dotR, p);
         rr(c, g.l1X, g.l1Y, g.l1W, 7, 3.5f, 0xFF3A3F47, 0, 0);
@@ -283,7 +283,7 @@ public final class ClimaView extends View {
                 path.reset();
                 path.moveTo(x, y);
                 path.cubicTo(x, y + len * .35f, x2 - t * 25, y2 - len * .45f, x2, y2);
-                stream(c, path, 3.5f + (1 - Math.abs(t)) * 3, col, new float[]{30, 38}, -(phase * sp) + k * 23 + v[0] * .37f);
+                stream(c, path, 5f + (1 - Math.abs(t)) * 3.5f, col, new float[]{34, 30}, -(phase * sp) + k * 23 + v[0] * .37f);
             }
         }
         if (on && dir[2]) for (float[] f : g.feet) for (int k = 0; k < 5; k++) {
@@ -291,7 +291,7 @@ public final class ClimaView extends View {
             path.reset();
             path.moveTo(f[0] + off, y0);
             path.cubicTo(f[0] + off, y0 + 40, f[0] + off * 1.4f, y0 + (IH - y0) * .6f, f[0] + off * 1.9f, IH);
-            stream(c, path, 4.5f, col, new float[]{3, 12}, -(phase * sp * .45f) + k * 5);
+            stream(c, path, 6f, col, new float[]{4, 12}, -(phase * sp * .45f) + k * 5);
         }
         // volante (normale o riscaldato) sopra l'aria
         r.set(0, 0, IW, IH);
@@ -465,7 +465,8 @@ public final class ClimaView extends View {
         icon(c, R.drawable.ic_gear, gx + 9, 40 + 16, 54, 40, SUB);
         hit("impostazioni", gx, 40, 72, 72);
         // sotto la colonna dei comandi: solo la direzione automatica (la versione è nelle impostazioni, 1.2.0)
-        if (on && st.blowerMode == 7) text(c, L.s(R.string.v_dir_auto), ctrlRight ? W - 40 : 40, 500, 17, SUB, ctrlRight ? Paint.Align.RIGHT : Paint.Align.LEFT, regular);
+        // 1.5.1: la colonna arriva fino al fondo del cruscotto, la scritta va nell'angolo del cruscotto accanto alla colonna
+        if (on && st.blowerMode == 7) text(c, L.s(R.string.v_dir_auto), ctrlRight ? W - IX - 24 : IX + 24, 506, 17, SUB, ctrlRight ? Paint.Align.RIGHT : Paint.Align.LEFT, regular);
 
         // ---- tasti in basso
         drawTiles(c, usable, on, dir);
@@ -787,175 +788,194 @@ public final class ClimaView extends View {
         return st.temp + "°";
     }
 
+    /**
+     * 1.5.1 (grafica concordata il 07/12): colonna a tre riquadri come il launcher. Accensione grande e tonda in alto
+     * (140), temperatura un po' più piccola (150) con le frecce su fondo tenue, ventola più grande. Stessi pulsanti e stessi id di
+     * prima (accensione, temp-, temp+, fan-, fan+), quindi tocchi e joystick non cambiano.
+     */
     private void drawDriverColumn(Canvas c, boolean usable, boolean on) {
-        float cx0 = ctrlRight ? W - 40 - 380 : 40, top = 34;
-        // accensione grande
-        float pcx = cx0 + 52, pcy = top + 52;
+        float cx0 = ctrlRight ? W - 40 - 380 : 40, top = 34, cw = 380;
+        // ---- accensione: riquadro 150, tasto tondo 104 dentro un anello 124
+        float y = top;
+        tile(c, cx0, y, cw, 140, 22, CHIP);
+        float pcx = cx0 + 16 + 62, pcy = y + 70;
+        fill(TRACK);
+        c.drawCircle(pcx, pcy, 62, p);
         if (on) {
-            fill((TEXT & 0xFFFFFF) | 0x1F000000);
-            c.drawCircle(pcx, pcy, 58, p);
+            fill(PANEL);
+            c.drawCircle(pcx, pcy, 55, p);
+            fill((TEXT & 0xFFFFFF) | 0x59000000);
+            c.drawCircle(pcx, pcy, 54.5f, p);
         }
         fill(on ? TEXT : CHIP);
         c.drawCircle(pcx, pcy, 52, p);
         icon(c, R.drawable.clima_accensione, pcx - 24, pcy - 24, 48, 48, on ? ONTEXT : SUB);
-        hit("accensione", cx0, top, 104, 104);
+        hit("accensione", cx0, y, 160, 140);
         String title = !usable ? L.s(R.string.v_unavailable) : on ? L.s(R.string.v_on) : L.s(R.string.v_off);
         String sub = !st.connected ? L.s(R.string.v_waiting)
                 : !usable ? L.s(R.string.v_switch_on)
                 : Float.isNaN(st.outTemp) ? "" : L.f(R.string.v_outside, Math.round(st.outTemp));
-        // 1.2.0: il cruscotto inizia a 450, i testi lunghi (altre lingue) si rimpiccioliscono per starci
-        text(c, title, cx0 + 122, top + 48, fit(title, 30, 255, bold), TEXT, Paint.Align.LEFT, bold);
-        text(c, sub, cx0 + 122, top + 78, fit(sub, 18, 255, regular), SUB, Paint.Align.LEFT, regular);
-        // temperatura
-        float y = top + 104 + 26;
+        float tx = cx0 + 160, tmax = cw - 160 - 16;
+        text(c, title, tx, y + 66, fit(title, 30, tmax, bold), TEXT, Paint.Align.LEFT, bold);
+        text(c, sub, tx, y + 96, fit(sub, 18, tmax, regular), SUB, Paint.Align.LEFT, regular);
+        // ---- temperatura: riquadro 150
+        y += 140 + 14;
+        tile(c, cx0, y, cw, 150, 22, CHIP);
         String tl = L.s(R.string.v_temperature).toUpperCase(L.locale());
-        text(c, tl, cx0, y + 14, 17, SUB, Paint.Align.LEFT, regular);
-        y += 22;
-        tile(c, cx0, y, 380, 118, 24, CHIP);
-        // 1.4.6 (issue #14): frecce giù/su come il joystick e il pannello originale, sempre ai lati del numero:
-        // ▼ a sinistra abbassa, ▲ a destra alza (metà sinistra / metà destra del riquadro, come prima)
-        // 1.4.8 (issue #17): con "Frecce colorate" (di serie) ▼ in freddo e ▲ in caldo, come nel launcher
-        icon(c, R.drawable.ic_down, cx0 + 26, y + 39, 40, 40, !usable ? SUB : coloredArrows ? FREDDO : TEXT);
-        icon(c, R.drawable.ic_up, cx0 + 380 - 66, y + 39, 40, 40, !usable ? SUB : coloredArrows ? HEAT : TEXT);
-        hit("temp-", cx0, y, 190, 118);
-        hit("temp+", cx0 + 190, y, 190, 118);
+        text(c, tl, cx0 + 22, y + 30, fit(tl, 15, cw - 44, regular), SUB, Paint.Align.LEFT, regular);
+        // 1.4.6 (issue #14) ▼ a sinistra abbassa, ▲ a destra alza; 1.4.8 (issue #17) frecce colorate di serie
+        float by = y + 52, bs = 76;
+        int coolBg = mix(CHIP, FREDDO, .14f), warmBg = HEATBG;
+        tile(c, cx0 + 20, by, bs, bs, 20, coloredArrows && usable ? coolBg : TRACK);
+        tile(c, cx0 + cw - 20 - bs, by, bs, bs, 20, coloredArrows && usable ? warmBg : TRACK);
+        icon(c, R.drawable.ic_down, cx0 + 20 + 18, by + 18, 40, 40, !usable ? SUB : coloredArrows ? FREDDO : TEXT);
+        icon(c, R.drawable.ic_up, cx0 + cw - 20 - bs + 18, by + 18, 40, 40, !usable ? SUB : coloredArrows ? HEAT : TEXT);
+        hit("temp-", cx0, y, cw / 2, 150);
+        hit("temp+", cx0 + cw / 2, y, cw / 2, 150);
         String t = st.temp < 0 ? "–" : st.temp <= st.tempMin ? "LO" : st.temp >= st.tempMax ? "HI" : String.valueOf(st.temp);
-        float tcx = cx0 + 190;
-        text(c, t, tcx, y + 92, 92, on ? TEXT : SUB, Paint.Align.CENTER, light);
+        float tcx = cx0 + cw / 2;
+        text(c, t, tcx, y + 120, 76, on ? TEXT : SUB, Paint.Align.CENTER, light);
         if (Character.isDigit(t.charAt(0))) {
-            p.setTextSize(92);
+            p.setTextSize(76);
             float tw = p.measureText(t);
-            text(c, "°", tcx + tw / 2 + 4, y + 40, 28, SUB, Paint.Align.LEFT, regular);
+            text(c, "°", tcx + tw / 2 + 3, y + 78, 32, SUB, Paint.Align.LEFT, regular);
         }
-        // ventola
-        y += 118 + 20;
+        // ---- ventola: il resto della colonna (fino al fondo del cruscotto, 522)
+        y += 150 + 14;
+        float fh = 522 - y;
+        tile(c, cx0, y, cw, fh, 22, CHIP);
         boolean fanAuto = st.fan == HvacClient.FAN_AUTO || st.auto == 1;
         String fanLabel = L.s(R.string.v_fan);
         if (fanAuto && on) fanLabel += st.autoLevel >= 0 ? " · AUTO · " + autoLevelName(st.autoLevel) : " · " + L.s(R.string.v_fan_auto);
         fanLabel = fanLabel.toUpperCase(L.locale());
-        text(c, fanLabel, cx0, y + 14, fit(fanLabel, 17, 380, regular), SUB, Paint.Align.LEFT, regular);
-        y += 22;
-        tile(c, cx0, y, 380, 100, 24, CHIP);
-        hit("fan-", cx0, y, 190, 100);
-        hit("fan+", cx0 + 190, y, 190, 100);
-        icon(c, R.drawable.ic_left, cx0 + 16, y + 30, 40, 40, usable ? TEXT : SUB);
-        icon(c, R.drawable.ic_right, cx0 + 380 - 56, y + 30, 40, 40, usable ? TEXT : SUB);
-        icon(c, R.drawable.clima_ventola, cx0 + 72, y + 28, 44, 44, on ? TEXT : SUB);
+        float bw0 = 72, bh0 = fh - 32;
+        tile(c, cx0 + 16, y + 16, bw0, bh0, 20, TRACK);
+        tile(c, cx0 + cw - 16 - bw0, y + 16, bw0, bh0, 20, TRACK);
+        icon(c, R.drawable.ic_left, cx0 + 16 + 16, y + 16 + bh0 / 2 - 20, 40, 40, usable ? TEXT : SUB);
+        icon(c, R.drawable.ic_right, cx0 + cw - 16 - bw0 + 16, y + 16 + bh0 / 2 - 20, 40, 40, usable ? TEXT : SUB);
+        hit("fan-", cx0, y, cw / 2, fh);
+        hit("fan+", cx0 + cw / 2, y, cw / 2, fh);
+        float mx0 = cx0 + 16 + bw0 + 16, mw = cw - 2 * (16 + bw0 + 16);
+        text(c, fanLabel, mx0, y + 36, fit(fanLabel, 15, mw, regular), SUB, Paint.Align.LEFT, regular);
         String f = !on ? "–" : st.fan == HvacClient.FAN_AUTO ? "A" : st.fan <= 0 ? "OFF" : String.valueOf(st.fan);
-        text(c, f, cx0 + 122, y + 64, 40, on ? TEXT : SUB, Paint.Align.LEFT, regular);
+        icon(c, R.drawable.clima_ventola, mx0, y + 50, 30, 30, on ? TEXT : SUB);
+        text(c, f, mx0 + 38, y + 76, 30, on ? TEXT : SUB, Paint.Align.LEFT, regular);
         int lv = on && st.fan > 0 && st.fan != HvacClient.FAN_AUTO ? st.fan : 0;
         int n = Math.max(1, st.fanMax);
-        float bx = cx0 + 176, bw = 380 - 176 - 70, gap = 4, sw = (bw - gap * (n - 1)) / n;
+        float gap = 5, sw = (mw - gap * (n - 1)) / n, base = y + fh - 18, maxH = Math.max(20, fh - 104);
         for (int i = 0; i < n; i++) {
-            float h = 14 + i * (36f / Math.max(1, n - 1));
-            rr(c, bx + i * (sw + gap), y + 74 - h, sw, h, 4, i < lv ? TEXT : TRACK, 0, 0);
+            float h = maxH * (.35f + .65f * i / Math.max(1, n - 1));
+            rr(c, mx0 + i * (sw + gap), base - h, sw, h, 5, i < lv ? TEXT : TRACK, 0, 0);
         }
     }
 
+    /**
+     * 1.5.1 (grafica concordata il 07/12): tasti in gruppi staccati (clima · ricircolo · aria · calore) e un solo stile
+     * per "acceso": sfondo pieno. Pieno del colore del testo per tutti (anche A/C, niente più azzurro), arancio pieno per
+     * i riscaldamenti. Livelli dei sedili in tre barrette grandi dentro il tasto. Stessi id di prima.
+     */
     private void drawTiles(Canvas c, boolean usable, boolean on, boolean[] dir) {
-        String[] ids = {"auto", "ac", "eco", "vetro", "viso", "piedi", "ricircolo", "sbrinRapido", "parabrezza", "lunotto",
-                "volante", "sedileGuida", "sedilePasseggero"};
-        List<String> order = new ArrayList<>();
-        for (String id : ids) {
-            if (id.startsWith("sedile") && !st.hasSeatHeat()) continue;
-            if (id.equals("volante") && !st.hasWheel) continue;
-            if ((id.equals("parabrezza") || id.equals("lunotto")) && !defrostTiles) continue;
-            order.add(id);
+        String[][] groupsIds = {{"auto", "ac", "eco"}, {"ricircolo"}, {"vetro", "viso", "piedi", "sbrinRapido", "parabrezza", "lunotto"},
+                {"volante", "sedileGuida", "sedilePasseggero"}};
+        List<List<String>> groups = new ArrayList<>();
+        for (String[] gIds : groupsIds) {
+            List<String> g = new ArrayList<>();
+            for (String id : gIds) {
+                if (id.startsWith("sedile") && !st.hasSeatHeat()) continue;
+                if (id.equals("volante") && !st.hasWheel) continue;
+                if ((id.equals("parabrezza") || id.equals("lunotto")) && !defrostTiles) continue;
+                g.add(id);
+            }
+            if (!g.isEmpty()) groups.add(g);
         }
         if (ctrlRight) {   // 1.4.9: l'ordine dei tasti segue il lato dei comandi
-            List<String> lead = new ArrayList<>(order.subList(0, 3));
-            List<String> rest = new ArrayList<>(order.subList(3, order.size()));
-            java.util.Collections.reverse(rest);
-            java.util.Collections.reverse(lead);
-            order.clear();
-            order.addAll(rest);
-            order.addAll(lead);
+            java.util.Collections.reverse(groups);
+            for (List<String> g : groups) java.util.Collections.reverse(g);
         }
-        int count = order.size();
-        float tw = (float) Math.floor((W - 80 - (count - 1) * 12) / count), gap = (W - 80 - tw * count) / (count - 1);
-        float x = 40, top = 530, h = 126;
-        for (String id : order) {
-            boolean active, hot = false;
-            int ic = 0, level = -1;
-            String label;
-            switch (id) {
-                case "auto": active = on && st.auto == 1; ic = R.drawable.clima_auto; label = L.s(R.string.t_auto); break;
-                case "ac": active = on && st.ac == 1; ic = R.drawable.clima_ac; label = L.s(R.string.t_ac); break;
-                case "eco": active = on && st.econ == 1; ic = R.drawable.clima_eco; label = L.s(R.string.t_eco); break;
-                case "vetro": active = on && dir[0]; ic = R.drawable.clima_aria_parabrezza; label = L.s(R.string.t_glass); break;
-                case "viso": active = on && dir[1]; ic = R.drawable.clima_aria_viso; label = L.s(R.string.t_face); break;
-                case "piedi": active = on && dir[2]; ic = R.drawable.clima_aria_piedi; label = L.s(R.string.t_feet); break;
-                case "ricircolo":
-                    // 1.4.0: un'icona per stato (0 interno, 1 esterno, 2 automatico); interno e automatico = acceso
-                    active = on && (st.loop == 0 || st.loop == 2);
-                    ic = recircIcon(st.loop);
-                    label = L.s(st.loop == 0 ? R.string.t_recirc : st.loop == 2 ? R.string.t_recirc_auto : R.string.t_fresh);
-                    break;
-                case "sbrinRapido":   // 1.4.10: sbrinamento rapido (icona del parabrezza con "MAX")
-                    hot = SbrinamentoRapido.active(); active = hot; ic = R.drawable.clima_sbrinamento_anteriore;
-                    label = hot ? L.f(R.string.t_quick_defrost_left, SbrinamentoRapido.minutesLeft()) : L.s(R.string.t_quick_defrost_tile);
-                    break;
-                case "parabrezza": hot = st.frontDefrost == 1; active = hot; ic = R.drawable.clima_sbrinamento_anteriore; label = L.s(R.string.t_front); break;
-                case "lunotto": hot = st.rearDefrost == 1; active = hot; ic = R.drawable.clima_sbrinamento_posteriore; label = L.s(R.string.t_rear); break;
-                case "volante": hot = st.wheel == 3; active = hot; ic = R.drawable.clima_volante_riscaldato; label = L.s(R.string.t_wheel); break;
-                case "sedileGuida":
-                    level = st.seatDrv >= 0 && st.seatDrv <= 3 ? st.seatDrv : 0; hot = level > 0; active = hot;
-                    ic = R.drawable.clima_sedile_riscaldato; label = L.s(R.string.t_driver);
-                    break;
-                default:
-                    level = st.seatPsg >= 0 && st.seatPsg <= 3 ? st.seatPsg : 0; hot = level > 0; active = hot;
-                    ic = R.drawable.clima_sedile_riscaldato; label = L.s(R.string.t_passenger);
-                    break;
+        int count = 0;
+        for (List<String> g : groups) count += g.size();
+        float inner = 10, outer = 28;
+        float avail = W - 80 - outer * (groups.size() - 1) - inner * (count - groups.size());
+        float tw = (float) Math.floor(avail / count);
+        float x = 40, top = 538, h = 118;
+        for (List<String> g : groups) {
+            for (String id : g) {
+                drawTile(c, id, x, top, tw, h, usable, on, dir);
+                x += tw + inner;
             }
-            // 1.4.0: stato a colpo d'occhio: acceso = colore acceso + sfondo evidenziato + bordo + icona più grande;
-            // riscaldamenti in arancio; non disponibile (clima non usabile) = spento attenuato
-            // 1.4.3: attivo come nel launcher (sfondo del colore del testo, icona e scritta in contrasto);
-            // A/C acceso in FREDDO (icona e bordo), riscaldamenti in caldo
-            boolean na = !usable;
-            boolean cool = active && !hot && id.equals("ac");
-            boolean filled = active && !hot && !cool;
-            int bg = hot ? HEATBG : filled ? ACCENTBG : CHIP;
-            int fg = hot ? HEAT : cool ? FREDDO : filled ? ACCENT : na ? (SUB & 0xFFFFFF) | 0x66000000 : SUB;
-            int lab = filled ? ACCENT : hot || cool ? TEXT : na ? (SUB & 0xFFFFFF) | 0x66000000 : SUB;
-            tile(c, x, top, tw, h, 22, bg);
-            if (hot || cool) {
-                stroke(hot ? HEAT : FREDDO, 3);
-                r.set(x + 1.5f, top + 1.5f, x + tw - 1.5f, top + h - 1.5f);
-                c.drawRoundRect(r, 21, 21, p);
-                p.setStyle(Paint.Style.FILL);
-            }
-            hit(id, x, top, tw, h);
-            float mx = x + tw / 2;
-            boolean text = ic == R.drawable.clima_auto || ic == R.drawable.clima_ac || ic == R.drawable.clima_eco;
-            boolean seat = level >= 0;
-            boolean dashes = id.equals("auto") && st.autoLevel >= 0;
-            boolean marks = seat || dashes;   // tacche sotto l'icona (livelli del sedile, intensità di AUTO)
-            // misura dell'icona: con le scritte 52 (testo 96×48), senza 72 (testo 128×64); attiva +12%
-            float k = active || hot ? 1.12f : 1f;
-            float ih = (labels ? (text ? 44 : 54) : (text ? 58 : 74)) * k, iw = text ? ih * 2 : ih;
-            if (marks && !labels) ih = Math.min(ih, 64 * k);
-            float areaTop = top + 10, areaBot = top + h - (labels ? 38 : 10) - (marks ? 16 : 0);
-            float iy = (areaTop + areaBot) / 2 - ih / 2;
-            if (text) iw = ih * 2;
-            boolean flip = seat && (id.equals("sedilePasseggero") != ctrlRight);   // solo i sedili: quello a destra guarda a sinistra
-            if (flip) {
-                c.save();
-                c.scale(-1, 1, mx, 0);
-            }
-            icon(c, ic, mx - iw / 2, iy, iw, ih, fg);
-            if (flip) c.restore();
-            if (id.equals("sbrinRapido")) text(c, "MAX", x + tw - 12, top + 26, 15, fg, Paint.Align.RIGHT, bold);   // sigla uguale in tutte le lingue
-            float my = areaBot + 6;
-            if (seat) for (int i = 0; i < 3; i++) rr(c, mx - 33 + i * 26, my, 20, 6, 3, i < level ? HEAT : TRACK, 0, 0);
-            if (dashes) {   // 1.2.0: intensità di AUTO (bassa / media / alta), si cambia toccando AUTO
-                int lit = 3 - st.autoLevel;
-                for (int i = 0; i < 3; i++)
-                    rr(c, mx - 41 + i * 30, my, 22, 5, 2.5f, i < lit ? fg : (fg & 0xFFFFFF) | 0x40000000, 0, 0);
-            }
-            if (labels) text(c, label, mx, top + h - 16, fit(label, 17, tw - 14, active || hot ? bold : regular), lab,
-                    Paint.Align.CENTER, active || hot ? bold : regular);
-            x += tw + gap;
+            x += outer - inner;
         }
+    }
+
+    private void drawTile(Canvas c, String id, float x, float top, float tw, float h, boolean usable, boolean on, boolean[] dir) {
+        boolean active, hot = false;
+        int ic, level = -1;
+        String label;
+        switch (id) {
+            case "auto": active = on && st.auto == 1; ic = R.drawable.clima_auto; label = L.s(R.string.t_auto); break;
+            case "ac": active = on && st.ac == 1; ic = R.drawable.clima_ac; label = L.s(R.string.t_ac); break;
+            case "eco": active = on && st.econ == 1; ic = R.drawable.clima_eco; label = L.s(R.string.t_eco); break;
+            case "vetro": active = on && dir[0]; ic = R.drawable.clima_aria_parabrezza; label = L.s(R.string.t_glass); break;
+            case "viso": active = on && dir[1]; ic = R.drawable.clima_aria_viso; label = L.s(R.string.t_face); break;
+            case "piedi": active = on && dir[2]; ic = R.drawable.clima_aria_piedi; label = L.s(R.string.t_feet); break;
+            case "ricircolo":
+                // 1.4.0: un'icona per stato (0 interno, 1 esterno, 2 automatico); interno e automatico = acceso
+                active = on && (st.loop == 0 || st.loop == 2);
+                ic = recircIcon(st.loop);
+                label = L.s(st.loop == 0 ? R.string.t_recirc : st.loop == 2 ? R.string.t_recirc_auto : R.string.t_fresh);
+                break;
+            case "sbrinRapido":   // 1.4.10: sbrinamento rapido (icona del parabrezza con "MAX")
+                hot = SbrinamentoRapido.active(); active = hot; ic = R.drawable.clima_sbrinamento_anteriore;
+                label = hot ? L.f(R.string.t_quick_defrost_left, SbrinamentoRapido.minutesLeft()) : L.s(R.string.t_quick_defrost_tile);
+                break;
+            case "parabrezza": hot = st.frontDefrost == 1; active = hot; ic = R.drawable.clima_sbrinamento_anteriore; label = L.s(R.string.t_front); break;
+            case "lunotto": hot = st.rearDefrost == 1; active = hot; ic = R.drawable.clima_sbrinamento_posteriore; label = L.s(R.string.t_rear); break;
+            case "volante": hot = st.wheel == 3; active = hot; ic = R.drawable.clima_volante_riscaldato; label = L.s(R.string.t_wheel); break;
+            case "sedileGuida":
+                level = st.seatDrv >= 0 && st.seatDrv <= 3 ? st.seatDrv : 0; hot = level > 0; active = hot;
+                ic = R.drawable.clima_sedile_riscaldato; label = L.s(R.string.t_driver);
+                break;
+            default:
+                level = st.seatPsg >= 0 && st.seatPsg <= 3 ? st.seatPsg : 0; hot = level > 0; active = hot;
+                ic = R.drawable.clima_sedile_riscaldato; label = L.s(R.string.t_passenger);
+                break;
+        }
+        boolean na = !usable;
+        boolean filled = active && !hot;
+        int dim = (SUB & 0xFFFFFF) | 0x66000000;
+        int bg = hot ? HEAT : filled ? ACCENTBG : CHIP;
+        int fg = hot ? 0xFF15171B : filled ? ACCENT : na ? dim : SUB;
+        int lab = fg;
+        tile(c, x, top, tw, h, 20, bg);
+        hit(id, x, top, tw, h);
+        float mx = x + tw / 2;
+        boolean text = ic == R.drawable.clima_auto || ic == R.drawable.clima_ac || ic == R.drawable.clima_eco;
+        boolean seat = level >= 0;
+        boolean dashes = id.equals("auto") && st.autoLevel >= 0;
+        boolean marks = seat || dashes;   // tacche sotto l'icona (livelli del sedile, intensità di AUTO)
+        float ih = labels ? (text ? 40 : 48) : (text ? 54 : 66), iw = text ? ih * 2 : ih;
+        if (marks && !labels) ih = Math.min(ih, 58);
+        if (text) iw = ih * 2;
+        float areaTop = top + 10, areaBot = top + h - (labels ? 36 : 10) - (marks ? 16 : 0);
+        float iy = (areaTop + areaBot) / 2 - ih / 2;
+        boolean flip = seat && (id.equals("sedilePasseggero") != ctrlRight);   // solo i sedili: quello a destra guarda a sinistra
+        if (flip) {
+            c.save();
+            c.scale(-1, 1, mx, 0);
+        }
+        icon(c, ic, mx - iw / 2, iy, iw, ih, fg);
+        if (flip) c.restore();
+        if (id.equals("sbrinRapido")) text(c, "MAX", x + tw - 12, top + 24, 14, fg, Paint.Align.RIGHT, bold);   // sigla uguale in tutte le lingue
+        float my = areaBot + 5;
+        int offBar = hot ? 0x40000000 : TRACK;
+        if (seat) for (int i = 0; i < 3; i++) rr(c, mx - 43 + i * 30, my, 26, 7, 3.5f, i < level ? fg : offBar, 0, 0);
+        if (dashes) {   // 1.2.0: intensità di AUTO (bassa / media / alta), si cambia toccando AUTO
+            int lit = 3 - st.autoLevel;
+            for (int i = 0; i < 3; i++)
+                rr(c, mx - 43 + i * 30, my, 26, 6, 3, i < lit ? fg : (fg & 0xFFFFFF) | 0x40000000, 0, 0);
+        }
+        if (labels) text(c, label, mx, top + h - 15, fit(label, 16, tw - 12, active || hot ? bold : regular), lab,
+                Paint.Align.CENTER, active || hot ? bold : regular);
     }
 
     /** 1.4.0: icona del ricircolo per stato: 0 interno, 1 esterno, 2 automatico (come i tasti fisici). */

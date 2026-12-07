@@ -109,7 +109,8 @@ final class Updater {
                 Store.event(ctx, "aggiornamenti: ultima " + (r.version.isEmpty() ? "nessuna" : r.version) + (r.newer ? " (nuova)" : ""));
             } catch (Exception e) {
                 status(L.f(R.string.u_check_failed, msg(e)), null, false);
-                Store.event(ctx, "aggiornamenti: controllo non riuscito " + e);
+                if (!Store.netOncePerDay(ctx, e, "aggiornamenti.controllo", "aggiornamenti: controllo non riuscito"))   // 1.5.1
+                    Store.event(ctx, "aggiornamenti: controllo non riuscito " + e);
             }
         });
     }
@@ -316,7 +317,8 @@ final class Updater {
             } catch (Exception e) {
                 dataOk = false;
                 status(L.f(R.string.u_failed, msg(e)), r, false);
-                Store.event(ctx, "aggiornamenti: non riuscito " + e);
+                if (!Store.netOncePerDay(ctx, e, "aggiornamenti.scarico", "aggiornamenti: non riuscito"))   // 1.5.1
+                    Store.event(ctx, "aggiornamenti: non riuscito " + e);
                 partialVersion = "";
                 //noinspection ResultOfMethodCallIgnored
                 f.delete();

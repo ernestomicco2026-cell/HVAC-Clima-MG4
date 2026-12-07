@@ -147,13 +147,9 @@ public final class LogSend {
                 http = put(path, data);
             } catch (Exception e) {
                 enqueue(ctx, path, data);
-                // 1.4.10: senza rete (UnknownHostException) una riga al giorno, non una per log
-                boolean noNet = e instanceof java.net.UnknownHostException || e.getCause() instanceof java.net.UnknownHostException;
-                if (!noNet || !day.equals(netDay)) {
-                    if (noNet) netDay = day;
-                    Store.event(ctx, "log.invio: via ponte · " + name + " · errore " + e.getClass().getSimpleName()
-                            + ", resta in coda" + (noNet ? " (senza rete: questa riga una volta al giorno)" : ""));
-                }
+                // 1.4.10: senza rete una riga al giorno, non una per log; 1.5.1: anche SSL, Connect e Timeout, per tipo
+                if (!Store.netOncePerDay(ctx, e, "log.invio", "log.invio: via ponte · " + name + " · resta in coda"))
+                    Store.event(ctx, "log.invio: via ponte · " + name + " · errore " + e.getClass().getSimpleName() + ", resta in coda");
                 return "non inviato (rete), riprovo al prossimo invio";
             }
             int o = outcome(http);
@@ -179,7 +175,6 @@ public final class LogSend {
         }
     }
 
-    private static volatile String netDay = "";
 
     /** 1.4.10: log "uscita" solo se c'è un fatto da guardare; altrimenti le righe aspettano il giornaliero. */
     static void onExit(Context c) {

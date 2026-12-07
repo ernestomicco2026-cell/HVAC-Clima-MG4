@@ -100,7 +100,7 @@ final class SysUiPanel {
             }
         } catch (Throwable e) {
             binding = false;
-            Store.event(c, "pannello clima di sistema: " + e);
+            if (!Store.deadSystemOnce(c, e, "pannello clima di sistema")) Store.event(c, "pannello clima di sistema: " + e);   // 1.5.1
         }
     }
 

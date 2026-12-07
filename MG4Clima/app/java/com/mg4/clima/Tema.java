@@ -107,10 +107,57 @@ final class Tema {
         w.postDelayed(() -> evaluate(ctx, false), CONFIRM_MS + 1000);
     }
 
+    // ---- 1.5.1: prima dello sblocco le preferenze normali non si leggono (IllegalStateException) -----------------
+    /** Tema applicato prima dello sblocco (dal salvato): alla prima lettura dopo lo sblocco si applica subito. */
+    private static boolean lockedTheme;
+    /** Per verifica.tema: errori dopo lo sblocco, ora della rilettura dopo lo sblocco. */
+    private static int errorsUnlocked;
+    private static String lockedTxt = "", rereadAt = "", lastError = "";
+
+    private static boolean unlocked(Context c) {
+        try {
+            android.os.UserManager um = (android.os.UserManager) c.getSystemService(Context.USER_SERVICE);
+            return um == null || um.isUserUnlocked();
+        } catch (Throwable e) {
+            return true;   // ripiego: come nella 1.5.0
+        }
+    }
+
+    /**
+     * 1.5.1: tema salvato in memoria protetta del dispositivo (Store, leggibile anche prima dello sblocco); se non c'è,
+     * quello di sistema (UiModeManager / SKIN_THEME_CONFIG, leggibili prima dello sblocco); se manca anche quello, giorno.
+     */
+    private static boolean savedOrSystem(Context c, String why) {
+        int saved = Store.savedTheme(c);
+        if (saved >= 0) {
+            source = "tema salvato (" + why + ")";
+            return saved == 1;
+        }
+        int ui = systemNight(c);
+        if (ui >= 0) {
+            source = "sistema " + sysName + " (" + why + ", nessun tema salvato)";
+            return ui == 0;
+        }
+        source = "giorno di riserva (" + why + ", nessun tema salvato)";
+        return true;
+    }
+
     /** Valuta le fonti; il tema del launcher si applica subito, gli altri dopo 60 s di conferma (o subito all'avvio). */
     static synchronized void evaluate(Context c, boolean immediate) {
         boolean target;
         boolean fromLauncher;
+        if (Store.themeMode(c) == Store.THEME_AUTO && !unlocked(c)) {
+            // 1.5.1: prima dello sblocco si usa il tema salvato; dopo lo sblocco si rilegge (controllo ogni 20 s)
+            boolean day = savedOrSystem(c, "prima dello sblocco");
+            lockedTxt = (day ? "giorno" : "notte") + " da " + source;
+            lockedTheme = true;
+            if (applied == null || applied != day) applyNow(c, day, "prima dello sblocco");
+            return;
+        }
+        if (lockedTheme) {
+            immediate = true;   // prima lettura vera dopo lo sblocco: niente attesa di 60 s
+            rereadAt = new SimpleDateFormat("dd/MM HH:mm:ss", Locale.US).format(new Date());
+        }
         try {
             int mode = Store.themeMode(c);
             if (mode != Store.THEME_AUTO) {   // 1.4.6: scelta a mano nelle impostazioni di MG4 Clima
@@ -123,7 +170,17 @@ final class Tema {
                 fromLauncher = fromSystem;   // tema scritto dal launcher: già deciso da lui, si applica subito
             }
         } catch (Throwable e) {
-            source = "errore " + e.getClass().getSimpleName();
+            // 1.5.1: niente più "fonte errore · applicato —": si usa il tema salvato e si riprova al prossimo controllo
+            errorsUnlocked++;
+            lastError = e.getClass().getSimpleName();
+            boolean fallback = savedOrSystem(c, "errore " + lastError);
+            if (applied == null) applyNow(c, fallback, "riserva");
+            return;
+        }
+        if (lockedTheme) {
+            lockedTheme = false;
+            if (applied == null || applied != target) applyNow(c, target, "riletto dopo lo sblocco");
+            else Store.event(c, "tema = fonte " + source + " · riletto dopo lo sblocco, resta " + (target ? "giorno" : "notte"));
             return;
         }
         if (applied == null) {
@@ -152,6 +209,7 @@ final class Tema {
         applied = day;
         lastChange = new SimpleDateFormat("dd/MM HH:mm:ss", Locale.US).format(new Date()) + " (" + how + ")";
         Store.event(c, "tema = fonte " + source + " · applicato " + (day ? "giorno" : "notte") + " (" + how + ")");
+        if (!how.equals("prima dello sblocco") && !how.equals("riserva")) Store.setSavedTheme(c, day);   // 1.5.1
         if (changed) {
             Runnable l = listener, pl = panelListener;
             if (l != null) main.post(l);
@@ -298,6 +356,16 @@ final class Tema {
 
     private static void markStuck(SharedPreferences sp, String why) {
         sp.edit().putBoolean(K_UI_STUCK, true).putString(K_UI_STUCK_WHY, why).apply();
+    }
+
+    /** 1.5.1: verifica.tema = ✓ nessun errore dopo lo sblocco (prima si usa il tema salvato), ✗ errori, non disponibile. */
+    static synchronized String check() {
+        String pre = lockedTxt.isEmpty() ? "" : " · prima dello sblocco: " + lockedTxt
+                + (rereadAt.isEmpty() ? " · non ancora riletto" : " · riletto dopo lo sblocco alle " + rereadAt);
+        if (errorsUnlocked > 0) return Verifiche.KO + " " + errorsUnlocked + " letture non riuscite dopo lo sblocco (" + lastError
+                + "), usato il tema salvato" + pre;
+        if (applied == null) return Verifiche.NA + " (tema non ancora valutato)";
+        return Verifiche.OK + " nessun errore · applicato " + (applied ? "giorno" : "notte") + " da " + source + pre;
     }
 
     /** Riga "tema" della diagnostica. */

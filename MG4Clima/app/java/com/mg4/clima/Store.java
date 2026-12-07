@@ -35,6 +35,72 @@ public final class Store {
         sp(c).edit().putBoolean("sostituisci", on).apply();
     }
 
+    /** 1.5.1: ultimo tema applicato (1 giorno, 0 notte, -1 nessuno), in memoria protetta: si legge prima dello sblocco. */
+    static int savedTheme(Context c) {
+        try {
+            return sp(c).getInt("temaSalvato", -1);
+        } catch (Throwable e) {
+            return -1;
+        }
+    }
+
+    static void setSavedTheme(Context c, boolean day) {
+        try {
+            if (savedTheme(c) != (day ? 1 : 0)) sp(c).edit().putInt("temaSalvato", day ? 1 : 0).apply();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    // ---- 1.5.1: meno rumore nei log ------------------------------------------------------------------------------
+    private static volatile boolean deadLogged;
+    static volatile int deadHidden, netHidden;
+
+    /** Il sistema Android si sta riavviando (DeadSystemException nella catena delle cause). */
+    static boolean deadSystem(Throwable t) {
+        for (int i = 0; t != null && i < 8; i++, t = t.getCause())
+            if ("android.os.DeadSystemException".equals(t.getClass().getName())) return true;
+        return false;
+    }
+
+    /** Una sola riga per avvio quando il sistema si riavvia; true se l'errore era questo (riga già scritta o tenuta fuori). */
+    static boolean deadSystemOnce(Context c, Throwable t, String where) {
+        if (!deadSystem(t)) return false;
+        if (!deadLogged) {
+            deadLogged = true;
+            event(c, "sistema riavviato durante il controllo (" + where + ", DeadSystemException: non è un errore di MG4 Clima;"
+                    + " questa riga una volta per avvio)");
+        } else deadHidden++;
+        return true;
+    }
+
+    /** Tipo di errore di rete (UnknownHost, SSL, Connect, Timeout, NoRoute), o null se non è un errore di rete. */
+    static String netError(Throwable t) {
+        for (int i = 0; t != null && i < 8; i++, t = t.getCause()) {
+            if (t instanceof java.net.UnknownHostException || t instanceof javax.net.ssl.SSLException
+                    || t instanceof java.net.ConnectException || t instanceof java.net.SocketTimeoutException
+                    || t instanceof java.net.NoRouteToHostException) return t.getClass().getSimpleName();
+        }
+        return null;
+    }
+
+    /** Errore di rete: una riga al giorno per punto e per tipo. true se l'errore era di rete (riga scritta o tenuta fuori). */
+    static boolean netOncePerDay(Context c, Throwable t, String where, String line) {
+        String type = netError(t);
+        if (type == null) return false;
+        String key = "reteGiorno." + where + "." + type;
+        String day = new java.text.SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new java.util.Date());
+        try {
+            if (day.equals(sp(c).getString(key, ""))) {
+                netHidden++;
+                return true;
+            }
+            sp(c).edit().putString(key, day).apply();
+        } catch (Throwable ignored) {
+        }
+        event(c, line + " (" + type + ", senza rete: questa riga una volta al giorno)");
+        return true;
+    }
+
     /** 1.5.0: con la connessione dati dell'auto chiedere prima di scaricare un aggiornamento (acceso di serie). */
     public static boolean askOnData(Context c) {
         return sp(c).getBoolean("datiChiediPrima", true);

@@ -1,9 +1,9 @@
 {
   "MG4Clima": {
-    "version": "1.5.0",
-    "apk": "releases/MG4Clima-1.5.0.apk",
+    "version": "1.5.1",
+    "apk": "releases/MG4Clima-1.5.1.apk",
     "size": 580889,
-    "sha256": "baa9eee8b58ab016f00f8f32a25cff408c346a86e8793f373eb2f23751386962",
-    "notes": "In Wi-Fi gli aggiornamenti si scaricano da soli, con la connessione dati MG4 Clima chiede prima; icona nuova; Disinstalla rosso in fondo alle impostazioni."
+    "sha256": "6b432b9a6c1e666179777f2c36e3316b689b0f9ba2313fe1d56b4a6f624b6499",
+    "notes": "Grafica rinnovata, tema giusto anche all'accensione, log più puliti."
   }
 }
