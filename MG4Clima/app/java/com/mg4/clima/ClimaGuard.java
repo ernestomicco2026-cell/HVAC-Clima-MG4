@@ -314,7 +314,8 @@ public final class ClimaGuard extends AccessibilityService {
             avvioTap = true;
             avvio("primo tocco sulla barra gestito (" + who + ")");
         }
-        Store.event(this, "clima.barra #" + n + ": tocco preso da " + who + " sopra " + under + " → avvio MG4 Clima");
+        Store.event(this, "clima.barra #" + n + ": tocco preso da " + who + " sopra " + under + " → avvio MG4 Clima"
+                + (qsJustOpened() ? " (pannello rapido aperto da meno di 3 s: apertura chiesta dall'utente)" : ""));   // 1.5.2
         try {
             startActivity(new Intent(this, ClimaActivity.class)
                     .putExtra(Ritorno.EXTRA_FROM, under)
@@ -341,7 +342,8 @@ public final class ClimaGuard extends AccessibilityService {
         if (climaFront() || Pannello.showing()) {
             if (sec == 1) {
                 String t = "";
-                if (tendina) t = closeTendina(climaFront() ? "MG4 Clima aperta davvero dalla barra" : "pannello MG4 Clima mostrato");
+                // 1.5.2: su SWI69/SWI132 aprendo MG4 Clima dalla barra si chiude anche il pannello rapido (visibility=3)
+                if (tendina || !panel) t = closeTendina(climaFront() ? "MG4 Clima aperta davvero dalla barra" : "pannello MG4 Clima mostrato");
                 Store.event(this, "clima.barra #" + n + ": " + (climaFront() ? "MG4 Clima davanti" : "pannello davanti") + " dopo 1 s" + t);
             }
             return;
@@ -366,7 +368,7 @@ public final class ClimaGuard extends AccessibilityService {
     private String closeTendina(String why) {
         lastCollapse = 0;
         boolean closed = collapse(why);
-        String r = closed ? (panel ? " → chiusura della tendina originale chiesta" : " → tendina originale chiusa")
+        String r = closed ? (panel ? " → chiusura della tendina originale chiesta" : " → tendina chiusa (com.system.menu.visibility=3)")
                 : Store.panelMode(this) == Store.PANEL_LEAVE
                 ? " → tendina originale lasciata (impostazione «lascia il pannello»)" : " → tendina originale non chiusa";
         checkTendina(r.substring(3), closed);
@@ -375,6 +377,10 @@ public final class ClimaGuard extends AccessibilityService {
 
     /** 1.4.9 (Verifiche): 1,5 s dopo si guarda se la tendina c'è davvero, per sapere se il log ha detto il vero. */
     private void checkTendina(String said, boolean closed) {
+        if (!panel) {   // 1.5.2: SWI69/SWI132, il pannello rapido non si legge: si dice il comando mandato
+            Verifiche.tendinaMenu(this, said, closed);
+            return;
+        }
         mainH.postDelayed(() -> Verifiche.tendina(this, said, closed, hvacPageNow()), 1500);
     }
 
@@ -419,6 +425,16 @@ public final class ClimaGuard extends AccessibilityService {
         sysUiAt = SystemClock.elapsedRealtime();
         String what = e.getPackageName() + "/" + e.getClassName();
         if (seenSysUi.size() < 20 && seenSysUi.add(what)) Store.event(this, "finestra di sistema: " + what);
+        // 1.5.2: SWI69/SWI132, pannello grande del clima della SystemUI: dall'esterno non si chiude (decisione di Ernesto)
+        if (!panel && e.getClassName() != null && e.getClassName().toString().contains("HvacLargeDialog")) {
+            long now = SystemClock.elapsedRealtime();
+            if (now - largeLogAt > 10_000) {
+                largeLogAt = now;
+                Store.event(this, "pannello clima di sistema aperto: dall'esterno non si chiude (sopra " + fgPkg + ")");
+                Verifiche.tendinaSistema(this);
+            }
+            return;
+        }
         if (panel && climaFront()) {   // 1.4.5: solo con la schermata davvero davanti
             collapse("MG4 Clima davanti");
             return;
@@ -434,6 +450,7 @@ public final class ClimaGuard extends AccessibilityService {
         });
     }
 
+    private long largeLogAt;
     private boolean hvacPageShown;
     private final java.util.Set<String> seenProjWin = new java.util.HashSet<>();
     /** 1.4.2: fino a quando (elapsedRealtime) un pannello "hvac page" si considera quello dell'accensione. */
@@ -502,8 +519,15 @@ public final class ClimaGuard extends AccessibilityService {
     private volatile boolean panel;
     private volatile String hvacPkg = "-", hvacMain = "-";
 
-    /** SWI68/SWI133: comando del SystemUI MG (closeHvac / stopHVAC); SWI69/SWI132: chiusura del menù a tendina. */
-    /** 1.4.6: true se ha mandato la chiusura (false con l'impostazione "lascia il pannello" o se ne è appena partita una). */
+    /**
+     * SWI68/SWI133: comando del SystemUI MG (closeHvac / stopHVAC), invariato.
+     * 1.5.2, SWI69/SWI132 (studio della SystemUI, punti 3.2 e 4.4): la SystemUI SAIC non si registra come barra di stato,
+     * quindi StatusBarManager.collapsePanels() non faceva niente (e il log diceva lo stesso "chiuso"). Ora si chiude il
+     * pannello rapido (QSPanel) col comando della SystemUI, il broadcast com.system.menu.visibility con visibility = 3,
+     * lo stesso del clima e del launcher originali (HiBoard.setVisibility). Il pannello grande del clima
+     * (HvacLargeDialogImplEH32) dall'esterno non si chiude: si lascia com'è e il log lo dice.
+     * 1.4.6: true se ha mandato la chiusura (false con l'impostazione "lascia il pannello" o se ne è appena partita una).
+     */
     private boolean collapse(String why) {
         int mode = Store.panelMode(this);
         if (mode == Store.PANEL_LEAVE) return false;
@@ -515,18 +539,14 @@ public final class ClimaGuard extends AccessibilityService {
         boolean ok = true;
         if (panel) {
             SysUiPanel.closeSoon(this, why);
+        } else if (why.startsWith("clima ")) {
+            // 1.5.2: clima acceso/spento su SWI69/SWI132 → si apre il pannello grande del clima, non il pannello rapido.
+            // Il comando del pannello rapido qui non serve, e chiuderebbe un pannello rapido che l'utente ha aperto.
+            lastCollapse = 0;
+            Store.event(this, "pannello clima di sistema: dall'esterno non si chiude (" + why + "), nessun comando mandato");
+            return false;
         } else {
-            String r;
-            try {
-                Object sb = getSystemService("statusbar");
-                sb.getClass().getMethod("collapsePanels").invoke(sb);
-                r = "chiuso";
-            } catch (Throwable e) {
-                Throwable c = e instanceof java.lang.reflect.InvocationTargetException && e.getCause() != null ? e.getCause() : e;
-                r = "non chiuso: " + c;
-                ok = false;   // 1.4.7: il log della barra non deve dire "chiusa" se non lo è
-            }
-            Store.event(this, "menù a tendina " + r + " (" + why + ")");
+            ok = closeQsPanel(why);
         }
         long now = SystemClock.elapsedRealtime();
         if (now - lastSend > 10 * 60_000L) {
@@ -534,6 +554,50 @@ public final class ClimaGuard extends AccessibilityService {
             LogSend.send(this, "tendina", null);
         }
         return ok;
+    }
+
+    // ---- 1.5.2: SWI69/SWI132, pannello rapido della SystemUI SAIC ---------------------------------------------------
+    static final String MENU_ACTION = "com.system.menu.visibility";
+    /** Ultimo invio nostro (elapsedRealtime), per riconoscere il nostro broadcast quando torna al ricevitore. */
+    private long ourMenuAt;
+    /** Ultima apertura del pannello rapido vista (visibility 1 o 2), per il controllo dei 3 s. */
+    private volatile long qsOpenAt;
+
+    /** Manda il comando di chiusura del pannello rapido (visibility = 3). true se mandato. */
+    private boolean closeQsPanel(String why) {
+        try {
+            Intent i = new Intent(MENU_ACTION).putExtra("visibility", 3);
+            ourMenuAt = SystemClock.elapsedRealtime();
+            sendBroadcast(i);
+            Store.event(this, "tendina chiusa: com.system.menu.visibility=3 (pannello rapido, " + why + ")");
+            return true;
+        } catch (Throwable e) {
+            Store.event(this, "tendina non chiusa: com.system.menu.visibility=3 non mandato (" + e.getClass().getSimpleName() + ", " + why + ")");
+            return false;   // 1.4.7: il log della barra non deve dire "chiusa" se non lo è
+        }
+    }
+
+    /** Solo lettura: chi apre e chiude il pannello rapido (per il resoconto e per non richiuderlo per sbaglio). */
+    private final android.content.BroadcastReceiver menuReceiver = new android.content.BroadcastReceiver() {
+        @Override
+        public void onReceive(Context c, Intent i) {
+            int v = i.getIntExtra("visibility", -1);
+            long now = SystemClock.elapsedRealtime();
+            boolean ours = v == 3 && now - ourMenuAt < 1500;
+            if (v == 1 || v == 2) qsOpenAt = now;
+            if (!ours && now - menuLogAt > 5000) {
+                menuLogAt = now;
+                Store.event(ClimaGuard.this, "pannello rapido: com.system.menu.visibility=" + v + " da un'altra app"
+                        + (v == 1 ? " (alterna)" : v == 2 ? " (apri)" : v == 3 ? " (chiudi)" : ""));
+            }
+        }
+    };
+    private long menuLogAt;
+    private boolean menuReceiverOn;
+
+    /** true se il pannello rapido è stato aperto (col broadcast) da meno di 3 s. */
+    boolean qsJustOpened() {
+        return SystemClock.elapsedRealtime() - qsOpenAt < 3000;
     }
 
     @Override
@@ -579,6 +643,14 @@ public final class ClimaGuard extends AccessibilityService {
         Ritorno.bind(this);   // 1.4.4: sessione Android Auto / CarPlay (AllGo) per il ritorno alla chiusura
         Remote.start(this);   // 1.4.2: aggiornamenti e avvisi da remoto (dopo 2 minuti, poi ogni 6 ore)
         ProjectionZone.attach(this);
+        if (!panel && !menuReceiverOn) {   // 1.5.2: solo SWI69/SWI132, solo lettura
+            try {
+                registerReceiver(menuReceiver, new android.content.IntentFilter(MENU_ACTION));
+                menuReceiverOn = true;
+            } catch (Throwable t) {
+                Store.event(this, "pannello rapido: ascolto non riuscito (" + t.getClass().getSimpleName() + ")");
+            }
+        }
         if (bg == null) {
             android.os.HandlerThread th = new android.os.HandlerThread("mg4-clima-guard");
             th.start();
@@ -592,6 +664,13 @@ public final class ClimaGuard extends AccessibilityService {
     @Override
     public void onDestroy() {
         if (instance == this) instance = null;
+        if (menuReceiverOn) {   // 1.5.2
+            menuReceiverOn = false;
+            try {
+                unregisterReceiver(menuReceiver);
+            } catch (Throwable ignored) {
+            }
+        }
         edgesOff();
         hideCover("servizio chiuso");
         ProjectionZone.hide(this, "servizio chiuso");
@@ -676,7 +755,12 @@ public final class ClimaGuard extends AccessibilityService {
             startActivity(new Intent(this, ClimaActivity.class)
                     .putExtra(ClimaActivity.EXTRA_ORIGINAL_AT, shownAt)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION));
-            Store.event(this, "app clima originale sostituita");
+            Store.event(this, "app clima originale sostituita"
+                    + (qsJustOpened() ? " (pannello rapido aperto da meno di 3 s: l'utente ha aperto il clima)" : ""));   // 1.5.2
+            // 1.5.2: SWI69/SWI132, l'utente ha aperto il clima: si chiude il pannello rapido se era aperto (visibility=3)
+            if (!panel) mainH.postDelayed(() -> {
+                if (climaFront()) closeTendina("MG4 Clima aperta al posto del clima originale");
+            }, 1000);
         } catch (Throwable t) {
             Store.event(this, "sostituzione non riuscita: " + t);
         }

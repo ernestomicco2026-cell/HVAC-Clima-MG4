@@ -29,6 +29,19 @@ final class Verifiche {
         Store.event(c, "verifica.tendina: " + r);
     }
 
+    /** 1.5.2, SWI69/SWI132: chiusura dalla barra col comando della SystemUI (il pannello rapido non si può leggere). */
+    static void tendinaMenu(Context c, String said, boolean sent) {
+        String r = sent ? OK + " comando mandato: com.system.menu.visibility=3 (pannello rapido) · log: " + said
+                : NA + " (nessun comando: " + said + ")";
+        tendina = r;
+        Store.event(c, "verifica.tendina: " + r);
+    }
+
+    /** 1.5.2, SWI69/SWI132: pannello grande del clima della SystemUI aperto: neutro, non è un errore. */
+    static void tendinaSistema(Context c) {
+        tendina = NA + " (pannello clima di sistema: non chiudibile dall'esterno)";
+    }
+
     /** AllGo si è ripreso lo schermo dopo l'apertura dalla barra (secondo controllo). */
     static void allgo(Context c, double sec, boolean panelShown) {
         String r = (panelShown ? OK + " dopo " + sec + " s → pannello sovrapposto mostrato"

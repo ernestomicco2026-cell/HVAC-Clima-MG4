@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Clima-1.5.1.apk"><img alt="Scarica / Download 1.5.1" src="https://img.shields.io/badge/Scarica%20%2F%20Download-1.5.1-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Clima-1.5.2.apk"><img alt="Scarica / Download 1.5.2" src="https://img.shields.io/badge/Scarica%20%2F%20Download-1.5.2-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -227,7 +227,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/), poi scegli uno dei due me
 
 **Metodo 1 — Da chiavetta USB (senza computer).** Serve poter aprire un file manager sull'infotainment.
 
-1. Copia `MG4Clima-1.5.1.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Clima-1.5.2.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta, apri il file manager e tocca l'APK.
 3. Se Android dice che non può installare app da questa fonte: tocca **Impostazioni**, attiva **Consenti da questa
    fonte** e torna indietro.
@@ -237,7 +237,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/), poi scegli uno dei due me
 collegato all'auto. Il firmware MG può bloccare l'installazione normale delle app: l'opzione `-f` la permette.
 
 ```bash
-adb install -r -f MG4Clima-1.5.1.apk
+adb install -r -f MG4Clima-1.5.2.apk
 ```
 
 Poi apri il clima come al solito (tasto, barra o launcher): al primo avvio MG4 Clima si attiva da sola.
@@ -300,6 +300,10 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 1.5.2
+- **SWI69 e SWI132: tendina chiusa col comando giusto.** Aprendo MG4 Clima il pannello rapido della SystemUI si chiude col comando della SystemUI stessa (lo stesso del clima e del launcher originali). Prima MG4 Clima usava un comando che su queste auto non fa niente, e il log diceva lo stesso «chiuso». Il pannello grande del clima della SystemUI non si può chiudere dall'esterno: resta com'è e il log lo dice. SWI68 e SWI133 non cambiano.
+- **Temperatura e ventola uguali:** due riquadri della stessa misura, con gli stessi tasti.
 
 #### 1.5.1
 - **Grafica rinnovata.** Colonna a tre riquadri: accensione grande e tonda in alto, temperatura un po' più piccola con le frecce su fondo tenue, ventola più grande. Tasti in basso divisi in gruppi (clima · ricircolo · aria · calore) con un solo stile «acceso»: pieno bianco (o scuro di giorno), arancio pieno per volante, sedili e sbrinamenti. A/C acceso non è più azzurro. Livello dei sedili in tre barrette grandi.
@@ -657,7 +661,7 @@ Download the APK from the [`releases/`](releases/) folder, then choose one of th
 
 **Method 1 — From a USB stick (no computer).** You need to be able to open a file manager on the infotainment.
 
-1. Copy `MG4Clima-1.5.1.apk` to a USB stick formatted as **FAT32** or **exFAT**.
+1. Copy `MG4Clima-1.5.2.apk` to a USB stick formatted as **FAT32** or **exFAT**.
 2. Insert the stick, open the file manager and tap the APK.
 3. If Android says it can't install apps from this source: tap **Settings**, enable **Allow from this source** and go back.
 4. Tap **Install**.
@@ -666,7 +670,7 @@ Download the APK from the [`releases/`](releases/) folder, then choose one of th
 connected to the car. The MG firmware may block normal app installation: the `-f` option allows it.
 
 ```bash
-adb install -r -f MG4Clima-1.5.1.apk
+adb install -r -f MG4Clima-1.5.2.apk
 ```
 
 Then open the climate as usual (button, bar or launcher): on first start MG4 Clima activates itself.
@@ -726,6 +730,10 @@ Even just **€2** is a precious help to keep developing and testing new version
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 1.5.2
+- **SWI69 and SWI132: shade closed with the right command.** When MG4 Climate opens, the SystemUI quick panel closes with the SystemUI's own command (the same one the original climate app and launcher use). Before, MG4 Climate used a command that does nothing on these cars, and the log still said "closed". The SystemUI's large climate panel cannot be closed from outside: it stays as it is and the log says so. SWI68 and SWI133 do not change.
+- **Temperature and fan alike:** two cards of the same size, with the same buttons.
 
 #### 1.5.1
 - **Refreshed look.** Column of three cards: big round power button on top, slightly smaller temperature with arrows on a soft background, bigger fan. Bottom buttons in groups (climate · recirculation · air · heating) with one "on" style: solid white (or dark by day), solid orange for wheel, seats and defrosters. A/C on is no longer blue. Seat level in three big bars.

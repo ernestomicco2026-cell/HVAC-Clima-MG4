@@ -790,7 +790,7 @@ public final class ClimaView extends View {
 
     /**
      * 1.5.1 (grafica concordata il 07/12): colonna a tre riquadri come il launcher. Accensione grande e tonda in alto
-     * (140), temperatura un po' più piccola (150) con le frecce su fondo tenue, ventola più grande. Stessi pulsanti e stessi id di
+     * (140), temperatura e ventola in due riquadri uguali da 160 (1.5.2) con gli stessi tasti 76×76. Stessi pulsanti e stessi id di
      * prima (accensione, temp-, temp+, fan-, fan+), quindi tocchi e joystick non cambiano.
      */
     private void drawDriverColumn(Canvas c, boolean usable, boolean on) {
@@ -818,51 +818,53 @@ public final class ClimaView extends View {
         float tx = cx0 + 160, tmax = cw - 160 - 16;
         text(c, title, tx, y + 66, fit(title, 30, tmax, bold), TEXT, Paint.Align.LEFT, bold);
         text(c, sub, tx, y + 96, fit(sub, 18, tmax, regular), SUB, Paint.Align.LEFT, regular);
-        // ---- temperatura: riquadro 150
+        // ---- temperatura: riquadro 160 (1.5.2: uguale a quello della ventola: stessa altezza, stessi tasti 76×76)
         y += 140 + 14;
-        tile(c, cx0, y, cw, 150, 22, CHIP);
+        final float box = 160, bs = 76, lblY = 30, btnY = 52;
+        tile(c, cx0, y, cw, box, 22, CHIP);
         String tl = L.s(R.string.v_temperature).toUpperCase(L.locale());
-        text(c, tl, cx0 + 22, y + 30, fit(tl, 15, cw - 44, regular), SUB, Paint.Align.LEFT, regular);
+        text(c, tl, cx0 + 22, y + lblY, fit(tl, 15, cw - 44, regular), SUB, Paint.Align.LEFT, regular);
         // 1.4.6 (issue #14) ▼ a sinistra abbassa, ▲ a destra alza; 1.4.8 (issue #17) frecce colorate di serie
-        float by = y + 52, bs = 76;
+        float by = y + btnY;
         int coolBg = mix(CHIP, FREDDO, .14f), warmBg = HEATBG;
         tile(c, cx0 + 20, by, bs, bs, 20, coloredArrows && usable ? coolBg : TRACK);
         tile(c, cx0 + cw - 20 - bs, by, bs, bs, 20, coloredArrows && usable ? warmBg : TRACK);
         icon(c, R.drawable.ic_down, cx0 + 20 + 18, by + 18, 40, 40, !usable ? SUB : coloredArrows ? FREDDO : TEXT);
         icon(c, R.drawable.ic_up, cx0 + cw - 20 - bs + 18, by + 18, 40, 40, !usable ? SUB : coloredArrows ? HEAT : TEXT);
-        hit("temp-", cx0, y, cw / 2, 150);
-        hit("temp+", cx0 + cw / 2, y, cw / 2, 150);
+        hit("temp-", cx0, y, cw / 2, box);
+        hit("temp+", cx0 + cw / 2, y, cw / 2, box);
         String t = st.temp < 0 ? "–" : st.temp <= st.tempMin ? "LO" : st.temp >= st.tempMax ? "HI" : String.valueOf(st.temp);
         float tcx = cx0 + cw / 2;
-        text(c, t, tcx, y + 120, 76, on ? TEXT : SUB, Paint.Align.CENTER, light);
+        text(c, t, tcx, y + btnY + bs / 2 + 27, 76, on ? TEXT : SUB, Paint.Align.CENTER, light);
         if (Character.isDigit(t.charAt(0))) {
             p.setTextSize(76);
             float tw = p.measureText(t);
-            text(c, "°", tcx + tw / 2 + 3, y + 78, 32, SUB, Paint.Align.LEFT, regular);
+            text(c, "°", tcx + tw / 2 + 3, y + btnY + bs / 2 - 15, 32, SUB, Paint.Align.LEFT, regular);
         }
-        // ---- ventola: il resto della colonna (fino al fondo del cruscotto, 522)
-        y += 150 + 14;
-        float fh = 522 - y;
+        // ---- ventola: riquadro 160 come la temperatura (fino al fondo del cruscotto, 522)
+        y += box + 14;
+        float fh = box;
         tile(c, cx0, y, cw, fh, 22, CHIP);
         boolean fanAuto = st.fan == HvacClient.FAN_AUTO || st.auto == 1;
         String fanLabel = L.s(R.string.v_fan);
         if (fanAuto && on) fanLabel += st.autoLevel >= 0 ? " · AUTO · " + autoLevelName(st.autoLevel) : " · " + L.s(R.string.v_fan_auto);
         fanLabel = fanLabel.toUpperCase(L.locale());
-        float bw0 = 72, bh0 = fh - 32;
-        tile(c, cx0 + 16, y + 16, bw0, bh0, 20, TRACK);
-        tile(c, cx0 + cw - 16 - bw0, y + 16, bw0, bh0, 20, TRACK);
-        icon(c, R.drawable.ic_left, cx0 + 16 + 16, y + 16 + bh0 / 2 - 20, 40, 40, usable ? TEXT : SUB);
-        icon(c, R.drawable.ic_right, cx0 + cw - 16 - bw0 + 16, y + 16 + bh0 / 2 - 20, 40, 40, usable ? TEXT : SUB);
+        // 1.5.2: stessi tasti della temperatura (76×76 alle stesse posizioni), stessa scritta in alto a sinistra
+        float fby = y + btnY;
+        tile(c, cx0 + 20, fby, bs, bs, 20, TRACK);
+        tile(c, cx0 + cw - 20 - bs, fby, bs, bs, 20, TRACK);
+        icon(c, R.drawable.ic_left, cx0 + 20 + 18, fby + 18, 40, 40, usable ? TEXT : SUB);
+        icon(c, R.drawable.ic_right, cx0 + cw - 20 - bs + 18, fby + 18, 40, 40, usable ? TEXT : SUB);
         hit("fan-", cx0, y, cw / 2, fh);
         hit("fan+", cx0 + cw / 2, y, cw / 2, fh);
-        float mx0 = cx0 + 16 + bw0 + 16, mw = cw - 2 * (16 + bw0 + 16);
-        text(c, fanLabel, mx0, y + 36, fit(fanLabel, 15, mw, regular), SUB, Paint.Align.LEFT, regular);
+        float mx0 = cx0 + 20 + bs + 16, mw = cw - 2 * (20 + bs + 16);
+        text(c, fanLabel, cx0 + 22, y + lblY, fit(fanLabel, 15, cw - 44, regular), SUB, Paint.Align.LEFT, regular);
         String f = !on ? "–" : st.fan == HvacClient.FAN_AUTO ? "A" : st.fan <= 0 ? "OFF" : String.valueOf(st.fan);
-        icon(c, R.drawable.clima_ventola, mx0, y + 50, 30, 30, on ? TEXT : SUB);
-        text(c, f, mx0 + 38, y + 76, 30, on ? TEXT : SUB, Paint.Align.LEFT, regular);
+        icon(c, R.drawable.clima_ventola, mx0, fby + 2, 26, 26, on ? TEXT : SUB);
+        text(c, f, mx0 + 34, fby + 25, 26, on ? TEXT : SUB, Paint.Align.LEFT, regular);
         int lv = on && st.fan > 0 && st.fan != HvacClient.FAN_AUTO ? st.fan : 0;
         int n = Math.max(1, st.fanMax);
-        float gap = 5, sw = (mw - gap * (n - 1)) / n, base = y + fh - 18, maxH = Math.max(20, fh - 104);
+        float gap = 5, sw = (mw - gap * (n - 1)) / n, base = fby + bs, maxH = bs - 36;
         for (int i = 0; i < n; i++) {
             float h = maxH * (.35f + .65f * i / Math.max(1, n - 1));
             rr(c, mx0 + i * (sw + gap), base - h, sw, h, 5, i < lv ? TEXT : TRACK, 0, 0);

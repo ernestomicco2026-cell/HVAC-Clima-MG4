@@ -1220,18 +1220,14 @@ public final class ClimaActivity extends Activity {
     // ---------------------------------------------------------------------------------- menù a tendina
 
     /**
-     * Blocca l'apertura del menù a tendina di sistema (StatusBarManager.disable, permesso STATUS_BAR della firma
-     * di sistema) mentre MG4 Clima è in primo piano: il sistema lo aprirebbe a ogni accensione/spegnimento del clima.
-     * Il blocco è legato a questa app: se si chiude o va in crash il sistema lo toglie da solo.
+     * Fino alla 1.5.1 bloccava il menù a tendina con StatusBarManager.disable(DISABLE_EXPAND) mentre MG4 Clima era davanti.
+     * 1.5.2: tolto. Lo studio della SystemUI (punto 4.4, modo 4) mostra che non ha effetto su nessun software:
+     * su SWI68/SWI133 i metodi della barra sono vuoti, su SWI69/SWI132 la SystemUI SAIC non si registra come barra di
+     * stato. La tendina si chiude coi comandi veri in ClimaGuard (closeHvac / stopHVAC su SWI68/SWI133,
+     * com.system.menu.visibility=3 su SWI69/SWI132). Il metodo resta vuoto per non cambiare i punti che lo chiamano.
      */
+    @SuppressWarnings("unused")
     private void shadeBlock(boolean on) {
-        try {
-            Object sb = getSystemService("statusbar");
-            sb.getClass().getMethod("disable", int.class).invoke(sb, on ? 0x00010000 : 0);   // DISABLE_EXPAND
-        } catch (Throwable e) {
-            Throwable c = e instanceof java.lang.reflect.InvocationTargetException && e.getCause() != null ? e.getCause() : e;
-            Store.event(this, "blocco menù a tendina non riuscito: " + c);
-        }
     }
 
     @Override

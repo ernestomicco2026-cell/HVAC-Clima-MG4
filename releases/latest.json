@@ -1,9 +1,9 @@
 {
   "MG4Clima": {
-    "version": "1.5.1",
-    "apk": "releases/MG4Clima-1.5.1.apk",
+    "version": "1.5.2",
+    "apk": "releases/MG4Clima-1.5.2.apk",
     "size": 580889,
-    "sha256": "6b432b9a6c1e666179777f2c36e3316b689b0f9ba2313fe1d56b4a6f624b6499",
-    "notes": "Grafica rinnovata, tema giusto anche all'accensione, log più puliti."
+    "sha256": "c41cc082357d20aabfcc9ef6a5cd505244fce8edd07f95a0ff4cc41a29fd18c4",
+    "notes": "SWI69/SWI132: tendina chiusa col comando giusto; temperatura e ventola uguali."
   }
 }
