@@ -16,9 +16,6 @@
     <string name="v_level_low" formatted="false">Niska</string>
     <string name="v_level_medium" formatted="false">Średnia</string>
     <string name="v_level_high" formatted="false">Wysoka</string>
-    <string name="v_mode_heat" formatted="false">Grzeje</string>
-    <string name="v_mode_cool" formatted="false">Chłodzi</string>
-    <string name="v_mode_keep" formatted="false">Utrzymuje</string>
     <string name="v_dir_auto" formatted="false">Automatyczny kierunek nawiewu</string>
     <string name="t_auto" formatted="false">Automatyka</string>
     <string name="t_ac" formatted="false">Klimatyzacja</string>
@@ -79,9 +76,6 @@
     <string name="s_econ_link_sub" formatted="false">W trybie jazdy ECO klimatyzacja przechodzi w oszczędzanie</string>
     <string name="s_defrost_link" formatted="false">Automatyczne ogrzewanie tylnej szyby</string>
     <string name="s_defrost_link_sub" formatted="false">Jak w oryginalnej aplikacji klimatyzacji</string>
-    <string name="s_auto_none" formatted="false">Ustawienia klimatyzacji automatycznej</string>
-    <string name="s_auto_none_sub" formatted="false">Pojawiają się przy włączonym samochodzie, gdy samochód je przekaże</string>
-    <string name="s_auto_none_model" formatted="false">Jeszcze niedostępne w tym modelu</string>
     <string name="s_opening" formatted="false">Otwieranie klimatyzacji</string>
     <string name="s_replace" formatted="false">MG4 Klimatyzacja zamiast oryginalnej aplikacji</string>
     <string name="s_replace_sub" formatted="false">Po otwarciu klimatyzacji samochodu pojawia się MG4 Klimatyzacja (także z launchera)</string>
@@ -144,7 +138,6 @@
     <string name="s_swipe_top" formatted="false">Od góry</string>
     <string name="s_joy" formatted="false">Sterowanie joystickiem</string>
     <string name="s_joy_sub" formatted="false">Przy otwartej MG4 Klimatyzacji: OK wł./wył., góra/dół temperatura, lewo/prawo nawiew</string>
-    <string name="s_joy_unset" formatted="false">Klawisze do przypisania: Narzędzia → Test klawiszy kierownicy</string>
     <string name="s_joy_right" formatted="false">Prawy joystick</string>
     <string name="s_joy_left" formatted="false">Lewy joystick</string>
     <string name="s_keys" formatted="false">Test klawiszy kierownicy</string>
@@ -230,5 +223,6 @@
     <string name="u_paused" formatted="false">Pobieranie wstrzymane: sieć przełączyła się na dane komórkowe. Przez Wi-Fi wznowi się od miejsca, w którym stanęło.</string>
     <string name="b_download" formatted="false">Pobierz</string>
     <string name="b_later" formatted="false">Później</string>
+    <string name="u_no_sha" formatted="false">brak kontroli sha256: nie zainstalowano</string>
     <string name="u_bad_sign" formatted="false">inny podpis: nie zainstalowano</string>
 </resources>

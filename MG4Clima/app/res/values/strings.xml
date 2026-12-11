@@ -16,9 +16,6 @@
     <string name="v_level_low" formatted="false">Low</string>
     <string name="v_level_medium" formatted="false">Medium</string>
     <string name="v_level_high" formatted="false">High</string>
-    <string name="v_mode_heat" formatted="false">Heating</string>
-    <string name="v_mode_cool" formatted="false">Cooling</string>
-    <string name="v_mode_keep" formatted="false">Holding</string>
     <string name="v_dir_auto" formatted="false">Automatic air direction</string>
     <string name="t_auto" formatted="false">Automatic</string>
     <string name="t_ac" formatted="false">Air cond.</string>
@@ -79,9 +76,6 @@
     <string name="s_econ_link_sub" formatted="false">With ECO driving the climate switches to economy</string>
     <string name="s_defrost_link" formatted="false">Automatic rear window heating</string>
     <string name="s_defrost_link_sub" formatted="false">As in the original climate app</string>
-    <string name="s_auto_none" formatted="false">Automatic climate settings</string>
-    <string name="s_auto_none_sub" formatted="false">They appear with the car on, once the car sends them</string>
-    <string name="s_auto_none_model" formatted="false">Not available on this model yet</string>
     <string name="s_opening" formatted="false">Opening the climate</string>
     <string name="s_replace" formatted="false">MG4 Climate instead of the original app</string>
     <string name="s_replace_sub" formatted="false">When the car\'s climate opens, MG4 Climate appears (also from the launcher)</string>
@@ -144,7 +138,6 @@
     <string name="s_swipe_top" formatted="false">From top</string>
     <string name="s_joy" formatted="false">Steering-wheel joystick</string>
     <string name="s_joy_sub" formatted="false">With MG4 Climate open: OK on/off, up/down temperature, left/right fan</string>
-    <string name="s_joy_unset" formatted="false">Keys to assign: Tools → Test steering-wheel keys</string>
     <string name="s_joy_right" formatted="false">Right joystick</string>
     <string name="s_joy_left" formatted="false">Left joystick</string>
     <string name="s_keys" formatted="false">Test steering-wheel keys</string>
@@ -230,5 +223,6 @@
     <string name="u_paused" formatted="false">Download paused: the network switched to mobile data. On Wi-Fi it resumes where it stopped.</string>
     <string name="b_download" formatted="false">Download</string>
     <string name="b_later" formatted="false">Later</string>
+    <string name="u_no_sha" formatted="false">sha256 check missing: not installed</string>
     <string name="u_bad_sign" formatted="false">different signature: not installed</string>
 </resources>

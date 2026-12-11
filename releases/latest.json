@@ -1,9 +1,9 @@
 {
   "MG4Clima": {
-    "version": "1.5.2",
-    "apk": "releases/MG4Clima-1.5.2.apk",
+    "version": "1.5.3",
+    "apk": "releases/MG4Clima-1.5.3.apk",
     "size": 580889,
-    "sha256": "c41cc082357d20aabfcc9ef6a5cd505244fce8edd07f95a0ff4cc41a29fd18c4",
-    "notes": "SWI69/SWI132: tendina chiusa col comando giusto; temperatura e ventola uguali."
+    "sha256": "22bd4f1044a17a66096736827291a4e69122deb5271ba9f962dea0f5108f2a5b",
+    "notes": "Log giornaliero solo con l'orologio giusto (niente più 2019); aggiornamenti senza sha256 rifiutati."
   }
 }

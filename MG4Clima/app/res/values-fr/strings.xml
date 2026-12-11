@@ -16,9 +16,6 @@
     <string name="v_level_low" formatted="false">Faible</string>
     <string name="v_level_medium" formatted="false">Moyenne</string>
     <string name="v_level_high" formatted="false">Élevée</string>
-    <string name="v_mode_heat" formatted="false">Chauffe</string>
-    <string name="v_mode_cool" formatted="false">Refroidit</string>
-    <string name="v_mode_keep" formatted="false">Maintient</string>
     <string name="v_dir_auto" formatted="false">Répartition de l\'air automatique</string>
     <string name="t_auto" formatted="false">Automatique</string>
     <string name="t_ac" formatted="false">Clim</string>
@@ -79,9 +76,6 @@
     <string name="s_econ_link_sub" formatted="false">En conduite ECO la climatisation passe en économie</string>
     <string name="s_defrost_link" formatted="false">Dégivrage automatique de la lunette</string>
     <string name="s_defrost_link_sub" formatted="false">Comme dans l\'appli climat d\'origine</string>
-    <string name="s_auto_none" formatted="false">Réglages de la climatisation automatique</string>
-    <string name="s_auto_none_sub" formatted="false">Elles apparaissent voiture allumée, quand la voiture les envoie</string>
-    <string name="s_auto_none_model" formatted="false">Pas encore disponibles sur ce modèle</string>
     <string name="s_opening" formatted="false">Ouverture du climat</string>
     <string name="s_replace" formatted="false">MG4 Climat à la place de l\'appli d\'origine</string>
     <string name="s_replace_sub" formatted="false">Quand le climat de la voiture s\'ouvre, MG4 Climat apparaît (aussi depuis le launcher)</string>
@@ -144,7 +138,6 @@
     <string name="s_swipe_top" formatted="false">Du haut</string>
     <string name="s_joy" formatted="false">Commandes au joystick</string>
     <string name="s_joy_sub" formatted="false">MG4 Climat ouvert : OK allume/éteint, haut/bas température, gauche/droite ventilation</string>
-    <string name="s_joy_unset" formatted="false">Touches à associer : Outils → Tester les touches du volant</string>
     <string name="s_joy_right" formatted="false">Joystick droit</string>
     <string name="s_joy_left" formatted="false">Joystick gauche</string>
     <string name="s_keys" formatted="false">Tester les touches du volant</string>
@@ -230,5 +223,6 @@
     <string name="u_paused" formatted="false">Téléchargement en pause : le réseau est passé aux données mobiles. En Wi-Fi il reprend là où il s\'était arrêté.</string>
     <string name="b_download" formatted="false">Télécharger</string>
     <string name="b_later" formatted="false">Plus tard</string>
+    <string name="u_no_sha" formatted="false">contrôle sha256 manquant : non installé</string>
     <string name="u_bad_sign" formatted="false">signature différente : non installé</string>
 </resources>

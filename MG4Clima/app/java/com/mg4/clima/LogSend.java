@@ -191,30 +191,119 @@ public final class LogSend {
 
     private static volatile String lastRule = "nessuna uscita ancora in questa sessione";
 
-    /** 1.4.10: al primo avvio del giorno, un log "giornaliero" con le righe del giorno prima (se ce ne sono). */
-    static void dailyIfNeeded(Context c) {
-        Context a = c.getApplicationContext();
-        String today = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
-        android.content.SharedPreferences p = a.createDeviceProtectedStorageContext().getSharedPreferences("mg4clima_log", Context.MODE_PRIVATE);
-        String last = p.getString("giornaliero", "");
-        if (today.equals(last)) return;
-        p.edit().putString("giornaliero", today).apply();
-        if (last.isEmpty()) return;   // prima volta con la 1.4.10: si parte da oggi
-        if (Store.hasPending(a)) {
-            Store.event(a, "log.regola: log giornaliero con le righe dal " + last);
-            send(a, "giornaliero", null);
+    // ---- 1.5.3: orologio dell'infotainment ----------------------------------------------------------------------
+    /** Primo anno considerato giusto. All'accensione l'infotainment parte dal 01/01/2019 finché non riceve l'ora. */
+    static final int MIN_YEAR = 2025;
+
+    /** Solo per le prove sul banco: ora finta (0 = ora vera). */
+    static volatile long testNow;
+
+    private static long now() {
+        long t = testNow;
+        return t > 0 ? t : System.currentTimeMillis();
+    }
+
+    /** Orologio valido adesso? */
+    static boolean clockOk() {
+        return clockOk(now());
+    }
+
+    /** Orologio valido all'istante {@code ms}? (anno ≥ {@link #MIN_YEAR}) */
+    static boolean clockOk(long ms) {
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        cal.setTimeInMillis(ms);
+        return cal.get(java.util.Calendar.YEAR) >= MIN_YEAR;
+    }
+
+    /** Una data «aaaa-mm-gg» salvata è buona? Le date di prima del 2025 (es. 2019-01-01) valgono come vuote. */
+    static boolean dayOk(String d) {
+        if (d == null || d.length() < 10) return false;
+        try {
+            return Integer.parseInt(d.substring(0, 4)) >= MIN_YEAR;
+        } catch (NumberFormatException e) {
+            return false;
         }
     }
 
-    /** 1.4.10: controllo automatico della regola dei log (verifica.log). */
-    static String ruleCheck(Context c) {
-        android.content.SharedPreferences p = c.getApplicationContext().createDeviceProtectedStorageContext()
+    private static String today() {
+        return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date(now()));
+    }
+
+    /** Data sbagliata vista all'avvio ("" = orologio sempre stato valido in questo avvio). */
+    private static volatile String badDay = "";
+    /** Riga già scritta: "valido dopo N s". */
+    private static volatile boolean goodNoted;
+    /** Ultimo stato dell'orologio, per verifica.log e log.orologio. */
+    static volatile String clockLine = "";
+
+    /** Scrive log.orologio una volta quando non è valido e una volta quando torna giusto. */
+    private static void noteClock(Context a, boolean ok, String day) {
+        if (!ok) {
+            if (badDay.isEmpty()) {
+                badDay = day;
+                clockLine = "non valido all'avvio (" + day + ") · in attesa dell'ora";
+                Store.event(a, "log.orologio = " + clockLine);
+            }
+        } else if (!badDay.isEmpty() && !goodNoted) {
+            goodNoted = true;
+            clockLine = "non valido all'avvio (" + badDay + ") · valido dopo " + (SystemClock.elapsedRealtime() / 1000) + " s";
+            Store.event(a, "log.orologio = " + clockLine);
+        }
+    }
+
+    /**
+     * 1.4.10: al primo avvio del giorno, un log "giornaliero" con le righe del giorno prima (se ce ne sono).
+     * 1.5.3: con l'orologio ancora al 2019 non salva niente e non manda niente; si riprova al cambio dell'ora
+     * (ClimaGuard ascolta ACTION_TIME_CHANGED / ACTION_TIMEZONE_CHANGED).
+     */
+    static void dailyIfNeeded(Context c) {
+        Context a = c.getApplicationContext();
+        boolean send, first;
+        String last;
+        synchronized (DAILY_LOCK) {
+            String today = today();
+            boolean ok = clockOk();
+            noteClock(a, ok, today);
+            if (!ok) return;
+            first = !checkedOk;
+            checkedOk = true;
+            android.content.SharedPreferences p = prefs(a);
+            last = p.getString("giornaliero", "");
+            if (!dayOk(last)) last = "";   // 1.5.3: «2019-01-01» salvato dalle versioni prima = vuoto
+            if (today.equals(last)) {
+                send = false;
+            } else {
+                p.edit().putString("giornaliero", today).apply();
+                send = !last.isEmpty() && Store.hasPending(a);   // vuoto = si parte da oggi
+            }
+        }
+        if (send) {
+            Store.event(a, "log.regola: log giornaliero con le righe dal " + last);
+            send(a, "giornaliero", null);
+        }
+        if (first) Store.event(a, "verifica.log = " + ruleCheck(a));   // 1.5.3: una riga per avvio, per MG4 Collaudo
+    }
+
+    private static final Object DAILY_LOCK = new Object();
+    /** Il giornaliero è stato controllato con l'orologio giusto in questo avvio. */
+    private static volatile boolean checkedOk;
+
+    private static android.content.SharedPreferences prefs(Context c) {
+        return c.getApplicationContext().createDeviceProtectedStorageContext()
                 .getSharedPreferences("mg4clima_log", Context.MODE_PRIVATE);
-        String last = p.getString("giornaliero", "");
-        String today = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
-        if (last.isEmpty()) return Verifiche.NA + " (giornaliero non ancora controllato)";
-        return (today.equals(last) ? Verifiche.OK + " giornaliero controllato oggi" : Verifiche.KO + " giornaliero fermo al " + last)
-                + " · " + lastRule + (Store.notableUnsent() ? " · fatto da inviare: " + Store.notableWhy() : "");
+    }
+
+    /** 1.4.10: controllo automatico della regola dei log (verifica.log). 1.5.3: mai ✗ per l'orologio al 2019. */
+    static String ruleCheck(Context c) {
+        String tail = " · " + lastRule + (Store.notableUnsent() ? " · fatto da inviare: " + Store.notableWhy() : "");
+        if (!clockOk()) return Verifiche.WAIT + " orologio non ancora aggiornato (" + today() + ")" + tail;
+        String last = prefs(c).getString("giornaliero", "");
+        String clock = clockLine.isEmpty() ? "" : " · orologio " + clockLine;
+        if (!checkedOk && !badDay.isEmpty())
+            return Verifiche.WAIT + " orologio appena aggiornato, giornaliero da controllare" + clock + tail;
+        if (!dayOk(last)) return Verifiche.NA + " (giornaliero non ancora controllato)" + clock;   // come prima della 1.5.3
+        return (today().equals(last) ? Verifiche.OK + " giornaliero controllato oggi" : Verifiche.KO + " giornaliero fermo al " + last)
+                + clock + tail;
     }
 
     private static boolean keyPaused() {

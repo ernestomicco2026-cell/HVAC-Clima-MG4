@@ -613,6 +613,18 @@ public final class ClimaGuard extends AccessibilityService {
         avvio("servizio collegato");   // 1.4.6: riga clima.avvio
         SbrinamentoRapido.onServiceStart(this);   // 1.4.10
         LogSend.dailyIfNeeded(this);   // 1.4.10: il log "giornaliero" del giorno prima
+        Store.event(this, "verifica.aggiornamento = " + Updater.shaCheck);   // 1.5.3: una riga per avvio
+        if (!timeReceiverOn) {   // 1.5.3: all'accensione l'orologio è al 2019: si ricontrolla appena l'ora è giusta
+            try {
+                android.content.IntentFilter tf = new android.content.IntentFilter(android.content.Intent.ACTION_TIME_CHANGED);
+                tf.addAction(android.content.Intent.ACTION_TIMEZONE_CHANGED);
+                tf.addAction(android.content.Intent.ACTION_DATE_CHANGED);   // mezzanotte con l'app aperta
+                registerReceiver(timeReceiver, tf);
+                timeReceiverOn = true;
+            } catch (Throwable t) {
+                Store.event(this, "log.orologio: ascolto del cambio d'ora non riuscito (" + t.getClass().getSimpleName() + ")");
+            }
+        }
         // 1.4.6 (issue #15): l'app davanti si legge subito, non solo dal prossimo evento di finestra
         main.post(() -> {
             String top = topPackage();
@@ -661,9 +673,25 @@ public final class ClimaGuard extends AccessibilityService {
         }
     }
 
+    /** 1.5.3: ascolto del cambio d'ora (registrato in onServiceConnected, tolto in onDestroy). */
+    private boolean timeReceiverOn;
+    private final android.content.BroadcastReceiver timeReceiver = new android.content.BroadcastReceiver() {
+        @Override
+        public void onReceive(Context c, android.content.Intent i) {
+            LogSend.dailyIfNeeded(c);
+        }
+    };
+
     @Override
     public void onDestroy() {
         if (instance == this) instance = null;
+        if (timeReceiverOn) {   // 1.5.3
+            timeReceiverOn = false;
+            try {
+                unregisterReceiver(timeReceiver);
+            } catch (Throwable ignored) {
+            }
+        }
         if (menuReceiverOn) {   // 1.5.2
             menuReceiverOn = false;
             try {

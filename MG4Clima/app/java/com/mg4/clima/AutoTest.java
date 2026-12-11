@@ -75,6 +75,8 @@ public final class AutoTest {
     }
 
     private static final class Abort extends RuntimeException {
+        private static final long serialVersionUID = 1L;
+
         Abort(String m) {
             super(m);
         }

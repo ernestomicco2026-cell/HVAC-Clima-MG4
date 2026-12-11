@@ -36,9 +36,6 @@ S = {
     "v_level_low": ("Bassa", "Low", "Baja", "Niedrig", "Baixa", "Faible", "Düşük", "Niska"),
     "v_level_medium": ("Media", "Medium", "Media", "Mittel", "Média", "Moyenne", "Orta", "Średnia"),
     "v_level_high": ("Alta", "High", "Alta", "Hoch", "Alta", "Élevée", "Yüksek", "Wysoka"),
-    "v_mode_heat": ("Riscalda", "Heating", "Calienta", "Heizt", "Aquece", "Chauffe", "Isıtıyor", "Grzeje"),
-    "v_mode_cool": ("Raffresca", "Cooling", "Enfría", "Kühlt", "Arrefece", "Refroidit", "Soğutuyor", "Chłodzi"),
-    "v_mode_keep": ("Mantiene", "Holding", "Mantiene", "Hält", "Mantém", "Maintient", "Koruyor", "Utrzymuje"),
     "v_dir_auto": ("Direzione dell'aria automatica", "Automatic air direction", "Dirección del aire automática", "Automatische Luftverteilung", "Direção do ar automática", "Répartition de l'air automatique", "Otomatik hava yönü", "Automatyczny kierunek nawiewu"),
 
     # ---- tasti in basso
@@ -105,9 +102,6 @@ S = {
     "s_econ_link_sub": ("Con la guida ECO il clima passa in risparmio", "With ECO driving the climate switches to economy", "Con la conducción ECO el clima pasa a ahorro", "Im ECO-Fahrmodus wechselt die Klimaanlage in den Sparmodus", "Com a condução ECO a climatização passa a poupança", "En conduite ECO la climatisation passe en économie", "ECO sürüşte klima tasarrufa geçer", "W trybie jazdy ECO klimatyzacja przechodzi w oszczędzanie"),
     "s_defrost_link": ("Lunotto riscaldato automatico", "Automatic rear window heating", "Luneta térmica automática", "Automatische Heckscheibenheizung", "Desembaciamento traseiro automático", "Dégivrage automatique de la lunette", "Otomatik arka cam ısıtma", "Automatyczne ogrzewanie tylnej szyby"),
     "s_defrost_link_sub": ("Come nell'app clima originale", "As in the original climate app", "Como en la app de clima original", "Wie in der Original-Klima-App", "Como na app de climatização original", "Comme dans l'appli climat d'origine", "Orijinal klima uygulamasındaki gibi", "Jak w oryginalnej aplikacji klimatyzacji"),
-    "s_auto_none": ("Impostazioni del clima automatico", "Automatic climate settings", "Ajustes del clima automático", "Einstellungen der Klimaautomatik", "Definições da climatização automática", "Réglages de la climatisation automatique", "Otomatik klima ayarları", "Ustawienia klimatyzacji automatycznej"),
-    "s_auto_none_sub": ("Compaiono ad auto accesa, quando l'auto le comunica", "They appear with the car on, once the car sends them", "Aparecen con el coche encendido, cuando el coche las envía", "Erscheinen bei eingeschaltetem Auto, sobald das Auto sie sendet", "Aparecem com o carro ligado, quando o carro as envia", "Elles apparaissent voiture allumée, quand la voiture les envoie", "Araç açıkken, araç gönderdiğinde görünür", "Pojawiają się przy włączonym samochodzie, gdy samochód je przekaże"),
-    "s_auto_none_model": ("Non ancora disponibili su questo modello", "Not available on this model yet", "Aún no disponibles en este modelo", "Auf diesem Modell noch nicht verfügbar", "Ainda indisponíveis neste modelo", "Pas encore disponibles sur ce modèle", "Bu modelde henüz yok", "Jeszcze niedostępne w tym modelu"),
     "s_opening": ("Apertura del clima", "Opening the climate", "Apertura del clima", "Öffnen der Klimaanlage", "Abertura da climatização", "Ouverture du climat", "Klimanın açılması", "Otwieranie klimatyzacji"),
     "s_replace": ("MG4 Clima al posto dell'app originale", "MG4 Climate instead of the original app", "MG4 Clima en lugar de la app original", "MG4 Klima statt der Original-App", "MG4 Clima em vez da app original", "MG4 Climat à la place de l'appli d'origine", "Orijinal uygulama yerine MG4 Klima", "MG4 Klimatyzacja zamiast oryginalnej aplikacji"),
     "s_replace_sub": ("Quando si apre il clima dell'auto compare MG4 Clima (anche dal launcher)", "When the car's climate opens, MG4 Climate appears (also from the launcher)", "Al abrir el clima del coche aparece MG4 Clima (también desde el launcher)", "Beim Öffnen der Fahrzeug-Klimaanlage erscheint MG4 Klima (auch aus dem Launcher)", "Quando se abre a climatização do carro aparece o MG4 Clima (também a partir do launcher)", "Quand le climat de la voiture s'ouvre, MG4 Climat apparaît (aussi depuis le launcher)", "Aracın kliması açıldığında MG4 Klima görünür (launcher'dan da)", "Po otwarciu klimatyzacji samochodu pojawia się MG4 Klimatyzacja (także z launchera)"),
@@ -175,7 +169,6 @@ S = {
     "s_swipe_top": ("Dall'alto", "From top", "Desde arriba", "Von oben", "De cima", "Du haut", "Üstten", "Od góry"),
     "s_joy": ("Comandi dal joystick", "Steering-wheel joystick", "Mandos desde el joystick", "Steuerung per Joystick", "Comandos pelo joystick", "Commandes au joystick", "Joystick ile kontrol", "Sterowanie joystickiem"),
     "s_joy_sub": ("Con MG4 Clima aperta: OK accende/spegne, su/giù temperatura, sinistra/destra ventola", "With MG4 Climate open: OK on/off, up/down temperature, left/right fan", "Con MG4 Clima abierta: OK enciende/apaga, arriba/abajo temperatura, izquierda/derecha ventilador", "Bei geöffnetem MG4 Klima: OK ein/aus, hoch/runter Temperatur, links/rechts Gebläse", "Com o MG4 Clima aberto: OK liga/desliga, cima/baixo temperatura, esquerda/direita ventilador", "MG4 Climat ouvert : OK allume/éteint, haut/bas température, gauche/droite ventilation", "MG4 Klima açıkken: OK aç/kapat, yukarı/aşağı sıcaklık, sol/sağ fan", "Przy otwartej MG4 Klimatyzacji: OK wł./wył., góra/dół temperatura, lewo/prawo nawiew"),
-    "s_joy_unset": ("Tasti da associare: Strumenti → Prova tasti del volante", "Keys to assign: Tools → Test steering-wheel keys", "Teclas por asignar: Herramientas → Probar teclas del volante", "Tasten zuordnen: Werkzeuge → Lenkradtasten testen", "Teclas por associar: Ferramentas → Testar teclas do volante", "Touches à associer : Outils → Tester les touches du volant", "Atanacak tuşlar: Araçlar → Direksiyon tuşlarını dene", "Klawisze do przypisania: Narzędzia → Test klawiszy kierownicy"),
     "s_joy_right": ("Joystick destro", "Right joystick", "Joystick derecho", "Rechter Joystick", "Joystick direito", "Joystick droit", "Sağ joystick", "Prawy joystick"),
     "s_joy_left": ("Joystick sinistro", "Left joystick", "Joystick izquierdo", "Linker Joystick", "Joystick esquerdo", "Joystick gauche", "Sol joystick", "Lewy joystick"),
     "s_keys": ("Prova tasti del volante", "Test steering-wheel keys", "Probar teclas del volante", "Lenkradtasten testen", "Testar teclas do volante", "Tester les touches du volant", "Direksiyon tuşlarını dene", "Test klawiszy kierownicy"),
@@ -311,7 +304,7 @@ S = {
         "En Wi-Fi les mises à jour se téléchargent toutes seules. Avec les données mobiles de la voiture, MG4 Climat demande avant de télécharger.",
         "Wi-Fi'de güncellemeler kendiliğinden iner. Aracın mobil verisinde MG4 Klima indirmeden önce sorar.",
         "Przez Wi-Fi aktualizacje pobierają się same. Przy danych komórkowych samochodu MG4 Klimatyzacja pyta przed pobraniem."),
-    "c_data_title": ("Aggiornamento %1$s", "Update %1$s", "Actualización %1$s", "Update %1$s", "Atualização %1$s", "Mise à jour %1$s", "%1$s güncellemesi", "Aktualizacja %1$s"),
+    "c_data_title": ("Aggiornamento %1$s", "Update %1$s", "Actualización %1$s", "Aktualisierung %1$s", "Atualização %1$s", "Mise à jour %1$s", "%1$s güncellemesi", "Aktualizacja %1$s"),
     "c_data_msg": (
         "Sei collegato con la connessione dati dell'auto, che ha pochi MB. Scarico lo stesso %1$s MB?",
         "You are connected through the car's mobile data, which has few MB. Download %1$s MB anyway?",
@@ -341,6 +334,7 @@ S = {
         "Pobieranie wstrzymane: sieć przełączyła się na dane komórkowe. Przez Wi-Fi wznowi się od miejsca, w którym stanęło."),
     "b_download": ("Scarica", "Download", "Descargar", "Herunterladen", "Transferir", "Télécharger", "İndir", "Pobierz"),
     "b_later": ("Più tardi", "Later", "Más tarde", "Später", "Mais tarde", "Plus tard", "Sonra", "Później"),
+    "u_no_sha": ("manca il controllo sha256: non installato", "sha256 check missing: not installed", "falta la comprobación sha256: no instalado", "sha256-Prüfung fehlt: nicht installiert", "falta a verificação sha256: não instalado", "contrôle sha256 manquant : non installé", "sha256 denetimi eksik: yüklenmedi", "brak kontroli sha256: nie zainstalowano"),
     "u_bad_sign": ("firma diversa: non installato", "different signature: not installed", "firma distinta: no instalado", "andere Signatur: nicht installiert", "assinatura diferente: não instalado", "signature différente : non installé", "farklı imza: yüklenmedi", "inny podpis: nie zainstalowano"),
 }
 

@@ -177,6 +177,12 @@ final class Updater {
 
     private void start(Release r, String cosa) {
         if (busy || r == null || r.apk.isEmpty()) return;
+        if (r.sha256.isEmpty()) {   // 1.5.3: senza sha256 non si scarica e non si installa (Wi-Fi o dati)
+            shaCheck = Verifiche.OK + " " + cosa + " " + r.version + " rifiutato: sha256 mancante in latest.json";
+            Store.event(ctx, "aggiornamenti: sha256 mancante: non installato (" + cosa + " " + r.version + ")");
+            status(L.s(R.string.u_no_sha), r, false);
+            return;
+        }
         Ask q = question;
         if (q != null && q.r.version.equals(r.version)) {   // domanda già aperta per questa versione
             showAsk();
@@ -299,6 +305,7 @@ final class Updater {
                     download(API + r.apk, "application/vnd.github.raw", f, r);
                 }
                 if (!good(f, r)) throw new Exception(L.s(R.string.u_bad_file));
+                shaCheck = Verifiche.OK + " " + a.cosa + " " + r.version + ": sha256 controllato, uguale a latest.json";
                 PackageInfo pi = ctx.getPackageManager().getPackageArchiveInfo(f.getPath(), 0);
                 if (pi == null || !ctx.getPackageName().equals(pi.packageName)) throw new Exception(L.s(R.string.u_not_app));
                 if (!sameSignature(f)) throw new Exception(L.s(R.string.u_bad_sign));   // 1.4.2
@@ -331,10 +338,13 @@ final class Updater {
         return !dataOk && Store.askOnData(ctx) && !Rete.now(ctx).wifi();
     }
 
+    /** 1.5.3: esito del controllo sha256 (verifica.aggiornamento). */
+    static volatile String shaCheck = Verifiche.OK + " sha256 obbligatorio (nessun aggiornamento provato in questo avvio)";
+
     private static boolean good(File f, Release r) {
         if (f.length() < 1024) return false;
         if (r.size > 0 && f.length() != r.size) return false;
-        return r.sha256.isEmpty() || r.sha256.equalsIgnoreCase(sha256(f));
+        return !r.sha256.isEmpty() && r.sha256.equalsIgnoreCase(sha256(f));   // 1.5.3: sha256 obbligatorio
     }
 
     static String sha256(File f) {

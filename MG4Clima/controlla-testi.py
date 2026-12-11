@@ -75,12 +75,14 @@ for p, text in src.items():
             errors.append("%s:%d testo scritto nel codice: \"%s\"" % (os.path.relpath(p, HERE), n, lit))
 
 # 5. uguali all'inglese
+# controllati a occhio l'11/12/2026 (1.5.3): nella lingua si scrivono proprio così
+SAME_OK = {"s_seats_normal[de]", "s_seats_normal[tr]", "s_version[de]", "s_version[fr]", "c_model[tr]", "c_model[pl]"}
 same = []
 for k, v in S.items():
     if len(v) != len(LANGS):
         continue
     for lang, t in zip(LANGS, v):
-        if lang != "en" and t == v[1] and re.search(r"[a-z]{4,}", t):
+        if lang != "en" and t == v[1] and re.search(r"[a-z]{4,}", t) and "%s[%s]" % (k, lang) not in SAME_OK:
             same.append("%s[%s]" % (k, lang))
 if same:
     notes.append("uguali all'inglese (%d, da guardare): %s" % (len(same), ", ".join(same)))

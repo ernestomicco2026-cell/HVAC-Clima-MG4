@@ -10,6 +10,8 @@ import android.content.Context;
  */
 final class Verifiche {
     static final String OK = "✓", KO = "✗", NA = "non disponibile";
+    /** 1.5.3: in attesa di qualcosa che deve ancora succedere (es. orologio non aggiornato): non è un errore. */
+    static final String WAIT = "⏳";
 
     private Verifiche() {
     }
@@ -133,6 +135,7 @@ final class Verifiche {
         sb.append("verifica.sbrinamentoRapido = ").append(SbrinamentoRapido.lastCheck).append('\n');
         sb.append("verifica.log = ").append(LogSend.ruleCheck(c)).append('\n');
         sb.append("verifica.rete = ").append(Rete.check(c)).append('\n');   // 1.5.0
+        sb.append("verifica.aggiornamento = ").append(Updater.shaCheck).append('\n');   // 1.5.3
         sb.append("verifica.tema = ").append(Tema.check()).append('\n');   // 1.5.1
         sb.append("verifica.rumore = ").append(Verifiche.OK).append(" righe ripetute tenute fuori in questo avvio: sistema riavviato ")
                 .append(Store.deadHidden).append(", errori di rete ").append(Store.netHidden).append('\n');   // 1.5.1

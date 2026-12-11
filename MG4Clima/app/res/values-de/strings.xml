@@ -16,9 +16,6 @@
     <string name="v_level_low" formatted="false">Niedrig</string>
     <string name="v_level_medium" formatted="false">Mittel</string>
     <string name="v_level_high" formatted="false">Hoch</string>
-    <string name="v_mode_heat" formatted="false">Heizt</string>
-    <string name="v_mode_cool" formatted="false">Kühlt</string>
-    <string name="v_mode_keep" formatted="false">Hält</string>
     <string name="v_dir_auto" formatted="false">Automatische Luftverteilung</string>
     <string name="t_auto" formatted="false">Automatik</string>
     <string name="t_ac" formatted="false">Klimaanlage</string>
@@ -79,9 +76,6 @@
     <string name="s_econ_link_sub" formatted="false">Im ECO-Fahrmodus wechselt die Klimaanlage in den Sparmodus</string>
     <string name="s_defrost_link" formatted="false">Automatische Heckscheibenheizung</string>
     <string name="s_defrost_link_sub" formatted="false">Wie in der Original-Klima-App</string>
-    <string name="s_auto_none" formatted="false">Einstellungen der Klimaautomatik</string>
-    <string name="s_auto_none_sub" formatted="false">Erscheinen bei eingeschaltetem Auto, sobald das Auto sie sendet</string>
-    <string name="s_auto_none_model" formatted="false">Auf diesem Modell noch nicht verfügbar</string>
     <string name="s_opening" formatted="false">Öffnen der Klimaanlage</string>
     <string name="s_replace" formatted="false">MG4 Klima statt der Original-App</string>
     <string name="s_replace_sub" formatted="false">Beim Öffnen der Fahrzeug-Klimaanlage erscheint MG4 Klima (auch aus dem Launcher)</string>
@@ -144,7 +138,6 @@
     <string name="s_swipe_top" formatted="false">Von oben</string>
     <string name="s_joy" formatted="false">Steuerung per Joystick</string>
     <string name="s_joy_sub" formatted="false">Bei geöffnetem MG4 Klima: OK ein/aus, hoch/runter Temperatur, links/rechts Gebläse</string>
-    <string name="s_joy_unset" formatted="false">Tasten zuordnen: Werkzeuge → Lenkradtasten testen</string>
     <string name="s_joy_right" formatted="false">Rechter Joystick</string>
     <string name="s_joy_left" formatted="false">Linker Joystick</string>
     <string name="s_keys" formatted="false">Lenkradtasten testen</string>
@@ -224,11 +217,12 @@
     <string name="b_ok" formatted="false">OK</string>
     <string name="s_data_ask" formatted="false">Bei mobilen Daten: vorher fragen</string>
     <string name="s_data_ask_sub" formatted="false">Im WLAN werden Updates selbst geladen. Mit den mobilen Daten des Autos fragt MG4 Klima vor dem Herunterladen.</string>
-    <string name="c_data_title">Update %1$s</string>
+    <string name="c_data_title">Aktualisierung %1$s</string>
     <string name="c_data_msg">Du bist über die mobilen Daten des Autos verbunden, die nur wenige MB haben. Trotzdem %1$s MB herunterladen?</string>
     <string name="u_wait_data">Warte auf WLAN (%1$s MB): mit mobilen Daten lade ich nur mit deinem OK</string>
     <string name="u_paused" formatted="false">Download pausiert: das Netz ist auf mobile Daten gewechselt. Im WLAN geht es dort weiter, wo es stand.</string>
     <string name="b_download" formatted="false">Herunterladen</string>
     <string name="b_later" formatted="false">Später</string>
+    <string name="u_no_sha" formatted="false">sha256-Prüfung fehlt: nicht installiert</string>
     <string name="u_bad_sign" formatted="false">andere Signatur: nicht installiert</string>
 </resources>

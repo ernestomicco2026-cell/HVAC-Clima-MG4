@@ -16,9 +16,6 @@
     <string name="v_level_low" formatted="false">Baja</string>
     <string name="v_level_medium" formatted="false">Media</string>
     <string name="v_level_high" formatted="false">Alta</string>
-    <string name="v_mode_heat" formatted="false">Calienta</string>
-    <string name="v_mode_cool" formatted="false">Enfría</string>
-    <string name="v_mode_keep" formatted="false">Mantiene</string>
     <string name="v_dir_auto" formatted="false">Dirección del aire automática</string>
     <string name="t_auto" formatted="false">Automático</string>
     <string name="t_ac" formatted="false">Aire acond.</string>
@@ -79,9 +76,6 @@
     <string name="s_econ_link_sub" formatted="false">Con la conducción ECO el clima pasa a ahorro</string>
     <string name="s_defrost_link" formatted="false">Luneta térmica automática</string>
     <string name="s_defrost_link_sub" formatted="false">Como en la app de clima original</string>
-    <string name="s_auto_none" formatted="false">Ajustes del clima automático</string>
-    <string name="s_auto_none_sub" formatted="false">Aparecen con el coche encendido, cuando el coche las envía</string>
-    <string name="s_auto_none_model" formatted="false">Aún no disponibles en este modelo</string>
     <string name="s_opening" formatted="false">Apertura del clima</string>
     <string name="s_replace" formatted="false">MG4 Clima en lugar de la app original</string>
     <string name="s_replace_sub" formatted="false">Al abrir el clima del coche aparece MG4 Clima (también desde el launcher)</string>
@@ -144,7 +138,6 @@
     <string name="s_swipe_top" formatted="false">Desde arriba</string>
     <string name="s_joy" formatted="false">Mandos desde el joystick</string>
     <string name="s_joy_sub" formatted="false">Con MG4 Clima abierta: OK enciende/apaga, arriba/abajo temperatura, izquierda/derecha ventilador</string>
-    <string name="s_joy_unset" formatted="false">Teclas por asignar: Herramientas → Probar teclas del volante</string>
     <string name="s_joy_right" formatted="false">Joystick derecho</string>
     <string name="s_joy_left" formatted="false">Joystick izquierdo</string>
     <string name="s_keys" formatted="false">Probar teclas del volante</string>
@@ -230,5 +223,6 @@
     <string name="u_paused" formatted="false">Descarga en pausa: la red pasó a datos móviles. Con Wi-Fi sigue donde se quedó.</string>
     <string name="b_download" formatted="false">Descargar</string>
     <string name="b_later" formatted="false">Más tarde</string>
+    <string name="u_no_sha" formatted="false">falta la comprobación sha256: no instalado</string>
     <string name="u_bad_sign" formatted="false">firma distinta: no instalado</string>
 </resources>
