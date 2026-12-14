@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Clima-1.5.3.apk"><img alt="Scarica / Download 1.5.3" src="https://img.shields.io/badge/Scarica%20%2F%20Download-1.5.3-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Clima-1.5.4.apk"><img alt="Scarica / Download 1.5.4" src="https://img.shields.io/badge/Scarica%20%2F%20Download-1.5.4-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -227,7 +227,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/), poi scegli uno dei due me
 
 **Metodo 1 — Da chiavetta USB (senza computer).** Serve poter aprire un file manager sull'infotainment.
 
-1. Copia `MG4Clima-1.5.3.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Clima-1.5.4.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta, apri il file manager e tocca l'APK.
 3. Se Android dice che non può installare app da questa fonte: tocca **Impostazioni**, attiva **Consenti da questa
    fonte** e torna indietro.
@@ -237,7 +237,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/), poi scegli uno dei due me
 collegato all'auto. Il firmware MG può bloccare l'installazione normale delle app: l'opzione `-f` la permette.
 
 ```bash
-adb install -r -f MG4Clima-1.5.3.apk
+adb install -r -f MG4Clima-1.5.4.apk
 ```
 
 Poi apri il clima come al solito (tasto, barra o launcher): al primo avvio MG4 Clima si attiva da sola.
@@ -300,6 +300,10 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 1.5.4
+- **Sbrinamento rapido:** con il clima spento si accendono sempre anche parabrezza e lunotto.
+- **Controllo funzioni:** niente più segnalazioni di errore sul log giornaliero dopo mezzanotte, senza rete o con l'orologio non ancora aggiornato.
 
 #### 1.5.3
 - **Log giornaliero con l'orologio giusto.** All'accensione l'orologio dell'auto parte dal 01/01/2019 finché non riceve l'ora. Prima MG4 Clima salvava quella data, mandava un giornaliero troppo presto e poi un secondo «con le righe dal 2019-01-01», e il controllo dei log segnava un errore che non c'era. Adesso aspetta l'ora giusta: un solo giornaliero al giorno, niente più 2019 nei log.
@@ -666,7 +670,7 @@ Download the APK from the [`releases/`](releases/) folder, then choose one of th
 
 **Method 1 — From a USB stick (no computer).** You need to be able to open a file manager on the infotainment.
 
-1. Copy `MG4Clima-1.5.3.apk` to a USB stick formatted as **FAT32** or **exFAT**.
+1. Copy `MG4Clima-1.5.4.apk` to a USB stick formatted as **FAT32** or **exFAT**.
 2. Insert the stick, open the file manager and tap the APK.
 3. If Android says it can't install apps from this source: tap **Settings**, enable **Allow from this source** and go back.
 4. Tap **Install**.
@@ -675,7 +679,7 @@ Download the APK from the [`releases/`](releases/) folder, then choose one of th
 connected to the car. The MG firmware may block normal app installation: the `-f` option allows it.
 
 ```bash
-adb install -r -f MG4Clima-1.5.3.apk
+adb install -r -f MG4Clima-1.5.4.apk
 ```
 
 Then open the climate as usual (button, bar or launcher): on first start MG4 Clima activates itself.
@@ -735,6 +739,10 @@ Even just **€2** is a precious help to keep developing and testing new version
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 1.5.4
+- **Quick defrost:** with the climate off, windscreen and rear window defrost now always switch on too.
+- **Function check:** no more false daily-log errors after midnight, without network or before the clock is updated.
 
 #### 1.5.3
 - **Daily log with the right clock.** At start-up the car's clock begins at 01/01/2019 until it gets the time. Before, MG4 Climate saved that date, sent a daily log too early and then a second one "with the lines since 2019-01-01", and the log check showed an error that wasn't there. Now it waits for the right time: one daily log a day, no more 2019 in the logs.

@@ -146,12 +146,14 @@ public final class LogSend {
             try {
                 http = put(path, data);
             } catch (Exception e) {
+                netFailAt = SystemClock.elapsedRealtime();   // 1.5.4: per verifica.log (niente ✗ senza rete)
                 enqueue(ctx, path, data);
                 // 1.4.10: senza rete una riga al giorno, non una per log; 1.5.1: anche SSL, Connect e Timeout, per tipo
                 if (!Store.netOncePerDay(ctx, e, "log.invio", "log.invio: via ponte · " + name + " · resta in coda"))
                     Store.event(ctx, "log.invio: via ponte · " + name + " · errore " + e.getClass().getSimpleName() + ", resta in coda");
                 return "non inviato (rete), riprovo al prossimo invio";
             }
+            netFailAt = -1;   // 1.5.4: il ponte ha risposto, la rete c'è
             int o = outcome(http);
             if (o == SENT) {
                 Store.event(ctx, "log.invio: via ponte · " + name + " · " + http + (http == 422 ? " già presente" : " inviato"));
@@ -192,8 +194,8 @@ public final class LogSend {
     private static volatile String lastRule = "nessuna uscita ancora in questa sessione";
 
     // ---- 1.5.3: orologio dell'infotainment ----------------------------------------------------------------------
-    /** Primo anno considerato giusto. All'accensione l'infotainment parte dal 01/01/2019 finché non riceve l'ora. */
-    static final int MIN_YEAR = 2025;
+    /** Primo anno considerato giusto. All'accensione l'infotainment parte dal 2018/2019 finché non riceve l'ora. 1.5.4: 2026. */
+    static final int MIN_YEAR = 2026;
 
     /** Solo per le prove sul banco: ora finta (0 = ora vera). */
     static volatile long testNow;
@@ -273,7 +275,7 @@ public final class LogSend {
             if (today.equals(last)) {
                 send = false;
             } else {
-                p.edit().putString("giornaliero", today).apply();
+                p.edit().putString("giornaliero", today).putLong("giornalieroMs", now()).apply();   // 1.5.4: anche l'ora
                 send = !last.isEmpty() && Store.hasPending(a);   // vuoto = si parte da oggi
             }
         }
@@ -296,14 +298,53 @@ public final class LogSend {
     /** 1.4.10: controllo automatico della regola dei log (verifica.log). 1.5.3: mai ✗ per l'orologio al 2019. */
     static String ruleCheck(Context c) {
         String tail = " · " + lastRule + (Store.notableUnsent() ? " · fatto da inviare: " + Store.notableWhy() : "");
-        if (!clockOk()) return Verifiche.WAIT + " orologio non ancora aggiornato (" + today() + ")" + tail;
+        if (!clockOk()) return Verifiche.WAIT + " in attesa (orologio non ancora aggiornato, " + today() + ")" + tail;
         String last = prefs(c).getString("giornaliero", "");
         String clock = clockLine.isEmpty() ? "" : " · orologio " + clockLine;
         if (!checkedOk && !badDay.isEmpty())
-            return Verifiche.WAIT + " orologio appena aggiornato, giornaliero da controllare" + clock + tail;
+            return Verifiche.WAIT + " in attesa (orologio appena aggiornato, giornaliero da controllare)" + clock + tail;
         if (!dayOk(last)) return Verifiche.NA + " (giornaliero non ancora controllato)" + clock;   // come prima della 1.5.3
-        return (today().equals(last) ? Verifiche.OK + " giornaliero controllato oggi" : Verifiche.KO + " giornaliero fermo al " + last)
-                + clock + tail;
+        if (today().equals(last)) return Verifiche.OK + " giornaliero controllato oggi" + clock + tail;
+        // 1.5.4: ✗ solo se l'ultimo giornaliero ha più di 26 ore E c'è rete (orologio già controllato sopra)
+        long age = now() - lastDailyMs(prefs(c), last);
+        if (age <= 26 * 3600_000L)
+            return Verifiche.WAIT + " in attesa (giornaliero del " + last + ", meno di 26 ore fa)" + clock + tail;
+        if (!online(c) || netFailRecent())
+            return Verifiche.WAIT + " in attesa (senza rete, giornaliero del " + last + ")" + clock + tail;
+        return Verifiche.KO + " giornaliero fermo al " + last + clock + tail;
+    }
+
+    /** Ora dell'ultimo giornaliero: quella salvata (1.5.4) o, per le date salvate prima, la mezzanotte di quel giorno. */
+    private static long lastDailyMs(android.content.SharedPreferences p, String last) {
+        long ms = p.getLong("giornalieroMs", 0);
+        if (ms > 0 && clockOk(ms)) return ms;
+        try {
+            Date day = new SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(last);
+            return day == null ? now() : day.getTime();
+        } catch (java.text.ParseException e) {
+            return now();
+        }
+    }
+
+    /** 1.5.4: c'è una rete attiva con internet? */
+    private static boolean online(Context c) {
+        try {
+            android.net.ConnectivityManager cm = (android.net.ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE);
+            android.net.Network n = cm == null ? null : cm.getActiveNetwork();
+            android.net.NetworkCapabilities nc = n == null ? null : cm.getNetworkCapabilities(n);
+            return nc != null && nc.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /** 1.5.4: quando un invio è fallito per la rete (es. UnknownHostException), -1 = nessuno o già riuscito dopo. */
+    static volatile long netFailAt = -1;
+
+    /** Invio fallito per la rete negli ultimi 10 minuti. */
+    private static boolean netFailRecent() {
+        long t = netFailAt;
+        return t >= 0 && SystemClock.elapsedRealtime() - t < 10 * 60_000L;
     }
 
     private static boolean keyPaused() {

@@ -10,8 +10,8 @@ import android.content.Context;
  */
 final class Verifiche {
     static final String OK = "✓", KO = "✗", NA = "non disponibile";
-    /** 1.5.3: in attesa di qualcosa che deve ancora succedere (es. orologio non aggiornato): non è un errore. */
-    static final String WAIT = "⏳";
+    /** 1.5.3: in attesa di qualcosa che deve ancora succedere (es. orologio non aggiornato): non è un errore. 1.5.4: «—». */
+    static final String WAIT = "—";
 
     private Verifiche() {
     }

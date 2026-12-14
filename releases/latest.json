@@ -1,9 +1,9 @@
 {
   "MG4Clima": {
-    "version": "1.5.3",
-    "apk": "releases/MG4Clima-1.5.3.apk",
+    "version": "1.5.4",
+    "apk": "releases/MG4Clima-1.5.4.apk",
     "size": 580889,
-    "sha256": "22bd4f1044a17a66096736827291a4e69122deb5271ba9f962dea0f5108f2a5b",
-    "notes": "Log giornaliero solo con l'orologio giusto (niente più 2019); aggiornamenti senza sha256 rifiutati."
+    "sha256": "025347a67fc6a2b6a919dc2ad40e709b3056dc490f2fae82bc0e36126fced235",
+    "notes": "Sbrinamento rapido: con il clima spento si accendono anche parabrezza e lunotto. Niente più falsi errori sul log giornaliero."
   }
 }

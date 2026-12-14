@@ -20,10 +20,12 @@ final class SbrinamentoRapido {
     private static final Handler main = new Handler(Looper.getMainLooper());
     private static HvacClient client;
     private static volatile boolean active, busy;
+    /** 1.5.4: stop chiesto mentre la partenza era in corso (null = nessuno). */
+    private static volatile String cancelWhy;
     private static volatile long endsAt;
     /** Valori prima di partire e cosa è stato cambiato davvero. */
     private static HvacClient.State before;
-    private static final List<String> changed = new ArrayList<>();
+    static final List<String> changed = new ArrayList<>();
     private static Context app;
     private static final Runnable timeout = () -> stop("tempo scaduto");
     /** Ultimo esito per il controllo automatico (verifica.sbrinamentoRapido). */
@@ -73,6 +75,7 @@ final class SbrinamentoRapido {
     private static void start(Context c) {
         HvacClient h = client(c);
         busy = true;
+        cancelWhy = null;
         h.post(() -> {
             try {
                 HvacClient.State s = read(h);
@@ -85,16 +88,7 @@ final class SbrinamentoRapido {
                 changed.clear();
                 List<String> skipped = new ArrayList<>();
                 Store.event(app, "clima.sbrinamentoRapido: prima · " + text(s));
-                if (s.power != 1) step(h, "accensione", HvacClient.SET_POWER_PRESS, 1, skipped, true);
-                if (s.frontDefrost != 1) step(h, "parabrezza", HvacClient.FRONT_DEFROST_OPEN, null, skipped, true);
-                if (s.rearDefrost != 1) step(h, "lunotto", HvacClient.REAR_DEFROST_OPEN, null, skipped, true);
-                HvacClient.State m = h.readNow();
-                if (m.fan != s.fanMax) step(h, "ventola al massimo", HvacClient.SET_AIR_VOLUME, s.fanMax, skipped, s.fan != s.fanMax);
-                if (m.blowerMode != 4) step(h, "aria sul parabrezza", HvacClient.SET_BLOWER_MODE, 4, skipped, s.blowerMode != 4);
-                m = h.readNow();
-                if (m.ac != 1) step(h, "A/C", HvacClient.SET_AC_PRESS, 1, skipped, true);
-                SystemClock.sleep(700);
-                HvacClient.State after = h.readNow();
+                HvacClient.State after = commands(link(h), s, skipped);
                 int min = Store.quickDefrostMinutes(app);
                 active = true;
                 endsAt = SystemClock.elapsedRealtime() + min * 60_000L;
@@ -103,19 +97,103 @@ final class SbrinamentoRapido {
                 main.postDelayed(timeout, min * 60_000L);
                 Store.event(app, "clima.sbrinamentoRapido: dopo · " + text(after) + " · cambiati: " + changed
                         + (skipped.isEmpty() ? "" : " · saltati (non presenti su questa auto): " + skipped)
-                        + " · ripristino tra " + min + " min");
+                        + " · tempi: " + lastTiming + " · ripristino tra " + min + " min");
                 lastCheck = check(after, skipped);
                 Store.event(app, "verifica.sbrinamentoRapido: " + lastCheck);
             } catch (Throwable e) {
                 Store.event(app, "clima.sbrinamentoRapido: errore " + e);
             } finally {
                 busy = false;
+                String why = cancelWhy;
+                cancelWhy = null;
+                if (why != null && active) stop(why + ", durante la partenza");
             }
         });
     }
 
+    /** Collegamento al clima: comandi e letture (nelle prove sul banco c'è un'auto finta). */
+    interface Link {
+        void send(int cmd, Integer arg) throws Exception;
+
+        HvacClient.State read();
+    }
+
+    private static Link link(HvacClient h) {
+        return new Link() {
+            @Override
+            public void send(int cmd, Integer arg) throws Exception {
+                h.send(cmd, arg);
+            }
+
+            @Override
+            public HvacClient.State read() {
+                return h.readNow();
+            }
+        };
+    }
+
+    /** 1.5.4: tempi dell'ultima partenza, per il log (accensione confermata, nuovo tentativo). */
+    static volatile String lastTiming = "";
+
+    /**
+     * I comandi della partenza, a partire dallo stato {@code s}. Restituisce lo stato riletto alla fine. Thread di lavoro.
+     * 1.5.4: con il clima spento l'auto ignora parabrezza e lunotto mandati insieme all'accensione (log SWI69 del 13/12):
+     * prima l'accensione, poi si aspetta di rileggerla accesa (al massimo 3 s), poi il resto. Dopo 1,5 s si rilegge e
+     * si riprova UNA volta parabrezza e lunotto rimasti spenti.
+     */
+    static HvacClient.State commands(Link h, HvacClient.State s, List<String> skipped) {
+        List<String> times = new ArrayList<>();
+        // è un pulsante: si preme solo con il clima letto spento (con -1 = non letto, mai al buio)
+        boolean seenOn = s.power == 1;
+        if (s.power == 0) {
+            step(h, "accensione", HvacClient.SET_POWER_PRESS, 1, skipped, true);
+            seenOn = waitOn(h, times);
+        }
+        boolean front = s.frontDefrost != 1, rear = s.rearDefrost != 1;
+        if (front) step(h, "parabrezza", HvacClient.FRONT_DEFROST_OPEN, null, skipped, true);
+        if (rear) step(h, "lunotto", HvacClient.REAR_DEFROST_OPEN, null, skipped, true);
+        HvacClient.State m = h.read();
+        if (m.fan != s.fanMax) step(h, "ventola al massimo", HvacClient.SET_AIR_VOLUME, s.fanMax, skipped, s.fan != s.fanMax);
+        if (m.blowerMode != 4) step(h, "aria sul parabrezza", HvacClient.SET_BLOWER_MODE, 4, skipped, s.blowerMode != 4);
+        m = h.read();
+        if (m.ac != 1) step(h, "A/C", HvacClient.SET_AC_PRESS, 1, skipped, true);
+        SystemClock.sleep(1500);
+        HvacClient.State a = h.read();
+        List<String> again = new ArrayList<>();
+        if (front && a.frontDefrost != 1 && !skipped.contains("parabrezza")) again.add("parabrezza");
+        if (rear && a.rearDefrost != 1 && !skipped.contains("lunotto")) again.add("lunotto");
+        if (!again.isEmpty()) {
+            if (seenOn && a.power == 0) {   // visto acceso e poi spento nel frattempo: si riaccende prima di riprovare
+                step(h, "accensione", HvacClient.SET_POWER_PRESS, 1, skipped, true);
+                waitOn(h, times);
+            }
+            if (again.contains("parabrezza")) step(h, "parabrezza", HvacClient.FRONT_DEFROST_OPEN, null, skipped, true);
+            if (again.contains("lunotto")) step(h, "lunotto", HvacClient.REAR_DEFROST_OPEN, null, skipped, true);
+            SystemClock.sleep(1500);
+            a = h.read();
+            times.add("nuovo tentativo " + again);
+        }
+        if (times.isEmpty()) times.add(s.power == 1 ? "clima già acceso" : "accensione non letta, non premuta");
+        lastTiming = String.join(" · ", times);
+        return a;
+    }
+
+    /** Aspetta di rileggere il clima acceso, al massimo 3 s; il tempo va in {@code times}. true = confermato. */
+    private static boolean waitOn(Link h, List<String> times) {
+        long t0 = SystemClock.elapsedRealtime();
+        while (SystemClock.elapsedRealtime() - t0 < 3000) {
+            if (h.read().power == 1) {
+                times.add("accensione confermata dopo " + (SystemClock.elapsedRealtime() - t0) + " ms");
+                return true;
+            }
+            SystemClock.sleep(100);
+        }
+        times.add("accensione non confermata entro 3 s");
+        return false;
+    }
+
     /** Controllo automatico: dopo la partenza devono essere accesi i pezzi che l'auto ha. */
-    private static String check(HvacClient.State a, List<String> skipped) {
+    static String check(HvacClient.State a, List<String> skipped) {
         List<String> ko = new ArrayList<>();
         if (a.frontDefrost != 1 && !skipped.contains("parabrezza")) ko.add("parabrezza");
         if (a.rearDefrost != 1 && !skipped.contains("lunotto")) ko.add("lunotto");
@@ -128,19 +206,22 @@ final class SbrinamentoRapido {
     }
 
     /** Un comando: se l'auto non ce l'ha si salta. remember = da rimettere com'era alla fine. */
-    private static void step(HvacClient h, String what, int code, Integer arg, List<String> skipped, boolean remember) {
+    private static void step(Link h, String what, int code, Integer arg, List<String> skipped, boolean remember) {
         try {
             h.send(code, arg);
             if (remember && !changed.contains(what)) changed.add(what);
         } catch (Throwable e) {
-            skipped.add(what);
+            if (!skipped.contains(what)) skipped.add(what);
         }
         SystemClock.sleep(400);
     }
 
     static void stop(String why) {
         main.removeCallbacks(timeout);
-        if (!active) return;
+        if (!active) {
+            if (busy) cancelWhy = why;   // 1.5.4: partenza ancora in corso: si rimette tutto appena finisce
+            return;
+        }
         active = false;
         HvacClient h = client;
         HvacClient.State b = before;
