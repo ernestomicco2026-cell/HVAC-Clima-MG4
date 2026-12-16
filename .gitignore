@@ -9,3 +9,5 @@ tools/sysui-token.txt
 tools/apksig.jar
 .env
 tools/*token*
+# chiave di firma: sta solo nell'Occorrente, mai nel repository
+keys/platform.p12

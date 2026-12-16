@@ -532,7 +532,7 @@ Nessun Gradle: `MG4Clima/build.sh` usa aapt2, javac (bytecode 8), D8 e firma v1+
 `python3 i18n.py` rigenera `app/res/values*/strings.xml`, poi `./build.sh`.
 
 Prima di compilare metti in `tools/` i file non inclusi nel repository: `android.jar` (API 28) e `d8.jar`.
-`keys/platform.p12` è la chiave platform **pubblica** di test AOSP (password `android`).
+`keys/platform.p12` è la chiave platform **pubblica** di test AOSP (password `android`). Non è inclusa nel repository: va messa in `keys/` prima di compilare.
 
 ```bash
 cd MG4Clima && ./build.sh      # → build/MG4Clima-<versione>.apk
@@ -972,7 +972,7 @@ version is in `MG4Clima/version.properties`.
 `python3 i18n.py` regenerates `app/res/values*/strings.xml`, then `./build.sh`.
 
 Before building put in `tools/` the files not included in the repository: `android.jar` (API 28) and `d8.jar`.
-`keys/platform.p12` is the **public** AOSP test platform key (password `android`).
+`keys/platform.p12` is the **public** AOSP test platform key (password `android`). It is not included in the repository: put it in `keys/` before building.
 
 ```bash
 cd MG4Clima && ./build.sh      # → build/MG4Clima-<version>.apk

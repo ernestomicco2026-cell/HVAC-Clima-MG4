@@ -47,8 +47,8 @@ cd MG4Clima && ./build.sh
 ```
 - Serve Java (JDK 17 o più recente), `python3`, `zip`, `unzip`, `curl`.
 - La versione viene letta da `MG4Clima/version.properties`.
-- La cartella `tools/` è nella radice del repository (da `build.sh` è `../tools`); la chiave di firma è
-  `keys/platform.p12`, anche questa nella radice.
+- La cartella `tools/` è nella radice del repository (da `build.sh` è `../tools`); la chiave di firma va
+  in `keys/platform.p12`, anche questa nella radice (esclusa da git).
 - Se mancano `tools/android.jar` o `tools/d8.jar`, `build.sh` li scarica da dl.google.com
   (piattaforma Android API 28 `platform-28_r06` e R8/D8 8.5.35 da Google Maven) e controlla l'hash SHA-256.
   Se d8.jar non contiene la libreria di firma, scarica anche `tools/apksig.jar` (apksig 8.5.2, Google Maven).
@@ -56,5 +56,8 @@ cd MG4Clima && ./build.sh
 - Se manca il token (né `tools/log-token.txt` né `MG4_LOG_TOKEN`), compila lo stesso ma avvisa
   che l'APK non invierà i log. Il sorgente generato col token viene cancellato subito dopo la compilazione.
 - Passaggi: aapt2 (risorse) → javac (bytecode 8) → D8 → firma v1+v2 con `keys/platform.p12`.
+- `keys/platform.p12` **NON sta nel repository** (decisione di Ernesto del 16/12, vale per tutti i progetti MG4): sta solo
+  nell'Occorrente. Per compilare si copia da `ProgettiMG4/Launcher/SWI68/Occorrente/segreti/platform.p12` in `keys/`
+  (esclusa da git). Mai committarla, mai generarne una nuova: con una firma diversa l'app non si aggiorna più.
 - L'APK esce in `MG4Clima/build/MG4Clima-<VERSION_NAME>.apk` (la cartella `build/` è esclusa da git).
   Va copiato in `releases/` solo per una nuova versione, e solo con l'ok di Ernesto.

@@ -9,6 +9,15 @@ APP="$ROOT/app"
 OUT="$ROOT/build"
 ANDROID_JAR="$T/android.jar"
 KEYSTORE="${KEYSTORE:-$ROOT/../keys/platform.p12}"
+# La chiave comune delle app MG4 NON sta nel repository (vedi .gitignore): sta solo nell'Occorrente.
+# Se manca ci si ferma subito. Mai generarne una nuova: le auto non aggiornerebbero più l'app.
+if [ ! -f "$KEYSTORE" ]; then
+  echo "ERRORE: manca la chiave di firma $KEYSTORE"
+  echo "        Copiala da ProgettiMG4/Launcher/SWI68/Occorrente/segreti/platform.p12 in keys/platform.p12."
+  echo "        Deve avere SHA-256 aba9e0b85fc8a87c50d0d37df6dd18eebbabd0764273337f435b99b783f7c18c."
+  echo "        Non generarne una nuova: con una firma diversa l'app non si aggiorna più sulle auto."
+  exit 1
+fi
 KEY_PASS="${KEY_PASS:-android}"
 KEY_ALIAS="${KEY_ALIAS:-platform}"
 
