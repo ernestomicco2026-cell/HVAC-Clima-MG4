@@ -18,7 +18,8 @@
 - Messaggio di commit sempre generico: `Aggiornamento`.
   Autore: `ernestomicco2026-cell <ernesto.micco@gmail.com>`.
   I dettagli delle modifiche vanno solo nel changelog del README.
-- Non toccare gli APK vecchi in `releases/` né le Release di GitHub: restano tutti.
+- Le versioni fino alla 1.5.3 sono state ritirate (decisione di Ernesto): APK tolti da `releases/`, Release in bozza. Non rimetterle.
+  Gli APK dalla 1.5.4 in poi e le loro Release non si toccano senza il suo ok.
   La Release su GitHub la crea da sola l'azione "Release automatica" (`.github/workflows/release-automatica.yml`)
   quando si pubblica `releases/latest.json`, cioè dopo l'ok di Ernesto: non crearla a mano.
 
