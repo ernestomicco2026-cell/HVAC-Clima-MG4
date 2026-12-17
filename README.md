@@ -271,3 +271,11 @@ even **€2** is a precious help. So are a star on the repository or a bug repor
 - Per compilare: `cd MG4Clima && ./build.sh`, istruzioni in [`CLAUDE.md`](CLAUDE.md) · To build: `cd MG4Clima && ./build.sh`, instructions in [`CLAUDE.md`](CLAUDE.md) (in Italian).
 - Il cruscotto realistico deriva da una foto di una MG4; marchi e immagini appartengono ai rispettivi proprietari · The realistic dashboard comes from a photo of an MG4; trademarks and images belong to their respective owners.
 - Icone nello stile ISO 2575; lettere in carattere Inter (licenza OFL) · Icons in the ISO 2575 style; letters in the Inter typeface (OFL licence).
+
+---
+
+## Licenza / License
+
+**IT:** MG4 Clima è software libero: il codice di questo repository è pubblicato con licenza [GNU GPL-3.0](LICENSE). Puoi usarlo, studiarlo, modificarlo e ridistribuirlo, a condizione di mantenere la stessa licenza, i crediti e il codice sorgente pubblico. È fornito senza alcuna garanzia. Copyright © 2026 Ernesto Micco e gli autori dei contributi. Marchi, loghi, file e materiali di terzi (compresi quelli di MG e SAIC) restano dei rispettivi proprietari. Il carattere Inter resta con licenza OFL.
+
+**EN:** MG4 Clima is free software: the code in this repository is released under the [GNU GPL-3.0](LICENSE) license. You may use, study, modify and redistribute it, provided you keep the same license, the credits and the source code public. It comes with no warranty. Copyright © 2026 Ernesto Micco and the authors of the contributions. Third-party trademarks, logos, files and materials (including those of MG and SAIC) belong to their owners. The Inter typeface remains under the OFL license.

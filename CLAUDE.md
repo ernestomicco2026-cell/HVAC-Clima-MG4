@@ -66,3 +66,6 @@ cd MG4Clima && ./build.sh
   (esclusa da git). Mai committarla, mai generarne una nuova: con una firma diversa l'app non si aggiorna più.
 - L'APK esce in `MG4Clima/build/MG4Clima-<VERSION_NAME>.apk` (la cartella `build/` è esclusa da git).
   Va copiato in `releases/` solo per una nuova versione, e solo con l'ok di Ernesto.
+
+## Licenza
+- Il codice è con licenza GNU GPL-3.0 (file `LICENSE`, paragrafo nel README): non toglierli. Il codice sorgente resta pubblico.
