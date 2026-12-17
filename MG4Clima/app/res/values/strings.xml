@@ -194,7 +194,7 @@
     <string name="b_try" formatted="false">Try</string>
     <string name="n_title">What\'s new in %1$s</string>
     <string name="n_sub" formatted="false">What changes in this version</string>
-    <string name="n_body" formatted="false">• On Wi-Fi updates download by themselves; on the car\'s mobile data MG4 Climate asks first (Settings › Version and updates)\n• New icon, matching the other MG4 apps\n• Uninstall is at the bottom of the settings, in red, and puts everything back first</string>
+    <string name="n_body" formatted="false">• Rewritten handling of the steering-wheel keys and of opening during Android Auto and CarPlay. Behaviour is unchanged.</string>
     <string name="s_joy_conflict" formatted="false">Another app uses the joystick</string>
     <string name="s_joy_conflict_sub">%1$s can take the same steering-wheel keys: turn the joystick off in the other app to use it with MG4 Climate</string>
     <string name="s_proj" formatted="false">Climate during Android Auto and CarPlay</string>

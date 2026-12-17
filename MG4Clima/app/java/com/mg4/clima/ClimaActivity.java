@@ -901,9 +901,9 @@ public final class ClimaActivity extends Activity {
             boolean mapped = Store.joystick(this) != Store.JOY_OFF && (Joystick.actionOf(this, Store.JOY_RIGHT, keyCode) != null
                     || Joystick.actionOf(this, Store.JOY_LEFT, keyCode) != null);
             if (!mapped && !(keyTest && assignStep >= 0 && keyCode >= 280)) return false;
-            joy.sawFilter(keyCode, h);
         }
         h.post(() -> {
+            if (down) joy.sawFilter(keyCode, h);   // 2.0.0: dopo la risposta al sistema (può scrivere nel log)
             if (keyTest) Store.event(this, "filtro: keycode " + keyCode + " scancode " + scanCode + (down ? " premuto" : " rilasciato"));
             handleKey(keyCode, down, false, "filtro");
         });

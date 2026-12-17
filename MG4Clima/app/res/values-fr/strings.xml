@@ -194,7 +194,7 @@
     <string name="b_try" formatted="false">Tester</string>
     <string name="n_title">Nouveautés de la %1$s</string>
     <string name="n_sub" formatted="false">Ce qui change dans cette version</string>
-    <string name="n_body" formatted="false">• En Wi-Fi les mises à jour se téléchargent seules ; avec les données mobiles de la voiture, MG4 Climat demande d\'abord (Réglages › Version et mises à jour)\n• Nouvelle icône, comme les autres applis MG4\n• Désinstaller est en bas des réglages, en rouge, et remet d\'abord tout comme avant</string>
+    <string name="n_body" formatted="false">• Gestion des touches du volant et de l\'ouverture avec Android Auto et CarPlay réécrite. Le fonctionnement ne change pas.</string>
     <string name="s_joy_conflict" formatted="false">Une autre appli utilise le joystick</string>
     <string name="s_joy_conflict_sub">%1$s peut prendre les mêmes touches du volant : désactive le joystick dans l\'autre appli pour l\'utiliser avec MG4 Climat</string>
     <string name="s_proj" formatted="false">Climat pendant Android Auto et CarPlay</string>

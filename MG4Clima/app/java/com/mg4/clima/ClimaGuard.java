@@ -703,6 +703,7 @@ public final class ClimaGuard extends AccessibilityService {
         hideCover("servizio chiuso");
         ProjectionZone.hide(this, "servizio chiuso");
         filterOn = false;
+        main.removeCallbacks(scadenzaTasti);   // 2.0.0
         if (bg != null) bg.removeCallbacksAndMessages(null);
         mainH.removeCallbacksAndMessages(null);   // 1.4.9: anche i controlli della tendina in attesa
         if (hvac != null) hvac.stop();
@@ -811,6 +812,11 @@ public final class ClimaGuard extends AccessibilityService {
     static boolean connected() {
         return instance != null;
     }
+
+    /** 2.0.0: il servizio collegato (null se non c'è), per l'area sopra la barra. */
+    static ClimaGuard instance() {
+        return instance;
+    }
     // 1.3.3: distanza minima 60 px (prima 100): i tocchi brevi restano sotto i 15 px
     private static final int EDGE_PX = 12, SWIPE_MIN = 60, SWIPE_VEL = 100;
     private android.view.View edgeTop, edgeBottom;
@@ -900,28 +906,16 @@ public final class ClimaGuard extends AccessibilityService {
     }
 
 
-    // ---- tasti del volante in esclusiva (filtro dei tasti dell'accessibilità) --------------------------------------
-    // 1.4.1 (come MG4 Control, verificato in auto su SWI133): il filtro resta acceso finché i comandi dal joystick sono
-    // accesi, e un tasto si consuma SOLO se la schermata di MG4 Clima è in primo piano e il tasto è uno di quelli
-    // associati. Consumato qui, il broadcast "hardkey.report" non parte e la SystemUI non cambia volume né brano.
-    // Fuori dalla schermata ogni tasto passa. Se l'app va in crash il filtro sparisce con il servizio.
-    // Un tasto preso alla pressione si tiene fino al rilascio (anche se intanto la schermata si chiude): al sistema
-    // non arriva mai un rilascio senza la sua pressione. Ogni errore lascia passare il tasto.
+    // ---- tasti del volante con la schermata aperta: DA RISCRIVERE nella 2.0.0 (parte A del prompt) ----------------
 
+    /** Chi riceve i tasti mentre la schermata è aperta. true = il tasto è di MG4 Clima. */
     interface KeyListener {
-        /**
-         * Pressione (down) o rilascio (up) di un tasto visto dal filtro. Per la pressione: true = tasto da consumare.
-         * Il rilascio di un tasto preso arriva sempre (il valore restituito non conta). Thread principale, subito.
-         */
         boolean onFilterKey(int keyCode, int scanCode, boolean down, int repeat);
     }
 
     private static volatile KeyListener keyListener;
     private static volatile boolean filterOn;
     private static int unknownLogged;
-    /** Tasti presi alla pressione, con l'ora: pressione → rilascio restano a noi. */
-    private final java.util.Map<Integer, Long> taken = new java.util.HashMap<>();
-    private static final long TAKEN_MAX_MS = 15_000;   // tasto "bloccato" (rilascio perso): dopo 15 s si lascia
 
     /** 1.4.2: stato del clima letto ora (thread di sfondo; null se il servizio non è collegato). */
     static HvacClient.State readState() {
@@ -1039,7 +1033,6 @@ public final class ClimaGuard extends AccessibilityService {
             else i.flags &= ~android.accessibilityservice.AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS;
             setServiceInfo(i);
             filterOn = on;
-            if (!on) taken.clear();
             boolean really = filterVerified();
             Store.event(this, "joystick: filtro dei tasti " + (on ? "acceso (consuma solo con MG4 Clima in primo piano)" : "spento")
                     + " · flag nel servizio: " + (really ? "sì" : "no") + otherFilters(this));
@@ -1058,45 +1051,98 @@ public final class ClimaGuard extends AccessibilityService {
         return o.isEmpty() ? "" : " · altri servizi che possono prendere i tasti: " + o;
     }
 
+    // ---- 2.0.0: tasti del volante, ponte tra Android e TastiVolante -------------------------------------------------
+    // Qui si decide soltanto: la risposta al sistema parte subito. Le righe di diagnostica (seen, tasto non associato,
+    // errori) si scrivono subito dopo, dal thread principale. Qualsiasi errore nostro → il tasto va al sistema.
+
+    /** Pressioni dei tasti del volante (anche per la verifica.tasti). */
+    static final TastiVolante TASTI = new TastiVolante();
+
     @Override
     protected boolean onKeyEvent(android.view.KeyEvent e) {
+        boolean vuole = false, errore = false;
+        int fase = -1;
         try {
-            if (!filterOn || e == null) return false;
-            int code = e.getKeyCode(), a = e.getAction();
-            long now = SystemClock.uptimeMillis();
-            // seguito di un tasto preso alla pressione: ripetizioni e rilascio restano a noi
-            Long since = taken.get(code);
-            if (since != null && !(a == android.view.KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0)) {
-                if (now - since > TAKEN_MAX_MS) {
-                    taken.remove(code);
-                    return false;
-                }
-                if (a == android.view.KeyEvent.ACTION_UP) {
-                    taken.remove(code);
-                    KeyListener l = keyListener;
-                    if (l != null) l.onFilterKey(code, e.getScanCode(), false, 0);
-                }
-                return true;
-            }
-            taken.remove(code);
-            if (a != android.view.KeyEvent.ACTION_DOWN || e.getRepeatCount() != 0) return false;
-            // la pressione si prende solo con la schermata di MG4 Clima in primo piano (1.4.2: basta la schermata
-            // in onResume; l'app in primo piano letta dagli eventi di finestra poteva essere in ritardo)
+            int a = e.getAction();
+            fase = a == android.view.KeyEvent.ACTION_UP ? TastiVolante.FINE
+                    : a == android.view.KeyEvent.ACTION_DOWN
+                    ? (e.getRepeatCount() == 0 ? TastiVolante.INIZIO : TastiVolante.RIPETIZIONE) : -1;
+            if (fase < 0) return false;
+            int code = e.getKeyCode();
+            long k = TastiVolante.chiave(e.getDeviceId(), code);
+            fase = TASTI.fase(k, fase, e.getEventTime());   // ripetizioni del volante che arrivano come nuovi "giù"
             KeyListener l = keyListener;
-            if (l == null || !ClimaActivity.resumed) return false;
-            seen(e);
-            boolean used = l.onFilterKey(code, e.getScanCode(), true, 0);
-            if (used) taken.put(code, now);
-            else if (unknownLogged < 15) {
-                unknownLogged++;
-                Store.event(this, "joystick: filtro vede il tasto keycode " + code + " scancode " + e.getScanCode()
-                        + " (non associato: lasciato al sistema)");
+            if (fase == TastiVolante.INIZIO && l != null && ClimaActivity.resumed) {
+                try {
+                    vuole = l.onFilterKey(code, e.getScanCode(), true, 0);
+                } catch (Throwable t) {
+                    errore = true;
+                    TASTI.errore();
+                    dopo("joystick: errore della schermata sul tasto " + code + " (" + t.getClass().getSimpleName() + "): lasciato al sistema");
+                }
             }
-            return used;
+            TastiVolante.Esito r = TASTI.tasto(k, fase, e.getEventTime(), vuole);
+            if (r.avvisa && l != null) {
+                try {
+                    l.onFilterKey(code, e.getScanCode(), false, 0);
+                } catch (Throwable t) {
+                    TASTI.errore();
+                    dopo("joystick: errore della schermata alla fine del tasto " + code + " (" + t.getClass().getSimpleName() + ")");
+                }
+            }
+            if (r.consuma && fase == TastiVolante.INIZIO) {
+                main.removeCallbacks(scadenzaTasti);
+                main.postDelayed(scadenzaTasti, TastiVolante.SCADENZA_MS + 500);
+            }
+            return r.consuma;
         } catch (Throwable t) {
-            return false;   // un errore non deve mai prendersi un tasto del volante
+            TASTI.errore();
+            dopo("joystick: errore nel filtro dei tasti (" + t.getClass().getSimpleName() + "): tasto lasciato al sistema");
+            return false;
+        } finally {
+            if (fase == TastiVolante.INIZIO && keyListener != null && ClimaActivity.resumed) diagnostica(e, vuole, errore);
         }
     }
+
+    /** Righe seen() e "tasto non associato", scritte dopo la risposta al sistema. Un errore qui non tocca il tasto. */
+    private void diagnostica(android.view.KeyEvent e, boolean associato, boolean errore) {
+        try {
+            final android.view.KeyEvent copia = new android.view.KeyEvent(e);
+            main.post(() -> {
+                seen(copia);
+                if (!associato && !errore && unknownLogged < 15 && Store.joystick(this) != Store.JOY_OFF) {
+                    unknownLogged++;
+                    Store.event(this, "joystick: tasto non associato keycode " + copia.getKeyCode() + " scancode "
+                            + copia.getScanCode() + " con la schermata aperta: lasciato al sistema");
+                }
+            });
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** Riga di log scritta dopo la risposta al sistema. */
+    private void dopo(String riga) {
+        main.post(() -> Store.event(this, riga));
+    }
+
+    /** Pressioni di MG4 Clima rimaste senza fine: si chiudono e la schermata viene avvisata come per un rilascio. */
+    private final Runnable scadenzaTasti = new Runnable() {
+        @Override
+        public void run() {
+            for (long k : TASTI.scadute(SystemClock.uptimeMillis())) {
+                int code = TastiVolante.codice(k);
+                KeyListener l = keyListener;
+                try {
+                    if (l != null) l.onFilterKey(code, 0, false, 0);
+                } catch (Throwable t) {
+                    TASTI.errore();
+                }
+                Store.event(ClimaGuard.this, "joystick: tasto " + code + " senza rilascio da " + TastiVolante.SCADENZA_MS / 1000
+                        + " s: pressione chiusa da MG4 Clima");
+            }
+            if (TASTI.aperte()) main.postDelayed(this, TastiVolante.SCADENZA_MS / 2);
+        }
+    };
 
     // ---- 1.4.0: finestra pronta contro il lampeggio dell'app originale ---------------------------------------------
     // L'avviso arriva ~60 ms dopo la comparsa dell'originale, ma la schermata vera ne impiega 350–1100 per aprirsi.

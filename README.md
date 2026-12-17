@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Clima-1.5.4.apk"><img alt="Scarica / Download 1.5.4" src="https://img.shields.io/badge/Scarica%20%2F%20Download-1.5.4-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Clima-2.0.0.apk"><img alt="Scarica / Download 2.0.0" src="https://img.shields.io/badge/Scarica%20%2F%20Download-2.0.0-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -115,7 +115,7 @@ Con MG4 Clima aperta il joystick destro comanda solo il clima: volume e brano no
 | **Sinistra / Destra** | ventola − / + |
 | **OK** | accende il clima in AUTO, oppure lo spegne |
 
-Chiusa MG4 Clima, il joystick torna alla musica. È lo stesso metodo di MG4 Control: se usi anche quell'app, spegni lì il
+Chiusa MG4 Clima, il joystick torna alla musica. Se usi anche MG4 Control, spegni lì il
 joystick. Su alcune auto i tasti non si possono riservare: in quel caso MG4 Clima lo scrive nelle impostazioni. Si regola
 in **Impostazioni → Apertura del clima**.
 
@@ -129,7 +129,7 @@ in **Impostazioni → Apertura del clima**.
 **Da computer, con [adb](https://developer.android.com/tools/releases/platform-tools)**
 
 ```bash
-adb install -r -f MG4Clima-1.5.4.apk
+adb install -r -f MG4Clima-2.0.0.apk
 ```
 
 Si può installare anche da [MG4 Store](https://github.com/ernestomicco2026-cell/Store).
@@ -172,9 +172,8 @@ MG4 Clima è e resterà **gratuito**. Se ti è utile puoi lasciare un'offerta **
 
 ### Versioni
 
-#### 1.5.4
-- **Sbrinamento rapido:** con il clima spento si accendono sempre anche parabrezza e lunotto.
-- **Controllo funzioni:** niente più segnalazioni di errore sul log giornaliero dopo mezzanotte, senza rete o con l'orologio non ancora aggiornato.
+#### 2.0.0
+- **Tasti del volante e barra in alto:** gestione riscritta. Il funzionamento non cambia.
 
 ---
 
@@ -205,8 +204,8 @@ With MG4 Clima open the right joystick controls only the climate: volume and tra
 | **Left / Right** | fan − / + |
 | **OK** | turns the climate on in AUTO, or off |
 
-Once MG4 Clima is closed, the joystick goes back to the music. It is the same method as MG4 Control: if you also use that
-app, turn its joystick off. On some cars the keys cannot be reserved: in that case MG4 Clima says so in the settings. You
+Once MG4 Clima is closed, the joystick goes back to the music. If you also use MG4 Control,
+turn its joystick off. On some cars the keys cannot be reserved: in that case MG4 Clima says so in the settings. You
 can change this in **Settings → Opening the climate**.
 
 ### Installation
@@ -219,7 +218,7 @@ can change this in **Settings → Opening the climate**.
 **From a computer, with [adb](https://developer.android.com/tools/releases/platform-tools)**
 
 ```bash
-adb install -r -f MG4Clima-1.5.4.apk
+adb install -r -f MG4Clima-2.0.0.apk
 ```
 
 It can also be installed from [MG4 Store](https://github.com/ernestomicco2026-cell/Store).
@@ -262,9 +261,8 @@ even **€2** is a precious help. So are a star on the repository or a bug repor
 
 ### Changelog
 
-#### 1.5.4
-- **Quick defrost:** with the climate off, windscreen and rear window defrost now always switch on too.
-- **Function check:** no more false daily-log errors after midnight, without network or before the clock is updated.
+#### 2.0.0
+- **Steering-wheel keys and top bar:** handling rewritten. Behaviour is unchanged.
 
 ---
 

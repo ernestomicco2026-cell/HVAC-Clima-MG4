@@ -23,6 +23,10 @@
   La Release su GitHub la crea da sola l'azione "Release automatica" (`.github/workflows/release-automatica.yml`)
   quando si pubblica `releases/latest.json`, cioè dopo l'ok di Ernesto: non crearla a mano.
 
+## Codice di altri progetti
+- Mai aprire, copiare o tradurre il codice di MG4 Control (SliDeeN), MG4Dash o MG4 Link (Skittle6938). Se serve una loro
+  funzione, si descrive cosa deve fare e si scrive da zero.
+
 ## File segreti ed esclusi da git
 - `tools/android.jar`, `tools/d8.jar`, `tools/apksig.jar`, `tools/log-token.txt` e ogni token sono esclusi da git
   (vedi `.gitignore`): mai committarli, mai stamparli, mai scriverli in file del repository.

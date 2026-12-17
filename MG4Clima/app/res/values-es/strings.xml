@@ -194,7 +194,7 @@
     <string name="b_try" formatted="false">Probar</string>
     <string name="n_title">Novedades de la %1$s</string>
     <string name="n_sub" formatted="false">Qué cambia en esta versión</string>
-    <string name="n_body" formatted="false">• Con Wi-Fi las actualizaciones se descargan solas; con los datos móviles del coche MG4 Clima pregunta antes (Ajustes › Versión y actualizaciones)\n• Nuevo icono, igual que las otras apps MG4\n• Desinstalar está al final de los ajustes, en rojo, y antes deja todo como estaba</string>
+    <string name="n_body" formatted="false">• Reescrita la gestión de las teclas del volante y de la apertura con Android Auto y CarPlay. El funcionamiento no cambia.</string>
     <string name="s_joy_conflict" formatted="false">Otra app usa el joystick</string>
     <string name="s_joy_conflict_sub">%1$s puede tomar las mismas teclas del volante: desactiva el joystick en la otra app para usarlo con MG4 Clima</string>
     <string name="s_proj" formatted="false">Clima durante Android Auto y CarPlay</string>

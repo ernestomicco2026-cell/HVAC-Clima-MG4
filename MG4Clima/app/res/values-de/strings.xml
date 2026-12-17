@@ -194,7 +194,7 @@
     <string name="b_try" formatted="false">Testen</string>
     <string name="n_title">Neu in %1$s</string>
     <string name="n_sub" formatted="false">Was sich in dieser Version ändert</string>
-    <string name="n_body" formatted="false">• Im WLAN laden Updates selbst; mit den mobilen Daten des Autos fragt MG4 Klima vorher (Einstellungen › Version und Updates)\n• Neues Symbol, passend zu den anderen MG4-Apps\n• Deinstallieren steht ganz unten in den Einstellungen, in Rot, und stellt vorher alles wieder her</string>
+    <string name="n_body" formatted="false">• Steuerung der Lenkradtasten und das Öffnen bei Android Auto und CarPlay neu geschrieben. Die Bedienung bleibt gleich.</string>
     <string name="s_joy_conflict" formatted="false">Eine andere App nutzt den Joystick</string>
     <string name="s_joy_conflict_sub">%1$s kann dieselben Lenkradtasten übernehmen: schalte den Joystick in der anderen App aus, um ihn mit MG4 Klima zu nutzen</string>
     <string name="s_proj" formatted="false">Klima während Android Auto und CarPlay</string>

@@ -120,6 +120,29 @@ final class Verifiche {
         return r;
     }
 
+    // ---- 2.0.0: tasti del volante e apertura dalla barra ------------------------------------------------------------
+
+    /** ✗ solo se una pressione è rimasta senza fine o c'è stato un errore nel nostro codice. */
+    static String tasti() {
+        TastiVolante t = ClimaGuard.TASTI;
+        int prese = t.prese(), senzaFine = t.senzaFine(), errori = t.errori();
+        if (senzaFine > 0 || errori > 0)
+            return KO + " pressioni senza rilascio " + senzaFine + ", errori " + errori + " (prese da MG4 Clima " + prese + ")";
+        if (prese == 0) return NA + " (nessun tasto preso da MG4 Clima in questo avvio)";
+        return OK + " " + prese + " pressioni prese da MG4 Clima, tutte con il rilascio";
+    }
+
+    private static volatile String barra = NA + " (area non ancora controllata)";
+
+    /** ✗ solo se l'area serviva e non c'era, o il contrario. Nel log una riga solo quando l'esito cambia. */
+    static void barra(Context c, boolean serve, boolean presente) {
+        String r = serve == presente ? OK + " area " + (serve ? "presente con Android Auto/CarPlay davanti" : "assente: non serve")
+                : KO + (serve ? " l'area serviva ma non c'è" : " l'area c'è ma non serve");
+        String prima = barra;
+        barra = r;
+        if (!r.equals(prima) && (r.startsWith(KO) || prima.startsWith(KO))) Store.event(c, "verifica.barra: " + r);
+    }
+
     /** Tutte le righe, per la diagnostica e i log. Thread qualsiasi. */
     static String lines(Context c) {
         StringBuilder sb = new StringBuilder();
@@ -139,6 +162,8 @@ final class Verifiche {
         sb.append("verifica.tema = ").append(Tema.check()).append('\n');   // 1.5.1
         sb.append("verifica.rumore = ").append(Verifiche.OK).append(" righe ripetute tenute fuori in questo avvio: sistema riavviato ")
                 .append(Store.deadHidden).append(", errori di rete ").append(Store.netHidden).append('\n');   // 1.5.1
+        sb.append("verifica.tasti = ").append(tasti()).append('\n');   // 2.0.0
+        sb.append("verifica.barra = ").append(barra).append('\n');   // 2.0.0
         sb.append("verifica.disinstalla = ").append(disinstalla).append('\n');   // 1.5.0
         return sb.toString();
     }

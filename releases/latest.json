@@ -1,9 +1,9 @@
 {
   "MG4Clima": {
-    "version": "1.5.4",
-    "apk": "releases/MG4Clima-1.5.4.apk",
-    "size": 580889,
-    "sha256": "025347a67fc6a2b6a919dc2ad40e709b3056dc490f2fae82bc0e36126fced235",
-    "notes": "Sbrinamento rapido: con il clima spento si accendono anche parabrezza e lunotto. Niente più falsi errori sul log giornaliero."
+    "version": "2.0.0",
+    "apk": "releases/MG4Clima-2.0.0.apk",
+    "size": 584985,
+    "sha256": "a1eef324f535897ca69f8338427f9153b2bdcde9a6a0f8e68abf277b4f544896",
+    "notes": "Riscritta la gestione dei tasti del volante e dell'apertura con Android Auto e CarPlay. Il funzionamento non cambia."
   }
 }

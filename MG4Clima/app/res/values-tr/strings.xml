@@ -194,7 +194,7 @@
     <string name="b_try" formatted="false">Dene</string>
     <string name="n_title">%1$s sürümünde yenilikler</string>
     <string name="n_sub" formatted="false">Bu sürümde neler değişiyor</string>
-    <string name="n_body" formatted="false">• Wi-Fi\'de güncellemeler kendiliğinden iner; aracın mobil verisinde MG4 Klima önce sorar (Ayarlar › Sürüm ve güncellemeler)\n• Diğer MG4 uygulamalarıyla aynı yeni simge\n• Kaldır, ayarların en altında ve kırmızı; önce her şeyi eski haline getirir</string>
+    <string name="n_body" formatted="false">• Direksiyon tuşlarının ve Android Auto ile CarPlay sırasında açılmanın yönetimi yeniden yazıldı. Kullanım değişmiyor.</string>
     <string name="s_joy_conflict" formatted="false">Başka bir uygulama joysticki kullanıyor</string>
     <string name="s_joy_conflict_sub">%1$s aynı direksiyon tuşlarını alabilir: MG4 Klima ile kullanmak için diğer uygulamada joysticki kapat</string>
     <string name="s_proj" formatted="false">Android Auto ve CarPlay sırasında klima</string>
