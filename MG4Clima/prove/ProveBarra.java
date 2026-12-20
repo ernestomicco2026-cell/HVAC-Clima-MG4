@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.clima;
 
 /** 2.0.0, parte B: prove in Java semplice di {@link ZonaBarra} (senza Android). */

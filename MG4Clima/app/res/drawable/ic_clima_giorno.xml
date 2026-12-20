@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2.0.1: versione chiara per il tema giorno (meta-data mg4.icona_giorno): fondo E3E8F0, ventola 111318,
+     riga FF7A3D. Generata da tools/make_icon.py (non modificare a mano) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
+    <path android:fillColor="#FFE3E8F0" android:pathData="M20,0h56a20,20 0 0 1 20,20v56a20,20 0 0 1 -20,20h-56a20,20 0 0 1 -20,-20v-56a20,20 0 0 1 20,-20z" />
+    <path android:fillColor="#FF111318" android:pathData="M48,46 C37.12,32.4 38.48,13.36 52.08,12 C64.32,12 61.6,32.4 48,46Z" />
+    <path android:fillColor="#FF111318" android:pathData="M48,46 C64.32,43.28 79.28,55.52 72.48,66.4 C65.68,77.28 52.08,62.32 48,46Z" />
+    <path android:fillColor="#FF111318" android:pathData="M48,46 C39.84,60.96 22.16,67.76 18.08,55.52 C15.36,43.28 34.4,43.28 48,46Z" />
+    <path android:fillColor="#FFE3E8F0" android:pathData="M48,39.5a6.5,6.5 0 1 1 0,13 a6.5,6.5 0 1 1 0,-13 z" />
+    <path android:fillColor="#FFFF7A3D" android:pathData="M20,86h56v4h-56z" />
+</vector>

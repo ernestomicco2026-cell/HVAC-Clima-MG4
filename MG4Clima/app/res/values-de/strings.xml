@@ -160,6 +160,19 @@
     <string name="b_uninstall" formatted="false">Deinstallieren</string>
     <string name="c_uninstall_msg" formatted="false">MG4 Klima deinstallieren? Die Original-Klima-App des Autos bleibt unverändert.</string>
     <string name="a_uninstall_failed">Deinstallation fehlgeschlagen: %1$s</string>
+    <string name="s_license" formatted="false">Lizenz</string>
+    <string name="s_license_sub" formatted="false">Freie Software, GNU GPL-3.0 oder neuer</string>
+    <string name="l_copyright" formatted="false">MG4 Klima © 2026 ernestomicco2026-cell und die Autoren der Beiträge</string>
+    <string name="l_free" formatted="false">Es ist freie Software unter der GNU GPL-3.0 oder neuer: Sie darf unter derselben Lizenz genutzt, untersucht, verändert und weitergegeben werden.</string>
+    <string name="l_warranty" formatted="false">Sie wird ohne jede Gewährleistung bereitgestellt.</string>
+    <string name="l_source">Quellcode: %1$s</string>
+    <string name="l_read" formatted="false">Vollständiger Lizenztext</string>
+    <string name="l_read_sub" formatted="false">GNU General Public License, Version 3 (auf Englisch)</string>
+    <string name="l_third" formatted="false">Teile von Dritten</string>
+    <string name="l_inter" formatted="false">Schrift Inter: SIL Open Font License 1.1 (OFL).</string>
+    <string name="l_dash" formatted="false">Das realistische Armaturenbrett stammt von einem Foto eines MG4.</string>
+    <string name="l_marks" formatted="false">Marken, Logos, Dateien und Materialien von MG und SAIC gehören ihren Eigentümern.</string>
+    <string name="l_missing" formatted="false">Lizenztext in der App nicht gefunden. Er liegt auch im Repository: Datei LICENSE.</string>
     <string name="c_model" formatted="false">Modell</string>
     <string name="c_model_auto">die automatische Erkennung (%1$s)</string>
     <string name="c_model_msg">%1$s verwenden? Nur manuell wählen, wenn das erkannte Modell falsch ist: Mit falschem Modell funktionieren die Befehle nicht. MG4 Klima startet neu.</string>
@@ -194,7 +207,7 @@
     <string name="b_try" formatted="false">Testen</string>
     <string name="n_title">Neu in %1$s</string>
     <string name="n_sub" formatted="false">Was sich in dieser Version ändert</string>
-    <string name="n_body" formatted="false">• Steuerung der Lenkradtasten und das Öffnen bei Android Auto und CarPlay neu geschrieben. Die Bedienung bleibt gleich.</string>
+    <string name="n_body" formatted="false">• Einstellungen: neuer Punkt Lizenz; X und Zahnrad wie in den anderen MG4-Apps; helles Symbol beim Tag-Design.</string>
     <string name="s_joy_conflict" formatted="false">Eine andere App nutzt den Joystick</string>
     <string name="s_joy_conflict_sub">%1$s kann dieselben Lenkradtasten übernehmen: schalte den Joystick in der anderen App aus, um ihn mit MG4 Klima zu nutzen</string>
     <string name="s_proj" formatted="false">Klima während Android Auto und CarPlay</string>

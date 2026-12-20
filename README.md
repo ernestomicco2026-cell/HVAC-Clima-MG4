@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Clima-2.0.0.apk"><img alt="Scarica / Download 2.0.0" src="https://img.shields.io/badge/Scarica%20%2F%20Download-2.0.0-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Clima-2.0.1.apk"><img alt="Scarica / Download 2.0.1" src="https://img.shields.io/badge/Scarica%20%2F%20Download-2.0.1-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -129,7 +129,7 @@ in **Impostazioni → Apertura del clima**.
 **Da computer, con [adb](https://developer.android.com/tools/releases/platform-tools)**
 
 ```bash
-adb install -r -f MG4Clima-2.0.0.apk
+adb install -r -f MG4Clima-2.0.1.apk
 ```
 
 Si può installare anche da [MG4 Store](https://github.com/ernestomicco2026-cell/Store).
@@ -171,6 +171,11 @@ MG4 Clima è e resterà **gratuito**. Se ti è utile puoi lasciare un'offerta **
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 2.0.1
+- **Impostazioni:** voce Licenza con il testo completo della licenza; X dei pannelli piccola e tonda.
+- **Schermata:** ingranaggio uguale alle altre app MG4.
+- **Icona:** versione chiara con il tema giorno.
 
 #### 2.0.0
 - **Tasti del volante e barra in alto:** gestione riscritta. Il funzionamento non cambia.
@@ -218,7 +223,7 @@ can change this in **Settings → Opening the climate**.
 **From a computer, with [adb](https://developer.android.com/tools/releases/platform-tools)**
 
 ```bash
-adb install -r -f MG4Clima-2.0.0.apk
+adb install -r -f MG4Clima-2.0.1.apk
 ```
 
 It can also be installed from [MG4 Store](https://github.com/ernestomicco2026-cell/Store).
@@ -261,6 +266,11 @@ even **€2** is a precious help. So are a star on the repository or a bug repor
 
 ### Changelog
 
+#### 2.0.1
+- **Settings:** License item with the full license text; small round X on panels.
+- **Screen:** gear identical to the other MG4 apps.
+- **Icon:** light version with the day theme.
+
 #### 2.0.0
 - **Steering-wheel keys and top bar:** handling rewritten. Behaviour is unchanged.
 
@@ -276,6 +286,6 @@ even **€2** is a precious help. So are a star on the repository or a bug repor
 
 ## Licenza / License
 
-**IT:** MG4 Clima è software libero: il codice di questo repository è pubblicato con licenza [GNU GPL-3.0](LICENSE). Puoi usarlo, studiarlo, modificarlo e ridistribuirlo, a condizione di mantenere la stessa licenza, i crediti e il codice sorgente pubblico. È fornito senza alcuna garanzia. Copyright © 2026 Ernesto Micco e gli autori dei contributi. Marchi, loghi, file e materiali di terzi (compresi quelli di MG e SAIC) restano dei rispettivi proprietari. Il carattere Inter resta con licenza OFL.
+**IT:** MG4 Clima è software libero: il codice di questo repository è pubblicato con licenza [GNU GPL-3.0 o successive (GPL-3.0-or-later)](LICENSE). Puoi usarlo, studiarlo, modificarlo e ridistribuirlo, a condizione di mantenere la stessa licenza, i crediti e il codice sorgente pubblico. È fornito senza alcuna garanzia. Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi. Marchi, loghi, file e materiali di terzi (compresi quelli di MG e SAIC) restano dei rispettivi proprietari. Il carattere Inter resta con licenza OFL.
 
-**EN:** MG4 Clima is free software: the code in this repository is released under the [GNU GPL-3.0](LICENSE) license. You may use, study, modify and redistribute it, provided you keep the same license, the credits and the source code public. It comes with no warranty. Copyright © 2026 Ernesto Micco and the authors of the contributions. Third-party trademarks, logos, files and materials (including those of MG and SAIC) belong to their owners. The Inter typeface remains under the OFL license.
+**EN:** MG4 Clima is free software: the code in this repository is released under the [GNU GPL-3.0 or later (GPL-3.0-or-later)](LICENSE) license. You may use, study, modify and redistribute it, provided you keep the same license, the credits and the source code public. It comes with no warranty. Copyright © 2026 ernestomicco2026-cell and the authors of the contributions. Third-party trademarks, logos, files and materials (including those of MG and SAIC) belong to their owners. The Inter typeface remains under the OFL license.

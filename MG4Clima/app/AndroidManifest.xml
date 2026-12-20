@@ -42,6 +42,9 @@
         android:directBootAware="true"
         android:theme="@style/Clima">
 
+        <!-- 2.0.1: icona chiara per il tema giorno (launcher, Store, Task Manager); la scura è android:icon -->
+        <meta-data android:name="mg4.icona_giorno" android:resource="@drawable/ic_clima_giorno" />
+
         <!-- velocità dell'auto per il test automatico su SWI69 / SWI132 (facoltativa) -->
         <uses-library android:name="android.car" android:required="false" />
 

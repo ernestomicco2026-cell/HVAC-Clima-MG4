@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.clima;
 
 import android.content.Context;
@@ -462,8 +464,9 @@ public final class ClimaView extends View {
         icon(c, R.drawable.ic_close, xx + 9, 40 + 16, 54, 40, SUB);
         hit("chiudi", xx, 40, 72, 72);
         tile(c, gx, 40, 72, 72, 22, CHIP);
-        icon(c, R.drawable.ic_gear, gx + 9, 40 + 16, 54, 40, SUB);
+        icon(c, R.drawable.ic_gear, gx + 16, 40 + 16, 40, 40, SUB);   // 2.0.1: ingranaggio del launcher, 40×40
         hit("impostazioni", gx, 40, 72, 72);
+        Verifiche.tastiGrandi(W, ctrlRight, xx, gx);   // 2.0.1: regola comune X e ingranaggio
         // sotto la colonna dei comandi: solo la direzione automatica (la versione è nelle impostazioni, 1.2.0)
         // 1.5.1: la colonna arriva fino al fondo del cruscotto, la scritta va nell'angolo del cruscotto accanto alla colonna
         if (on && st.blowerMode == 7) text(c, L.s(R.string.v_dir_auto), ctrlRight ? W - IX - 24 : IX + 24, 506, 17, SUB, ctrlRight ? Paint.Align.RIGHT : Paint.Align.LEFT, regular);

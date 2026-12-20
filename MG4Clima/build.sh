@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 # Compila MG4 Clima (app unica per SWI68, SWI69, SWI132 e SWI133) senza Gradle: aapt2 -> javac -> D8 -> firma (v1+v2).
 # Uso: ./build.sh            (versione da version.properties)
 set -euo pipefail
@@ -96,9 +98,13 @@ mkdir -p "$OUT/res" "$OUT/gen" "$OUT/classes" "$OUT/dex" "$OUT/tools"
 SRC="$APP/java"
 MANIFEST="$APP/AndroidManifest.xml"
 RENAME=()
-# pacchetto di loghi radio integrato (app/assets/loghi)
-ASSETS=()
-if [ -d "$APP/assets" ]; then ASSETS=(-A "$APP/assets"); fi
+# assets: quelli di app/assets più il testo della licenza (2.0.1: file LICENSE della radice, voce Licenza in Strumenti)
+ASSETS_DIR="$OUT/assets"
+rm -rf "$ASSETS_DIR" && mkdir -p "$ASSETS_DIR"
+if [ -d "$APP/assets" ]; then cp -R "$APP/assets/." "$ASSETS_DIR/"; fi
+if [ ! -f "$ROOT/../LICENSE" ]; then echo "ERRORE: manca il file LICENSE nella radice del repository" >&2; exit 1; fi
+cp "$ROOT/../LICENSE" "$ASSETS_DIR/LICENSE"
+ASSETS=(-A "$ASSETS_DIR")
 
 echo "==> risorse (aapt2)"
 "$T/aapt2" compile --dir "$APP/res" -o "$OUT/res/compiled.zip"

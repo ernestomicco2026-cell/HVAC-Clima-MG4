@@ -160,6 +160,19 @@
     <string name="b_uninstall" formatted="false">Desinstalar</string>
     <string name="c_uninstall_msg" formatted="false">¿Desinstalar MG4 Clima? La app de clima original del coche queda como estaba.</string>
     <string name="a_uninstall_failed">Desinstalación fallida: %1$s</string>
+    <string name="s_license" formatted="false">Licencia</string>
+    <string name="s_license_sub" formatted="false">Software libre, GNU GPL-3.0 o posterior</string>
+    <string name="l_copyright" formatted="false">MG4 Clima © 2026 ernestomicco2026-cell y los autores de las contribuciones</string>
+    <string name="l_free" formatted="false">Es software libre con licencia GNU GPL-3.0 o posterior: se puede usar, estudiar, modificar y redistribuir con la misma licencia.</string>
+    <string name="l_warranty" formatted="false">Se proporciona sin ninguna garantía.</string>
+    <string name="l_source">Código fuente: %1$s</string>
+    <string name="l_read" formatted="false">Texto completo de la licencia</string>
+    <string name="l_read_sub" formatted="false">GNU General Public License, versión 3 (en inglés)</string>
+    <string name="l_third" formatted="false">Partes de terceros</string>
+    <string name="l_inter" formatted="false">Tipografía Inter: SIL Open Font License 1.1 (OFL).</string>
+    <string name="l_dash" formatted="false">El salpicadero realista procede de una foto de un MG4.</string>
+    <string name="l_marks" formatted="false">Las marcas, logotipos, archivos y materiales de MG y SAIC pertenecen a sus propietarios.</string>
+    <string name="l_missing" formatted="false">Texto de la licencia no encontrado en la app. También está en el repositorio: archivo LICENSE.</string>
     <string name="c_model" formatted="false">Modelo</string>
     <string name="c_model_auto">la detección automática (%1$s)</string>
     <string name="c_model_msg">¿Usar %1$s? Elige a mano solo si el modelo detectado es incorrecto: con un modelo equivocado los mandos no funcionan. MG4 Clima se reinicia.</string>
@@ -194,7 +207,7 @@
     <string name="b_try" formatted="false">Probar</string>
     <string name="n_title">Novedades de la %1$s</string>
     <string name="n_sub" formatted="false">Qué cambia en esta versión</string>
-    <string name="n_body" formatted="false">• Reescrita la gestión de las teclas del volante y de la apertura con Android Auto y CarPlay. El funcionamiento no cambia.</string>
+    <string name="n_body" formatted="false">• Ajustes: nueva opción Licencia; X y engranaje iguales a las demás apps MG4; icono claro con el tema de día.</string>
     <string name="s_joy_conflict" formatted="false">Otra app usa el joystick</string>
     <string name="s_joy_conflict_sub">%1$s puede tomar las mismas teclas del volante: desactiva el joystick en la otra app para usarlo con MG4 Clima</string>
     <string name="s_proj" formatted="false">Clima durante Android Auto y CarPlay</string>

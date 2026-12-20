@@ -160,6 +160,19 @@
     <string name="b_uninstall" formatted="false">Kaldır</string>
     <string name="c_uninstall_msg" formatted="false">MG4 Klima kaldırılsın mı? Aracın orijinal klima uygulaması olduğu gibi kalır.</string>
     <string name="a_uninstall_failed">Kaldırma başarısız: %1$s</string>
+    <string name="s_license" formatted="false">Lisans</string>
+    <string name="s_license_sub" formatted="false">Özgür yazılım, GNU GPL-3.0 veya sonrası</string>
+    <string name="l_copyright" formatted="false">MG4 Klima © 2026 ernestomicco2026-cell ve katkıların yazarları</string>
+    <string name="l_free" formatted="false">GNU GPL-3.0 veya sonrası lisanslı özgür yazılımdır: aynı lisansla kullanılabilir, incelenebilir, değiştirilebilir ve yeniden dağıtılabilir.</string>
+    <string name="l_warranty" formatted="false">Hiçbir garanti olmadan sunulur.</string>
+    <string name="l_source">Kaynak kodu: %1$s</string>
+    <string name="l_read" formatted="false">Lisansın tam metni</string>
+    <string name="l_read_sub" formatted="false">GNU General Public License, sürüm 3 (İngilizce)</string>
+    <string name="l_third" formatted="false">Üçüncü taraf parçaları</string>
+    <string name="l_inter" formatted="false">Inter yazı tipi: SIL Open Font License 1.1 (OFL).</string>
+    <string name="l_dash" formatted="false">Gerçekçi gösterge paneli bir MG4 fotoğrafından gelir.</string>
+    <string name="l_marks" formatted="false">MG ve SAIC markaları, logoları, dosyaları ve materyalleri sahiplerine aittir.</string>
+    <string name="l_missing" formatted="false">Lisans metni uygulamada bulunamadı. Depoda da var: LICENSE dosyası.</string>
     <string name="c_model" formatted="false">Model</string>
     <string name="c_model_auto">otomatik algılama (%1$s)</string>
     <string name="c_model_msg">%1$s kullanılsın mı? Yalnızca algılanan model yanlışsa elle seç: yanlış modelle komutlar çalışmaz. MG4 Klima yeniden başlar.</string>
@@ -194,7 +207,7 @@
     <string name="b_try" formatted="false">Dene</string>
     <string name="n_title">%1$s sürümünde yenilikler</string>
     <string name="n_sub" formatted="false">Bu sürümde neler değişiyor</string>
-    <string name="n_body" formatted="false">• Direksiyon tuşlarının ve Android Auto ile CarPlay sırasında açılmanın yönetimi yeniden yazıldı. Kullanım değişmiyor.</string>
+    <string name="n_body" formatted="false">• Ayarlar: yeni Lisans öğesi; X ve dişli diğer MG4 uygulamalarıyla aynı; gündüz temasında açık simge.</string>
     <string name="s_joy_conflict" formatted="false">Başka bir uygulama joysticki kullanıyor</string>
     <string name="s_joy_conflict_sub">%1$s aynı direksiyon tuşlarını alabilir: MG4 Klima ile kullanmak için diğer uygulamada joysticki kapat</string>
     <string name="s_proj" formatted="false">Android Auto ve CarPlay sırasında klima</string>

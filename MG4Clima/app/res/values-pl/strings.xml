@@ -160,6 +160,19 @@
     <string name="b_uninstall" formatted="false">Odinstaluj</string>
     <string name="c_uninstall_msg" formatted="false">Odinstalować MG4 Klimatyzacja? Oryginalna aplikacja klimatyzacji w samochodzie zostaje bez zmian.</string>
     <string name="a_uninstall_failed">Odinstalowanie nieudane: %1$s</string>
+    <string name="s_license" formatted="false">Licencja</string>
+    <string name="s_license_sub" formatted="false">Wolne oprogramowanie, GNU GPL-3.0 lub nowsza</string>
+    <string name="l_copyright" formatted="false">MG4 Klimatyzacja © 2026 ernestomicco2026-cell i autorzy wkładów</string>
+    <string name="l_free" formatted="false">To wolne oprogramowanie na licencji GNU GPL-3.0 lub nowszej: można je używać, badać, zmieniać i rozpowszechniać na tej samej licencji.</string>
+    <string name="l_warranty" formatted="false">Jest dostarczana bez żadnej gwarancji.</string>
+    <string name="l_source">Kod źródłowy: %1$s</string>
+    <string name="l_read" formatted="false">Pełny tekst licencji</string>
+    <string name="l_read_sub" formatted="false">GNU General Public License, wersja 3 (po angielsku)</string>
+    <string name="l_third" formatted="false">Elementy stron trzecich</string>
+    <string name="l_inter" formatted="false">Krój pisma Inter: SIL Open Font License 1.1 (OFL).</string>
+    <string name="l_dash" formatted="false">Realistyczna deska rozdzielcza pochodzi ze zdjęcia MG4.</string>
+    <string name="l_marks" formatted="false">Znaki towarowe, logo, pliki i materiały MG i SAIC należą do ich właścicieli.</string>
+    <string name="l_missing" formatted="false">Nie znaleziono tekstu licencji w aplikacji. Jest też w repozytorium: plik LICENSE.</string>
     <string name="c_model" formatted="false">Model</string>
     <string name="c_model_auto">automatyczne wykrywanie (%1$s)</string>
     <string name="c_model_msg">Użyć %1$s? Wybieraj ręcznie tylko, gdy wykryty model jest błędny: przy złym modelu polecenia nie działają. MG4 Klimatyzacja uruchomi się ponownie.</string>
@@ -194,7 +207,7 @@
     <string name="b_try" formatted="false">Sprawdź</string>
     <string name="n_title">Nowości w wersji %1$s</string>
     <string name="n_sub" formatted="false">Co się zmienia w tej wersji</string>
-    <string name="n_body" formatted="false">• Przepisano obsługę przycisków na kierownicy i otwierania podczas Android Auto i CarPlay. Działanie się nie zmienia.</string>
+    <string name="n_body" formatted="false">• Ustawienia: nowa pozycja Licencja; X i koło zębate jak w innych aplikacjach MG4; jasna ikona w motywie dziennym.</string>
     <string name="s_joy_conflict" formatted="false">Inna aplikacja używa joysticka</string>
     <string name="s_joy_conflict_sub">%1$s może przejmować te same klawisze kierownicy: wyłącz joystick w drugiej aplikacji, aby używać go z MG4 Klimatyzacją</string>
     <string name="s_proj" formatted="false">Klimatyzacja podczas Android Auto i CarPlay</string>

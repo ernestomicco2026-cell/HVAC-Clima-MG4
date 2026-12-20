@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.clima;
 
 import android.content.Context;
@@ -86,12 +88,14 @@ final class Sheet {
         tt.addView(tv(title, 34, text, true));
         if (subtitle != null && !subtitle.isEmpty()) tt.addView(tv(subtitle, 17, sub, false), margins(-2, -2, 0, dp(4), 0, 0));
         head.addView(tt, new LinearLayout.LayoutParams(0, -2, 1));
+        // 2.0.1: X piccola tonda come nelle impostazioni del launcher (cerchio 64, disegno da 30, colore del testo)
         ImageView x = new ImageView(c);
-        x.setImageDrawable(tint(R.drawable.ic_close, text));
-        x.setPadding(dp(18), dp(18), dp(18), dp(18));
-        x.setBackground(pressable(chip, dp(22)));
+        x.setImageDrawable(tint(R.drawable.ic_close_piccola, text));
+        x.setPadding(dp(17), dp(17), dp(17), dp(17));
+        x.setBackground(pressable(chip, dp(32)));
         x.setOnClickListener(v -> close());
-        head.addView(x, new LinearLayout.LayoutParams(dp(72), dp(72)));
+        head.addView(x, new LinearLayout.LayoutParams(dp(64), dp(64)));
+        Verifiche.tastoPiccolo(dp(64), dp(17), c.getResources().getDisplayMetrics().density);
         page.addView(head);
         ScrollView sv = new ScrollView(c);
         sv.setVerticalScrollBarEnabled(false);

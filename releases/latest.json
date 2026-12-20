@@ -1,9 +1,9 @@
 {
   "MG4Clima": {
-    "version": "2.0.0",
-    "apk": "releases/MG4Clima-2.0.0.apk",
-    "size": 584985,
-    "sha256": "a1eef324f535897ca69f8338427f9153b2bdcde9a6a0f8e68abf277b4f544896",
-    "notes": "Riscritta la gestione dei tasti del volante e dell'apertura con Android Auto e CarPlay. Il funzionamento non cambia."
+    "version": "2.0.1",
+    "apk": "releases/MG4Clima-2.0.1.apk",
+    "size": 609778,
+    "sha256": "7b8384b541a28171d171979a15c9d6164197d93b9f40eef8b33eec7a4e21b096",
+    "notes": "Impostazioni: nuova voce Licenza; X e ingranaggio uguali alle altre app MG4; icona chiara con il tema giorno."
   }
 }

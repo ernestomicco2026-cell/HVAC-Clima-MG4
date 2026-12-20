@@ -68,4 +68,5 @@ cd MG4Clima && ./build.sh
   Va copiato in `releases/` solo per una nuova versione, e solo con l'ok di Ernesto.
 
 ## Licenza
-- Il codice è con licenza GNU GPL-3.0 (file `LICENSE`, paragrafo nel README): non toglierli. Il codice sorgente resta pubblico.
+- Licenza: GNU GPL-3.0 o successive (file `LICENSE`, paragrafo nel README, voce Licenza in Sistema, riga SPDX in cima
+  ai file di codice): non toglierli. Il codice sorgente resta pubblico.

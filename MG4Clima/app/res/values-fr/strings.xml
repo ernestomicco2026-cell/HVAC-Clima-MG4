@@ -160,6 +160,19 @@
     <string name="b_uninstall" formatted="false">Désinstaller</string>
     <string name="c_uninstall_msg" formatted="false">Désinstaller MG4 Climat ? L\'appli climat d\'origine de la voiture reste telle quelle.</string>
     <string name="a_uninstall_failed">Désinstallation échouée : %1$s</string>
+    <string name="s_license" formatted="false">Licence</string>
+    <string name="s_license_sub" formatted="false">Logiciel libre, GNU GPL-3.0 ou ultérieure</string>
+    <string name="l_copyright" formatted="false">MG4 Climat © 2026 ernestomicco2026-cell et les auteurs des contributions</string>
+    <string name="l_free" formatted="false">C\'est un logiciel libre sous licence GNU GPL-3.0 ou ultérieure : on peut l\'utiliser, l\'étudier, le modifier et le redistribuer sous la même licence.</string>
+    <string name="l_warranty" formatted="false">Elle est fournie sans aucune garantie.</string>
+    <string name="l_source">Code source : %1$s</string>
+    <string name="l_read" formatted="false">Texte complet de la licence</string>
+    <string name="l_read_sub" formatted="false">GNU General Public License, version 3 (en anglais)</string>
+    <string name="l_third" formatted="false">Éléments tiers</string>
+    <string name="l_inter" formatted="false">Police Inter : SIL Open Font License 1.1 (OFL).</string>
+    <string name="l_dash" formatted="false">Le tableau de bord réaliste provient d\'une photo d\'une MG4.</string>
+    <string name="l_marks" formatted="false">Les marques, logos, fichiers et éléments de MG et SAIC appartiennent à leurs propriétaires.</string>
+    <string name="l_missing" formatted="false">Texte de la licence introuvable dans l\'appli. Il est aussi dans le dépôt : fichier LICENSE.</string>
     <string name="c_model" formatted="false">Modèle</string>
     <string name="c_model_auto">la détection automatique (%1$s)</string>
     <string name="c_model_msg">Utiliser %1$s ? Choisis à la main seulement si le modèle détecté est faux : avec un mauvais modèle les commandes ne marchent pas. MG4 Climat redémarre.</string>
@@ -194,7 +207,7 @@
     <string name="b_try" formatted="false">Tester</string>
     <string name="n_title">Nouveautés de la %1$s</string>
     <string name="n_sub" formatted="false">Ce qui change dans cette version</string>
-    <string name="n_body" formatted="false">• Gestion des touches du volant et de l\'ouverture avec Android Auto et CarPlay réécrite. Le fonctionnement ne change pas.</string>
+    <string name="n_body" formatted="false">• Réglages : nouvelle option Licence ; X et engrenage identiques aux autres applis MG4 ; icône claire avec le thème jour.</string>
     <string name="s_joy_conflict" formatted="false">Une autre appli utilise le joystick</string>
     <string name="s_joy_conflict_sub">%1$s peut prendre les mêmes touches du volant : désactive le joystick dans l\'autre appli pour l\'utiliser avec MG4 Climat</string>
     <string name="s_proj" formatted="false">Climat pendant Android Auto et CarPlay</string>

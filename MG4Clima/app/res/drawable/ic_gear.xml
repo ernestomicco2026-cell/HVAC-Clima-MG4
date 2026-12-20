@@ -1,14 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="54dp" android:height="40dp" android:viewportWidth="54" android:viewportHeight="40">
-    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="3.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M21,20 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0"/>
-    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="3.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M15,20 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0"/>
-    <group android:rotation="0" android:pivotX="27" android:pivotY="20"><path android:fillColor="#FFFFFFFF" android:pathData="M26.5,3 h1 a1.5,1.5 0 0,1 1.5,1.5 v4 a1.5,1.5 0 0,1 -1.5,1.5 h-1 a1.5,1.5 0 0,1 -1.5,-1.5 v-4 a1.5,1.5 0 0,1 1.5,-1.5 z"/></group>
-    <group android:rotation="45" android:pivotX="27" android:pivotY="20"><path android:fillColor="#FFFFFFFF" android:pathData="M26.5,3 h1 a1.5,1.5 0 0,1 1.5,1.5 v4 a1.5,1.5 0 0,1 -1.5,1.5 h-1 a1.5,1.5 0 0,1 -1.5,-1.5 v-4 a1.5,1.5 0 0,1 1.5,-1.5 z"/></group>
-    <group android:rotation="90" android:pivotX="27" android:pivotY="20"><path android:fillColor="#FFFFFFFF" android:pathData="M26.5,3 h1 a1.5,1.5 0 0,1 1.5,1.5 v4 a1.5,1.5 0 0,1 -1.5,1.5 h-1 a1.5,1.5 0 0,1 -1.5,-1.5 v-4 a1.5,1.5 0 0,1 1.5,-1.5 z"/></group>
-    <group android:rotation="135" android:pivotX="27" android:pivotY="20"><path android:fillColor="#FFFFFFFF" android:pathData="M26.5,3 h1 a1.5,1.5 0 0,1 1.5,1.5 v4 a1.5,1.5 0 0,1 -1.5,1.5 h-1 a1.5,1.5 0 0,1 -1.5,-1.5 v-4 a1.5,1.5 0 0,1 1.5,-1.5 z"/></group>
-    <group android:rotation="180" android:pivotX="27" android:pivotY="20"><path android:fillColor="#FFFFFFFF" android:pathData="M26.5,3 h1 a1.5,1.5 0 0,1 1.5,1.5 v4 a1.5,1.5 0 0,1 -1.5,1.5 h-1 a1.5,1.5 0 0,1 -1.5,-1.5 v-4 a1.5,1.5 0 0,1 1.5,-1.5 z"/></group>
-    <group android:rotation="225" android:pivotX="27" android:pivotY="20"><path android:fillColor="#FFFFFFFF" android:pathData="M26.5,3 h1 a1.5,1.5 0 0,1 1.5,1.5 v4 a1.5,1.5 0 0,1 -1.5,1.5 h-1 a1.5,1.5 0 0,1 -1.5,-1.5 v-4 a1.5,1.5 0 0,1 1.5,-1.5 z"/></group>
-    <group android:rotation="270" android:pivotX="27" android:pivotY="20"><path android:fillColor="#FFFFFFFF" android:pathData="M26.5,3 h1 a1.5,1.5 0 0,1 1.5,1.5 v4 a1.5,1.5 0 0,1 -1.5,1.5 h-1 a1.5,1.5 0 0,1 -1.5,-1.5 v-4 a1.5,1.5 0 0,1 1.5,-1.5 z"/></group>
-    <group android:rotation="315" android:pivotX="27" android:pivotY="20"><path android:fillColor="#FFFFFFFF" android:pathData="M26.5,3 h1 a1.5,1.5 0 0,1 1.5,1.5 v4 a1.5,1.5 0 0,1 -1.5,1.5 h-1 a1.5,1.5 0 0,1 -1.5,-1.5 v-4 a1.5,1.5 0 0,1 1.5,-1.5 z"/></group>
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M10.14 4.53 L10.31 1.84 L13.69 1.84 L13.86 4.53 L15.97 5.40 L17.99 3.62 L20.38 6.01 L18.60 8.03 L19.47 10.14 L22.16 10.31 L22.16 13.69 L19.47 13.86 L18.60 15.97 L20.38 17.99 L17.99 20.38 L15.97 18.60 L13.86 19.47 L13.69 22.16 L10.31 22.16 L10.14 19.47 L8.03 18.60 L6.01 20.38 L3.62 17.99 L5.40 15.97 L4.53 13.86 L1.84 13.69 L1.84 10.31 L4.53 10.14 L5.40 8.03 L3.62 6.01 L6.01 3.62 L8.03 5.40Z" android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M12 8.6a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 1 0 0-6.8z" android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="1.8"/>
 </vector>

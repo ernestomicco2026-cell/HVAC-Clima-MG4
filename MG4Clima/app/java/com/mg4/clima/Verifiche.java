@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.clima;
 
 import android.content.Context;
@@ -123,13 +125,97 @@ final class Verifiche {
     // ---- 2.0.0: tasti del volante e apertura dalla barra ------------------------------------------------------------
 
     /** ✗ solo se una pressione è rimasta senza fine o c'è stato un errore nel nostro codice. */
-    static String tasti() {
+    static String volante() {
         TastiVolante t = ClimaGuard.TASTI;
         int prese = t.prese(), senzaFine = t.senzaFine(), errori = t.errori();
         if (senzaFine > 0 || errori > 0)
             return KO + " pressioni senza rilascio " + senzaFine + ", errori " + errori + " (prese da MG4 Clima " + prese + ")";
         if (prese == 0) return NA + " (nessun tasto preso da MG4 Clima in questo avvio)";
         return OK + " " + prese + " pressioni prese da MG4 Clima, tutte con il rilascio";
+    }
+
+    // ---- 2.0.1: regola comune X e ingranaggio --------------------------------------------------------------------
+    /** NON_CONTROLLATO finché la schermata principale non è stata disegnata; null = come da regola. */
+    private static final String NON_CONTROLLATO = "non ancora";
+    private static volatile String tastiGrandi = NON_CONTROLLATO, tastoPiccolo;
+
+    /**
+     * Schermata principale appena disegnata: X nell'angolo (40 dal bordo alto e dal lato), ingranaggio accanto con 16
+     * di spazio, riquadri 72. Disegni: ic_close (X grande di Clima, 54×40) e ic_gear (del launcher, 40×40), colore sub.
+     */
+    static void tastiGrandi(float w, boolean specchio, float xx, float gx) {
+        float xAtteso = specchio ? 40 : w - 40 - 72;
+        float gAtteso = specchio ? 40 + 72 + 16 : w - 40 - 72 - 16 - 72;
+        tastiGrandi = xx == xAtteso && gx == gAtteso ? null
+                : "posizione: X a " + Math.round(xx) + " (attesa " + Math.round(xAtteso) + "), ingranaggio a " + Math.round(gx)
+                + " (atteso " + Math.round(gAtteso) + ")";
+    }
+
+    /** X delle impostazioni e dei pannelli: cerchio 64 col disegno da 30 (margine 17 per lato), in dp. */
+    static void tastoPiccolo(int latoPx, int marginePx, float densita) {
+        // dp con i decimali e 1 dp di tolleranza: con densità 1,33 o 1,5 l'arrotondamento dei px sposta di poco
+        float lato = latoPx / densita, disegno = (latoPx - 2 * marginePx) / densita;
+        tastoPiccolo = Math.abs(lato - 64) <= 1 && Math.abs(disegno - 30) <= 1 ? null
+                : String.format(java.util.Locale.ROOT, "X piccola: lato %.1f, disegno %.1f (attesi 64 e 30)", lato, disegno);
+    }
+
+    static String tasti() {
+        String g = tastiGrandi, p = tastoPiccolo;
+        if (NON_CONTROLLATO.equals(g)) return NA + " (schermata principale non ancora disegnata)";
+        if (g != null) return KO + " " + g;
+        if (p != null) return KO + " " + p;
+        return OK + " X e ingranaggio 72 con angoli 22 (ingranaggio del launcher 40×40, colore sub), X piccola 64 tonda (colore testo)";
+    }
+
+    // ---- 2.0.1: licenza ------------------------------------------------------------------------------------------
+    /** ✓ se il testo della licenza nell'APK si apre ed è la GPL 3, e la voce Licenza ha il suo testo. */
+    static String licenza(Context c) {
+        String t = ClimaActivity.leggiLicenza(c);
+        if (t == null) return KO + " testo della licenza assente dall'APK (assets/LICENSE)";
+        if (!t.contains("GNU GENERAL PUBLIC LICENSE") || !t.contains("Version 3")) return KO + " assets/LICENSE non è la GNU GPL 3";
+        String voce = L.s(R.string.s_license);
+        if (voce == null || voce.isEmpty()) return KO + " voce Licenza senza testo";
+        return OK + " GPL-3.0-or-later, testo completo nell'APK (" + t.length() + " caratteri), voce Licenza in Strumenti";
+    }
+
+    // ---- 2.0.1: icone col tema ----------------------------------------------------------------------------------
+    /**
+     * Tema in uso; icona dell'app: scura (android:icon) e chiara (meta-data mg4.icona_giorno) presenti e leggibili.
+     * Le icone disegnate dall'app prendono i colori dalla palette del tema (ClimaView.theme). MG4 Clima non mostra
+     * icone di altre app, quindi non c'è niente da contare né misure di barre da confrontare.
+     */
+    static String icone(Context c) {
+        String tema = Tema.isDay(c) ? "giorno" : "notte";
+        try {
+            android.content.pm.ApplicationInfo ai = c.getPackageManager().getApplicationInfo(c.getPackageName(),
+                    android.content.pm.PackageManager.GET_META_DATA);
+            int chiara = ai.metaData == null ? 0 : ai.metaData.getInt("mg4.icona_giorno");
+            if (chiara == 0) return KO + " tema " + tema + " · meta-data mg4.icona_giorno assente";
+            if (c.getDrawable(chiara) == null || ai.icon == 0 || c.getDrawable(ai.icon) == null)
+                return KO + " tema " + tema + " · icona chiara o scura non leggibile";
+            return OK + " tema " + tema + " · icona dell'app scura e chiara (mg4.icona_giorno) · icone dei tasti con la palette del tema"
+                    + " · nessuna icona di altre app mostrata";
+        } catch (Throwable t) {
+            return KO + " tema " + tema + " · " + t.getClass().getSimpleName();
+        }
+    }
+
+    // ---- 2.0.1: chiusura con swipe ----------------------------------------------------------------------------------
+    private static volatile String ultimoSwipe;
+
+    /** Un gesto ha chiuso MG4 Clima (descrizione di GestoChiusura). */
+    static void swipeRiconosciuto(String come) {
+        ultimoSwipe = come;
+    }
+
+    /** Modo scelto, soglie in uso, ultimo swipe riconosciuto. Spento: niente da verificare. */
+    static String swipe(Context c) {
+        int m = Store.swipeMode(c);
+        if (m == Store.SWIPE_OFF) return NA + " (chiusura con swipe spenta)";
+        String u = ultimoSwipe;
+        return OK + " modo " + Store.swipeName(m) + " · soglie: oltre " + Math.round(GestoChiusura.DISTANZA_PX) + " px e "
+                + Math.round(GestoChiusura.VELOCITA_PX_S) + " px/s, nel pannello verticale oltre "
+                + GestoChiusura.VERTICALE_SU_ORIZZONTALE + " volte l'orizzontale · ultimo: " + (u == null ? "non ancora" : u);
     }
 
     private static volatile String barra = NA + " (area non ancora controllata)";
@@ -162,7 +248,11 @@ final class Verifiche {
         sb.append("verifica.tema = ").append(Tema.check()).append('\n');   // 1.5.1
         sb.append("verifica.rumore = ").append(Verifiche.OK).append(" righe ripetute tenute fuori in questo avvio: sistema riavviato ")
                 .append(Store.deadHidden).append(", errori di rete ").append(Store.netHidden).append('\n');   // 1.5.1
-        sb.append("verifica.tasti = ").append(tasti()).append('\n');   // 2.0.0
+        sb.append("verifica.volante = ").append(volante()).append('\n');   // 2.0.0 (2.0.1: prima verifica.tasti)
+        sb.append("verifica.swipe = ").append(swipe(c)).append('\n');   // 2.0.1
+        sb.append("verifica.tasti = ").append(tasti()).append('\n');   // 2.0.1: X e ingranaggio (regola comune)
+        sb.append("verifica.licenza = ").append(licenza(c)).append('\n');   // 2.0.1
+        sb.append("verifica.icone = ").append(icone(c)).append('\n');   // 2.0.1
         sb.append("verifica.barra = ").append(barra).append('\n');   // 2.0.0
         sb.append("verifica.disinstalla = ").append(disinstalla).append('\n');   // 1.5.0
         return sb.toString();

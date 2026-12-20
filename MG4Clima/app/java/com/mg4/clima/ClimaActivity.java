@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.clima;
 
 import android.app.Activity;
@@ -65,17 +67,6 @@ public final class ClimaActivity extends Activity {
         root.addView(banner, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
                 FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL));
         setContentView(root);
-        swipe = new android.view.GestureDetector(this, new android.view.GestureDetector.SimpleOnGestureListener() {
-            @Override
-            public boolean onDown(android.view.MotionEvent e) {
-                return true;
-            }
-
-            @Override
-            public boolean onFling(android.view.MotionEvent e1, android.view.MotionEvent e2, float vx, float vy) {
-                return onSwipe(e1, e2, vy);
-            }
-        });
         client = new HvacClient(this);
         cmd = new Comandi(this, client, this::toast, this::openOriginal);   // 1.4.5
         joy = new Joystick(this, new Joystick.Listener() {
@@ -285,7 +276,7 @@ public final class ClimaActivity extends Activity {
     /** Strisce sui bordi per lo swipe dal bordo, solo mentre MG4 Clima è in primo piano (1.3.1). */
     private void edges() {
         int m = Store.swipeMode(this);
-        ClimaGuard.edges(this, m == Store.SWIPE_OFF ? 0 : m == Store.SWIPE_UP ? 1 : m == Store.SWIPE_DOWN ? 2 : 3);
+        ClimaGuard.edges(this, GestoChiusura.strisce(m));
         // 1.3.3: se dopo qualche secondo il servizio di accessibilità non si è collegato, lo si dice una volta
         if (m != Store.SWIPE_OFF && !a11yWarned) h.postDelayed(() -> {
             if (a11yWarned || ClimaGuard.connected() || isFinishing()) return;
@@ -663,6 +654,7 @@ public final class ClimaActivity extends Activity {
                         "ok".equals(r) ? L.s(R.string.a_diag_sent) : r)))), true);
         // 1.5.0: Disinstalla in fondo, in una scheda a sé, pulsante ROSSO della palette (Confirm.DANGER del launcher SWI68)
         LinearLayout c6 = s.card();
+        s.row(c6, L.s(R.string.s_license), L.s(R.string.s_license_sub), s.button(L.s(R.string.b_open), v -> licenza()), false);   // 2.0.1
         s.row(c6, L.s(R.string.s_uninstall), L.s(R.string.s_uninstall_sub),
                 s.danger(L.s(R.string.b_uninstall), v -> confirmUninstall()), true);
     }
@@ -1208,6 +1200,49 @@ public final class ClimaActivity extends Activity {
         Store.event(this, "novità della " + BuildInfo.version(this) + " mostrate");
     }
 
+    // ---------------------------------------------------------------------------------- licenza (2.0.1)
+
+    /** Indirizzo del codice sorgente, mostrato solo come testo. */
+    static final String SORGENTE = "github.com/ernestomicco2026-cell/HVAC-Clima-MG4";
+
+    /** Voce Licenza: copyright, software libero, nessuna garanzia, sorgente, testo completo, parti di terzi. Senza internet. */
+    private void licenza() {
+        Sheet s = sheet.open(L.s(R.string.s_license), "MG4 Clima " + BuildInfo.version(this));
+        currentSheet = "licenza";
+        LinearLayout c1 = s.card();
+        s.bullet(c1, L.s(R.string.l_copyright), false);
+        s.bullet(c1, L.s(R.string.l_free), false);
+        s.bullet(c1, L.s(R.string.l_warranty), false);
+        s.bullet(c1, L.f(R.string.l_source, SORGENTE), true);
+        LinearLayout c2 = s.card();
+        s.row(c2, L.s(R.string.l_read), L.s(R.string.l_read_sub), s.button(L.s(R.string.b_open), v -> testoLicenza()), true);
+        s.label(L.s(R.string.l_third));
+        LinearLayout c3 = s.card();
+        s.bullet(c3, L.s(R.string.l_inter), false);
+        s.bullet(c3, L.s(R.string.l_dash), false);
+        s.bullet(c3, L.s(R.string.l_marks), true);
+    }
+
+    /** Testo completo della licenza (in inglese, come l'originale), dal file LICENSE dentro l'APK. */
+    private void testoLicenza() {
+        String t = leggiLicenza(this);
+        Sheet s = sheet.open(L.s(R.string.l_read), "GNU GPL-3.0-or-later");
+        currentSheet = "licenza-testo";
+        s.body(s.card(), t != null ? t : L.s(R.string.l_missing));
+    }
+
+    /** Il file LICENSE degli assets, o null se manca o non si legge. */
+    static String leggiLicenza(android.content.Context c) {
+        try (java.io.InputStream in = c.getAssets().open("LICENSE")) {
+            java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            for (int n; (n = in.read(buf)) > 0; ) b.write(buf, 0, n);
+            return new String(b.toByteArray(), java.nio.charset.StandardCharsets.UTF_8);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     private void diagnostics() {
         Sheet s = sheet.open(L.s(R.string.s_diag), "MG4 Clima " + BuildInfo.version(this));
         currentSheet = DIAG;
@@ -1228,6 +1263,15 @@ public final class ClimaActivity extends Activity {
      */
     @SuppressWarnings("unused")
     private void shadeBlock(boolean on) {
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (velocita != null) {   // 2.0.1
+            velocita.recycle();
+            velocita = null;
+        }
+        super.onDestroy();
     }
 
     @Override
@@ -1269,9 +1313,6 @@ public final class ClimaActivity extends Activity {
         banner.setBackgroundColor((view.PANEL & 0xFFFFFF) | 0xE0000000);
     }
 
-    private android.view.GestureDetector swipe;
-    private boolean swiped;
-    private long lastMissAt;
 
     /** Disinstallazione di MG4 Clima (1.3.0): come nel launcher, ma senza toccare l'accessibilità (Android la toglie col pacchetto). */
     private void confirmUninstall() {
@@ -1328,64 +1369,68 @@ public final class ClimaActivity extends Activity {
         }
     }
 
-    /**
-     * Chiusura con swipe dentro il pannello (1.3.1, come MG4 Swipe): GestureDetector.onFling, almeno 100 px in
-     * verticale e velocità 100, ovunque parta. Osserva il tocco senza consumarlo, così i tasti restano uguali; solo
-     * lo swipe riconosciuto consuma il sollevamento del dito (niente tocco su un tasto). Con le impostazioni aperte no.
-     */
+    // ---- 2.0.1: chiusura con un gesto verticale sulla schermata (regole in GestoChiusura) ------------------------
+    // Il gesto si guarda passare senza prenderlo: i tasti ricevono i tocchi come sempre. Solo quando chiude, il
+    // sollevamento del dito non arriva ai tasti. Con le impostazioni aperte il gesto non conta.
+
+    /** Dove si è appoggiato il dito (coordinate dello schermo). */
+    private float gestoDaX, gestoDaY;
+    private android.view.VelocityTracker velocita;
+    /** Un gesto partito a impostazioni chiuse è in corso (dall'appoggio al sollevamento o all'annullamento). */
+    private boolean gestoInCorso;
+    /** Ultimo tentativo non riconosciuto scritto nel log (elapsedRealtime): al massimo uno ogni 3 s. */
+    private long gestoMancatoAt;
+
     @Override
     public boolean dispatchTouchEvent(android.view.MotionEvent e) {
         if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) armAutoClose();   // 1.4.4
-        int mode = Store.swipeMode(this);
-        if (mode != Store.SWIPE_OFF && swipe != null && (sheet == null || !sheet.showing())) {
-            if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) {
-                swiped = false;
-                downY = e.getRawY();
-                downX = e.getRawX();
-            }
-            swipe.onTouchEvent(e);
-            if (e.getActionMasked() == android.view.MotionEvent.ACTION_UP) {
-                if (swiped) {
-                    close(swipeHow);
-                    return true;
-                }
-                // gesto verticale lungo ma non valido (troppo lento o storto): nel log, al massimo ogni 3 s
-                float dy = e.getRawY() - downY, dx = e.getRawX() - downX;
-                long now = android.os.SystemClock.elapsedRealtime();
-                if (Math.abs(dy) >= 60 && Math.abs(dy) > Math.abs(dx) && now - lastMissAt > 3000) {
-                    lastMissAt = now;
-                    Store.event(this, "chiusura: swipe " + (dy < 0 ? "verso l'alto" : "verso il basso") + " nel pannello ("
-                            + Math.round(Math.abs(dy)) + " px) non riconosciuto (modo " + Store.swipeName(mode) + ")");
-                }
-            }
-        }
+        if (gestoChiude(e)) return true;
         return super.dispatchTouchEvent(e);
     }
 
-    private float downX, downY;
-    private String swipeHow = "";
-
-    private boolean onSwipe(android.view.MotionEvent e1, android.view.MotionEvent e2, float vy) {
-        if (e1 == null) return false;
-        float dy = e2.getRawY() - e1.getRawY(), dx = e2.getRawX() - e1.getRawX();
-        int mode = Store.swipeMode(this);
-        boolean up = dy < 0;
-        boolean dirOk = mode == Store.SWIPE_AUTO || (mode == Store.SWIPE_UP && up) || (mode == Store.SWIPE_DOWN && !up);
-        // 1.3.3: 60 px (prima 100): i tocchi brevi sono 3–13 px, quindi non si confondono
-        boolean ok = Math.abs(dy) > 60 && Math.abs(vy) > 100 && Math.abs(dy) > Math.abs(dx) * 1.5f && dirOk;
-        String g = "swipe " + (up ? "verso l'alto" : "verso il basso") + " nel pannello (" + Math.round(Math.abs(dy))
-                + " px, velocità " + Math.round(Math.abs(vy)) + ")";
-        if (!ok) {
-            // 1.3.3: i tocchi brevi (sotto i 30 px) non sono swipe: non vanno nel log
-            if (Math.abs(dy) >= 30) {
-                lastMissAt = android.os.SystemClock.elapsedRealtime();
-                Store.event(this, "chiusura: " + g + " non riconosciuto (modo " + Store.swipeName(mode) + ")");
-            }
-            return false;
+    /** Segue il gesto; true solo al sollevamento di un gesto che chiude (la schermata a quel punto si chiude). */
+    private boolean gestoChiude(android.view.MotionEvent e) {
+        int modo = Store.swipeMode(this);
+        if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) gestoInCorso = false;
+        if (modo == Store.SWIPE_OFF || (sheet != null && sheet.showing())) return false;
+        switch (e.getActionMasked()) {
+            case android.view.MotionEvent.ACTION_DOWN:
+                gestoInCorso = true;
+                gestoDaX = e.getRawX();
+                gestoDaY = e.getRawY();
+                if (velocita == null) velocita = android.view.VelocityTracker.obtain();
+                velocita.clear();
+                velocita.addMovement(e);
+                return false;
+            case android.view.MotionEvent.ACTION_MOVE:
+                if (gestoInCorso && velocita != null) velocita.addMovement(e);
+                return false;
+            case android.view.MotionEvent.ACTION_CANCEL:
+                gestoInCorso = false;
+                return false;
+            case android.view.MotionEvent.ACTION_UP:
+                if (!gestoInCorso || velocita == null) return false;   // l'appoggio era a impostazioni aperte
+                gestoInCorso = false;
+                velocita.addMovement(e);
+                velocita.computeCurrentVelocity(1000,
+                        android.view.ViewConfiguration.get(this).getScaledMaximumFlingVelocity());
+                float vy = velocita.getYVelocity(e.getPointerId(0));
+                float dx = e.getRawX() - gestoDaX, dy = e.getRawY() - gestoDaY;
+                String come = GestoChiusura.descrizione(GestoChiusura.PANNELLO, dy, vy);
+                if (GestoChiusura.chiude(GestoChiusura.PANNELLO, modo, dx, dy, vy)) {
+                    Verifiche.swipeRiconosciuto(come);
+                    close(come);
+                    return true;
+                }
+                long ora = android.os.SystemClock.elapsedRealtime();
+                if (GestoChiusura.daScrivere(dx, dy) && ora - gestoMancatoAt > 3000) {
+                    gestoMancatoAt = ora;
+                    Store.event(this, "chiusura: " + come + " non riconosciuto (modo " + Store.swipeName(modo) + ")");
+                }
+                return false;
+            default:
+                return false;
         }
-        swiped = true;
-        swipeHow = g;
-        return true;
     }
 
     /** Chiudendo si torna all'app di prima (1.4.7: mai l'intent HOME). */
@@ -1398,7 +1443,7 @@ public final class ClimaActivity extends Activity {
         }
         boolean edge = android.os.SystemClock.elapsedRealtime() - ClimaGuard.edgeBackAt < 1500;
         ClimaGuard.edgeBackAt = 0;
-        close(edge ? "swipe dal bordo" : "tasto indietro");
+        close(edge ? ClimaGuard.edgeHow : "tasto indietro");
     }
 
     /** 1.3.1: ogni chiusura va nel log con il modo in cui è avvenuta. */

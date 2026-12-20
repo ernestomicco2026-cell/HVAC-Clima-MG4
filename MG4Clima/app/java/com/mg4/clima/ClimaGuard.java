@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.clima;
 
 import android.accessibilityservice.AccessibilityService;
@@ -795,15 +797,17 @@ public final class ClimaGuard extends AccessibilityService {
         }
     }
 
-    // ---- 1.3.1: swipe dal bordo per chiudere MG4 Clima (come MG4 Swipe) -----------------------------------------
-    // In alto e in basso ci sono le barre del sistema: uno swipe che parte da lì non arriva mai a MG4 Clima. Finché
-    // MG4 Clima è in primo piano il servizio mette due strisce invisibili sottili sui bordi (finestre di
-    // accessibilità: nessun permesso di sovrapposizione), riconosce il gesto (almeno 100 px e velocità 100, come
-    // MG4 Swipe) e manda "indietro" con performGlobalAction. Appena MG4 Clima esce le strisce si tolgono.
+    // ---- chiusura con un gesto che parte dai bordi dello schermo (2.0.1) ---------------------------------------
+    // Sopra e sotto la schermata ci sono le barre del sistema, che si prendono i gesti nati lì. Mentre MG4 Clima è
+    // davanti il servizio mette sui bordi scelti una striscia invisibile alta pochi px (finestra di accessibilità,
+    // nessun permesso in più). La striscia segue il dito fino al sollevamento e chiede a GestoChiusura se il gesto
+    // chiude; se sì manda "indietro". Quando MG4 Clima esce le strisce si tolgono.
 
     private static volatile ClimaGuard instance;
     /** Ultimo "indietro" mandato da una striscia (per distinguere nel log lo swipe dal bordo dal tasto indietro). */
     static volatile long edgeBackAt;
+    /** 2.0.1: il gesto di quell'"indietro", per la riga «chiusura: … → chiusa». */
+    static volatile String edgeHow = "swipe dal bordo";
     private static boolean edgeWarned;
     /** Strisce volute dalla schermata (0 = nessuna): si mettono anche se il servizio si collega dopo (1.3.3). */
     private static volatile int wantedEdges;
@@ -817,8 +821,8 @@ public final class ClimaGuard extends AccessibilityService {
     static ClimaGuard instance() {
         return instance;
     }
-    // 1.3.3: distanza minima 60 px (prima 100): i tocchi brevi restano sotto i 15 px
-    private static final int EDGE_PX = 12, SWIPE_MIN = 60, SWIPE_VEL = 100;
+    /** Altezza delle strisce sui bordi, in px. */
+    private static final int STRISCIA_PX = 12;
     private android.view.View edgeTop, edgeBottom;
 
     /** Accende (mode 1 = bordo basso, 2 = bordo alto, 3 = entrambi) o spegne (0) le strisce. Dal thread principale. */
@@ -835,8 +839,8 @@ public final class ClimaGuard extends AccessibilityService {
         g.edgesOff();
         if (mode == 0) return;
         try {
-            if (mode == 1 || mode == 3) g.edgeBottom = g.edge(false);
-            if (mode == 2 || mode == 3) g.edgeTop = g.edge(true);
+            if ((mode & GestoChiusura.STRISCIA_BASSO) != 0) g.edgeBottom = g.edge(false);
+            if ((mode & GestoChiusura.STRISCIA_ALTO) != 0) g.edgeTop = g.edge(true);
         } catch (Throwable t) {
             Store.event(c, "chiusura dal bordo: strisce non aggiunte " + t);
             g.edgesOff();
@@ -846,7 +850,7 @@ public final class ClimaGuard extends AccessibilityService {
     private android.view.View edge(final boolean top) {
         android.view.WindowManager wm = (android.view.WindowManager) getSystemService(WINDOW_SERVICE);
         android.view.WindowManager.LayoutParams lp = new android.view.WindowManager.LayoutParams(
-                android.view.WindowManager.LayoutParams.MATCH_PARENT, EDGE_PX,
+                android.view.WindowManager.LayoutParams.MATCH_PARENT, STRISCIA_PX,
                 android.view.WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
                 android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
                         | android.view.WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
@@ -854,43 +858,76 @@ public final class ClimaGuard extends AccessibilityService {
                 android.graphics.PixelFormat.TRANSLUCENT);
         lp.gravity = (top ? android.view.Gravity.TOP : android.view.Gravity.BOTTOM) | android.view.Gravity.LEFT;
         lp.setTitle("MG4 Clima bordo " + (top ? "alto" : "basso"));
-        android.view.View v = new android.view.View(this);
-        final android.view.GestureDetector gd = new android.view.GestureDetector(this,
-                new android.view.GestureDetector.SimpleOnGestureListener() {
-                    @Override
-                    public boolean onDown(android.view.MotionEvent e) {
-                        return true;
-                    }
-
-                    @Override
-                    public boolean onFling(android.view.MotionEvent e1, android.view.MotionEvent e2, float vx, float vy) {
-                        if (e1 == null) return false;
-                        float dy = e2.getRawY() - e1.getRawY();
-                        boolean ok = (top ? dy > SWIPE_MIN : dy < -SWIPE_MIN) && Math.abs(vy) > SWIPE_VEL;
-                        String g = "swipe dal bordo " + (top ? "alto" : "basso") + " (" + Math.round(Math.abs(dy)) + " px, velocità "
-                                + Math.round(Math.abs(vy)) + ")";
-                        if (!ok) {
-                            Store.event(ClimaGuard.this, "chiusura: " + g + " non riconosciuto");
-                            return false;
-                        }
-                        edgeBackAt = SystemClock.elapsedRealtime();
-                        boolean done = performGlobalAction(GLOBAL_ACTION_BACK);
-                        Store.event(ClimaGuard.this, "chiusura: " + g + " → indietro " + (done ? "mandato" : "non riuscito"));
-                        if (!done) {
-                            // 1.4.7: niente intent HOME: si chiude la schermata come con il tasto indietro
-                            boolean closed = ClimaActivity.closeFront(g);
-                            if (!closed) edgeBackAt = 0;
-                            Store.event(ClimaGuard.this, "chiusura: " + g + " → " + (closed ? "chiusa direttamente" : "schermata non davanti"));
-                        }
-                        return true;
-                    }
-                });
-        v.setOnTouchListener((view, ev) -> {
-            gd.onTouchEvent(ev);
-            return true;
-        });
+        android.view.View v = new Striscia(this, top ? GestoChiusura.BORDO_ALTO : GestoChiusura.BORDO_BASSO);
         wm.addView(v, lp);
         return v;
+    }
+
+    /** Striscia invisibile su un bordo: segue il dito e al sollevamento decide con GestoChiusura. */
+    private static final class Striscia extends android.view.View {
+        private final ClimaGuard g;
+        private final int bordo;
+        private float daY;
+        private android.view.VelocityTracker velocita;
+
+        Striscia(ClimaGuard g, int bordo) {
+            super(g);
+            this.g = g;
+            this.bordo = bordo;
+        }
+
+        @Override
+        public boolean onTouchEvent(android.view.MotionEvent e) {
+            switch (e.getActionMasked()) {
+                case android.view.MotionEvent.ACTION_DOWN:
+                    daY = e.getRawY();
+                    if (velocita == null) velocita = android.view.VelocityTracker.obtain();
+                    velocita.clear();
+                    velocita.addMovement(e);
+                    break;
+                case android.view.MotionEvent.ACTION_MOVE:
+                    if (velocita != null) velocita.addMovement(e);
+                    break;
+                case android.view.MotionEvent.ACTION_UP:
+                    if (velocita == null) break;
+                    velocita.addMovement(e);
+                    velocita.computeCurrentVelocity(1000,
+                            android.view.ViewConfiguration.get(getContext()).getScaledMaximumFlingVelocity());
+                    g.gestoSulBordo(bordo, e.getRawY() - daY, velocita.getYVelocity(e.getPointerId(0)));
+                    break;
+                default:
+                    break;
+            }
+            return true;   // la striscia tiene per sé i tocchi nati sul bordo, come prima
+        }
+
+        @Override
+        protected void onDetachedFromWindow() {
+            if (velocita != null) {
+                velocita.recycle();
+                velocita = null;
+            }
+            super.onDetachedFromWindow();
+        }
+    }
+
+    /** Fine di un gesto nato su una striscia: se chiude manda "indietro" (o chiude la schermata direttamente). */
+    private void gestoSulBordo(int bordo, float dy, float vy) {
+        String come = GestoChiusura.descrizione(bordo, dy, vy);
+        if (!GestoChiusura.chiude(bordo, Store.swipeMode(this), 0, dy, vy)) {
+            if (GestoChiusura.daScrivere(0, dy)) Store.event(this, "chiusura: " + come + " non riconosciuto");
+            return;
+        }
+        Verifiche.swipeRiconosciuto(come);
+        edgeHow = come;
+        edgeBackAt = SystemClock.elapsedRealtime();
+        boolean mandato = performGlobalAction(GLOBAL_ACTION_BACK);
+        Store.event(this, "chiusura: " + come + " → indietro " + (mandato ? "mandato" : "non riuscito"));
+        if (mandato) return;
+        // 1.4.7: niente intent HOME: si chiude la schermata come con il tasto indietro
+        boolean chiusa = ClimaActivity.closeFront(come);
+        if (!chiusa) edgeBackAt = 0;
+        Store.event(this, "chiusura: " + come + " → " + (chiusa ? "chiusa direttamente" : "schermata non davanti"));
     }
 
     private void edgesOff() {
@@ -906,7 +943,9 @@ public final class ClimaGuard extends AccessibilityService {
     }
 
 
-    // ---- tasti del volante con la schermata aperta: DA RISCRIVERE nella 2.0.0 (parte A del prompt) ----------------
+    // ---- tasti del volante: chi li riceve (KeyListener), filtro acceso/spento secondo «Comandi dal joystick»,
+    // righe di diagnostica (tasti visti, altre app che filtrano i tasti). La decisione su ogni tasto è più sotto, in
+    // onKeyEvent, che passa da TastiVolante. ----------------------------------------------------------------------
 
     /** Chi riceve i tasti mentre la schermata è aperta. true = il tasto è di MG4 Clima. */
     interface KeyListener {
@@ -1055,7 +1094,7 @@ public final class ClimaGuard extends AccessibilityService {
     // Qui si decide soltanto: la risposta al sistema parte subito. Le righe di diagnostica (seen, tasto non associato,
     // errori) si scrivono subito dopo, dal thread principale. Qualsiasi errore nostro → il tasto va al sistema.
 
-    /** Pressioni dei tasti del volante (anche per la verifica.tasti). */
+    /** Pressioni dei tasti del volante (anche per la verifica.volante). */
     static final TastiVolante TASTI = new TastiVolante();
 
     @Override

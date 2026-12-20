@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 """Immagine di testa del README di MG4 Clima: docs/hero.png (1920x720). Stessa copertina dei launcher (SWI132).
 
 Uso:  python3 tools/make_hero.py [SCHERMATA_NOTTE SCHERMATA_GIORNO [uscita]]

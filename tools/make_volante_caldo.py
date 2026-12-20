@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 """1.5.1: volante riscaldato = l'immagine del volante normale colorata di arancio tenue (FF7A3D al 45%) con un alone
 leggero, al posto del grande alone arancione delle versioni prima. Uso: python3 tools/make_volante_caldo.py (serve Pillow
 e numpy). Riscrive MG4Clima/app/assets/cruscotto/*_volante_caldo.webp dai rispettivi *_volante.webp."""
