@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
-"""2.0.1: ogni file di codice del progetto ha in cima la riga SPDX della licenza.
+"""2.0.1: ogni file di codice del progetto ha in cima la riga SPDX della licenza, e nel codice, nei testi dell'app e nel
+README non compare il nome e cognome della persona (regola: al massimo l'account GitHub «ernestomicco2026-cell»).
 
 Uso: python3 MG4Clima/prove/controlla-spdx.py   (dalla radice del repository o da qualsiasi cartella)
-Finisce con «tutto a posto» e codice 0, altrimenti elenca i file senza la riga e finisce con codice 1.
+Finisce con «tutto a posto» e codice 0, altrimenti elenca i file sbagliati e finisce con codice 1.
 """
 import os
 import sys
@@ -30,6 +31,31 @@ def file_di_codice():
                 yield p
 
 
+# Nome e cognome che non devono comparire (in tutte e due le posizioni, maiuscole o minuscole). CLAUDE.md è escluso:
+# lì Ernesto è nominato come persona che decide. Il testo originale della GPL (LICENSE) non lo contiene.
+NOMI_VIETATI = ("ernesto" + " micco", "micco" + " ernesto")   # scritti in due pezzi: la prova non trova sé stessa
+TESTI = (".java", ".kt", ".py", ".sh", ".xml", ".md", ".json", ".txt", ".properties")
+SENZA_CONTROLLO_NOME = {"CLAUDE.md", "LICENSE"}
+
+
+def file_di_testo():
+    for cartella, sotto, nomi in os.walk(RADICE):
+        sotto[:] = [s for s in sotto if s not in CARTELLE_ESCLUSE and s != "tools"]
+        for n in nomi:
+            p = os.path.relpath(os.path.join(cartella, n), RADICE)
+            if n.endswith(TESTI) and p not in SENZA_CONTROLLO_NOME:
+                yield p
+
+
+def con_il_nome(p):
+    try:
+        with open(os.path.join(RADICE, p), encoding="utf-8") as f:
+            t = f.read().lower()
+    except (UnicodeDecodeError, OSError):
+        return False
+    return any(n in t for n in NOMI_VIETATI)
+
+
 def ha_la_riga(p):
     with open(os.path.join(RADICE, p), encoding="utf-8") as f:
         inizio = [f.readline() for _ in range(3)]
@@ -41,10 +67,14 @@ def main():
     mancano = [p for p in tutti if not ha_la_riga(p)]
     for p in mancano:
         print("senza la riga SPDX:", p)
-    if mancano:
-        print(f"{len(mancano)} file su {len(tutti)} senza la riga SPDX")
+    testi = sorted(file_di_testo())
+    nomi = [p for p in testi if con_il_nome(p)]
+    for p in nomi:
+        print("contiene nome e cognome:", p)
+    if mancano or nomi:
+        print(f"{len(mancano)} file senza la riga SPDX, {len(nomi)} file col nome")
         return 1
-    print(f"tutto a posto ({len(tutti)} file di codice con la riga SPDX)")
+    print(f"tutto a posto ({len(tutti)} file di codice con la riga SPDX, nessun nome in {len(testi)} file di testo)")
     return 0
 
 
