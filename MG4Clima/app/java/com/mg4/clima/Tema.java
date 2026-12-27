@@ -20,6 +20,12 @@ import java.util.TimeZone;
 /**
  * Tema giorno/notte uguale a quello del launcher. Fonti, in ordine:
  * <ol>
+ *   <li>2.0.2: con MG4 Launcher installato (qualsiasi versione) il tema è SEMPRE quello che il launcher ha scritto nel
+ *       sistema, anche se in Clima era scelto Chiaro o Scuro (la scelta torna valida se il launcher non c'è più):
+ *       SWI69/SWI132 SKIN_THEME_CONFIG (se c'è, altrimenti UiModeManager), SWI68/SWI133 UiModeManager. Si legge ogni
+ *       2 s e alla notifica del sistema, anche con la schermata chiusa o in secondo piano (servizio sempre attivo).
+ *       Fino alla 2.0.1 serviva una versione minima del launcher: dove non la riconosceva, Clima usava l'orario
+ *       (alba/tramonto) e andava per conto suo (nei log «SKIN_THEME_CONFIG non affidabile»);</li>
  *   <li>1.4.4: il tema scritto nel sistema dal launcher MG4 (come faceva il launcher SAIC):
  *       SWI68/SWI133 {@code UiModeManager.getNightMode()} (non Configuration.uiMode, che sulla SWI133 resta su "notte");
  *       SWI69/SWI132 Settings.System {@code SKIN_THEME_CONFIG} (0 = scuro, 1 = chiaro), con il broadcast
@@ -33,6 +39,8 @@ import java.util.TimeZone;
 final class Tema {
     static final String SKIN_KEY = "SKIN_THEME_CONFIG", SKIN_ACTION = "com.saicmotor.changeSkin";
     private static final long CONFIRM_MS = 60_000, TICK_MS = 20_000;
+    /** 2.0.2: controllo veloce del tema del launcher e tolleranza della verifica. */
+    static final long LAUNCHER_TICK_MS = 2_000, DIVERSO_MAX_MS = 5_000;
     private static final long RELIABLE_WINDOW_MS = 72L * 60 * 60 * 1000, UI_STUCK_ON_MS = 12L * 60 * 60 * 1000;
     private static final double ITALY_LAT = 42.5, ITALY_LON = 12.5;
     private static final String K_SYS_NIGHT_AT = "temaNotteSistemaAlle", K_LAT = "temaUltimaLat", K_LON = "temaUltimaLon",
@@ -52,6 +60,29 @@ final class Tema {
     static volatile Runnable panelListener;
 
     private Tema() {
+    }
+
+    /**
+     * 2.0.2: le righe di log del tema si scrivono su un thread a parte, fuori dal lock di Tema: Store.event prende il lock
+     * di Store, e Store.text (che lo tiene) chiama Tema.stateText. Con le due cose sullo stesso thread si poteva bloccare
+     * tutto (anche il thread principale, che legge isDay). L'ordine delle righe resta quello di scrittura.
+     */
+    private static volatile Handler logTh;
+
+    private static void ev(Context c, String riga) {
+        final Context app = c.getApplicationContext() != null ? c.getApplicationContext() : c;
+        Handler h = logTh;
+        if (h == null) {
+            synchronized (Tema.class) {
+                if (logTh == null) {
+                    HandlerThread t = new HandlerThread("mg4-clima-tema-log");
+                    t.start();
+                    logTh = new Handler(t.getLooper());
+                }
+                h = logTh;
+            }
+        }
+        h.post(() -> Store.event(app, riga));
     }
 
     private static SharedPreferences sp(Context c) {
@@ -78,6 +109,13 @@ final class Tema {
                 work.postDelayed(this, TICK_MS);
             }
         });
+        work.postDelayed(new Runnable() {   // 2.0.2: tema del launcher ogni 2 s
+            @Override
+            public void run() {
+                controlloVeloce(ctx);
+                work.postDelayed(this, LAUNCHER_TICK_MS);
+            }
+        }, LAUNCHER_TICK_MS);
         try {   // SWI69/SWI132: il launcher scrive SKIN_THEME_CONFIG e manda com.saicmotor.changeSkin
             ctx.getContentResolver().registerContentObserver(Settings.System.getUriFor(SKIN_KEY), false,
                     new ContentObserver(work) {
@@ -116,10 +154,16 @@ final class Tema {
     private static int errorsUnlocked;
     private static String lockedTxt = "", rereadAt = "", lastError = "";
 
+    /** 2.0.2: dopo lo sblocco non si torna indietro: si ricorda e non si chiede più al sistema ogni 2 s. */
+    private static volatile boolean sbloccato;
+
     private static boolean unlocked(Context c) {
+        if (sbloccato) return true;
         try {
             android.os.UserManager um = (android.os.UserManager) c.getSystemService(Context.USER_SERVICE);
-            return um == null || um.isUserUnlocked();
+            boolean u = um == null || um.isUserUnlocked();
+            if (u) sbloccato = true;
+            return u;
         } catch (Throwable e) {
             return true;   // ripiego: come nella 1.5.0
         }
@@ -148,9 +192,15 @@ final class Tema {
     static synchronized void evaluate(Context c, boolean immediate) {
         boolean target;
         boolean fromLauncher;
-        if (Store.themeMode(c) == Store.THEME_AUTO && !unlocked(c)) {
+        boolean conLauncher = launcherPresente(c);
+        if ((conLauncher || Store.themeMode(c) == Store.THEME_AUTO) && !unlocked(c)) {
             // 1.5.1: prima dello sblocco si usa il tema salvato; dopo lo sblocco si rilegge (controllo ogni 20 s)
-            boolean day = savedOrSystem(c, "prima dello sblocco");
+            int lnPrima = conLauncher ? launcherNight(c) : -1;   // 2.0.2: il tema del launcher si legge anche prima dello sblocco
+            boolean day;
+            if (lnPrima >= 0) {
+                day = lnPrima == 0;
+                source = "launcher MG4 " + launcherVersione + " (" + sysName + ", prima dello sblocco)";
+            } else day = savedOrSystem(c, "prima dello sblocco");
             lockedTxt = (day ? "giorno" : "notte") + " da " + source;
             lockedTheme = true;
             if (applied == null || applied != day) applyNow(c, day, "prima dello sblocco");
@@ -162,7 +212,14 @@ final class Tema {
         }
         try {
             int mode = Store.themeMode(c);
-            if (mode != Store.THEME_AUTO) {   // 1.4.6: scelta a mano nelle impostazioni di MG4 Clima
+            int ln = conLauncher ? launcherNight(c) : -1;
+            if (ln >= 0) {   // 2.0.2: il launcher decide, Clima segue
+                target = ln == 0;
+                source = "launcher MG4 " + launcherVersione + " (" + sysName + " " + (target ? "giorno" : "notte") + ")";
+                detail = "seguito sempre";
+                fromLauncher = true;
+                if (notaLauncher(ln)) appenaCambiato = true;
+            } else if (mode != Store.THEME_AUTO) {   // 1.4.6: scelta a mano nelle impostazioni di MG4 Clima
                 target = mode == Store.THEME_LIGHT;
                 source = "scelta nelle impostazioni (" + (target ? "Chiaro" : "Scuro") + ")";
                 detail = "";
@@ -182,7 +239,7 @@ final class Tema {
         if (lockedTheme) {
             lockedTheme = false;
             if (applied == null || applied != target) applyNow(c, target, "riletto dopo lo sblocco");
-            else Store.event(c, "tema = fonte " + source + " · riletto dopo lo sblocco, resta " + (target ? "giorno" : "notte"));
+            else ev(c, "tema = fonte " + source + " · riletto dopo lo sblocco, resta " + (target ? "giorno" : "notte"));
             return;
         }
         if (applied == null) {
@@ -210,7 +267,16 @@ final class Tema {
         boolean changed = applied != null && applied != day;
         applied = day;
         lastChange = new SimpleDateFormat("dd/MM HH:mm:ss", Locale.US).format(new Date()) + " (" + how + ")";
-        Store.event(c, "tema = fonte " + source + " · applicato " + (day ? "giorno" : "notte") + " (" + how + ")");
+        ev(c, "tema = fonte " + source + " · applicato " + (day ? "giorno" : "notte") + " (" + how + ")");
+        if (changed) {   // 2.0.2: una riga sola, solo quando cambia
+            String dopo;
+            if (appenaCambiato && source.startsWith("launcher MG4"))
+                dopo = ritardoMaxMs > 10_000 ? " · visto dopo una pausa (auto ferma o controllo sospeso)"
+                        : " · visto entro " + String.format(Locale.US, "%.1f", ritardoMaxMs / 1000.0) + " s dal cambio del launcher";
+            else dopo = " · " + how;
+            appenaCambiato = false;
+            ev(c, "tema.cambio: fonte " + source + " · tema nuovo " + (day ? "giorno" : "notte") + dopo);
+        }
         if (!how.equals("prima dello sblocco") && !how.equals("riserva")) Store.setSavedTheme(c, day);   // 1.5.1
         if (changed) {
             Runnable l = listener, pl = panelListener;
@@ -271,6 +337,108 @@ final class Tema {
         } catch (Throwable e) {
             return null;
         }
+    }
+
+    // ---- 2.0.2: tema del launcher -----------------------------------------------------------------------------------
+
+    /** Solo per i test: launcher presente simulato (null = si guarda davvero). */
+    static volatile Boolean testLauncher;
+    private static volatile String launcherVersione = "";
+    private static volatile boolean launcherCache;
+    private static volatile long launcherLettoAlle = -1;
+    /** Ultimo valore del launcher visto (-1 = mai), quando lo si è visto uguale l'ultima volta, quando è cambiato. */
+    private static int launcherUltimo = -1;
+    private static long launcherUgualeAlle, ritardoMaxMs;
+    /** Il cambio del launcher è stato visto adesso (si scrive il ritardo nella riga tema.cambio). */
+    private static boolean appenaCambiato;
+    /** Da quando il tema del launcher e quello di Clima sono diversi (-1 = uguali). */
+    private static long diversoDa = -1;
+
+    /** MG4 Launcher installato (qualsiasi versione); riletto al massimo ogni 60 s. */
+    static boolean launcherPresente(Context c) {
+        if (testLauncher != null) {
+            launcherVersione = "test";
+            return testLauncher;
+        }
+        long now = SystemClock.elapsedRealtime();
+        if (launcherLettoAlle >= 0 && now - launcherLettoAlle < 60_000) return launcherCache;
+        boolean p;
+        try {
+            int flags = 0x00040000 | 0x00080000;   // MATCH_DIRECT_BOOT_AWARE | UNAWARE: si vede anche prima dello sblocco
+            String v = c.getPackageManager().getPackageInfo("com.mg4.launcher", flags).versionName;
+            launcherVersione = v == null ? "?" : v;
+            p = true;
+        } catch (Throwable e) {
+            launcherVersione = "";
+            p = false;
+        }
+        launcherCache = p;
+        launcherLettoAlle = now;
+        return p;
+    }
+
+    /** Tema scritto dal launcher: 1 = notte, 0 = giorno, -1 = non leggibile. */
+    static int launcherNight(Context c) {
+        int v = systemNight(c);   // SWI69/SWI132: SKIN_THEME_CONFIG · SWI68/SWI133: UiModeManager · test
+        if (v >= 0 || testNight != -2 || Model.saic(c)) return v;
+        sysName = "UiModeManager";   // SWI69 senza SKIN_THEME_CONFIG: il launcher scrive solo UiModeManager
+        try {
+            android.app.UiModeManager um = (android.app.UiModeManager) c.getSystemService(Context.UI_MODE_SERVICE);
+            int m = um.getNightMode();
+            return m == android.app.UiModeManager.MODE_NIGHT_YES ? 1 : m == android.app.UiModeManager.MODE_NIGHT_NO ? 0 : -1;
+        } catch (Throwable e) {
+            return -1;
+        }
+    }
+
+    /**
+     * Segna ogni lettura del launcher (ogni 2 s e a ogni valutazione). Ritorna true se il valore è cambiato rispetto
+     * alla lettura precedente: il cambio vero è avvenuto tra le due letture (ritardoMaxMs = tempo trascorso).
+     */
+    private static boolean notaLauncher(int v) {
+        long now = SystemClock.elapsedRealtime();
+        boolean cambiato = launcherUltimo >= 0 && v != launcherUltimo;
+        if (cambiato) ritardoMaxMs = now - launcherUgualeAlle;
+        launcherUltimo = v;
+        launcherUgualeAlle = now;
+        return cambiato;
+    }
+
+    /** Ogni 2 s dal servizio: se il launcher ha cambiato tema si applica subito; tiene il conto della differenza. */
+    static synchronized void controlloVeloce(Context c) {
+        try {
+            if (!launcherPresente(c) || !unlocked(c)) {
+                diversoDa = -1;
+                return;
+            }
+            int ln = launcherNight(c);
+            if (ln < 0) {
+                diversoDa = -1;
+                return;
+            }
+            if (notaLauncher(ln)) appenaCambiato = true;
+            if (applied == null || applied != (ln == 0)) evaluate(c, true);
+            long now = SystemClock.elapsedRealtime();
+            boolean diverso = applied != null && applied != (ln == 0);
+            if (!diverso) diversoDa = -1;
+            else if (diversoDa < 0) diversoDa = now;
+        } catch (Throwable ignored) {
+            // il controllo lento delle 20 s resta
+        }
+    }
+
+    /** Parte della verifica.tema: tema del launcher e tema di Clima uguali (✗ se diversi da più di 5 s). */
+    static synchronized String confrontoLauncher(Context c) {
+        if (!launcherPresente(c)) return Verifiche.NA + " launcher MG4 non installato: scelta di Clima (" + (Store.themeMode(c) == Store.THEME_AUTO
+                ? "Automatico" : Store.themeMode(c) == Store.THEME_LIGHT ? "Chiaro" : "Scuro") + ")";
+        int ln = launcherNight(c);
+        if (ln < 0) return Verifiche.NA + " launcher MG4 " + launcherVersione + " · tema di sistema non leggibile (" + sysName + ")";
+        if (applied == null) return Verifiche.NA + " tema di Clima non ancora valutato";
+        String l = ln == 0 ? "giorno" : "notte", m = applied ? "giorno" : "notte";
+        if (l.equals(m)) return Verifiche.OK + " launcher " + l + " · Clima " + m + " (" + sysName + ")";
+        long da = diversoDa < 0 ? 0 : SystemClock.elapsedRealtime() - diversoDa;
+        return (da > DIVERSO_MAX_MS ? Verifiche.KO : Verifiche.NA) + " launcher " + l + " · Clima " + m + " da "
+                + String.format(Locale.US, "%.1f", da / 1000.0) + " s (" + sysName + ")";
     }
 
     private static boolean compute(Context c) {
@@ -461,6 +629,16 @@ final class Tema {
 
     /** Per i test e gli screenshot: azzera lo stato. */
     static synchronized void resetForTest() {
+        launcherLettoAlle = -1;
+        launcherUltimo = -1;
+        launcherUgualeAlle = 0;
+        ritardoMaxMs = 0;
+        appenaCambiato = false;
+        launcherVersione = "";
+        diversoDa = -1;
+        lockedTheme = false;
+        errorsUnlocked = 0;
+        sbloccato = false;
         applied = null;
         pending = null;
         source = "—";

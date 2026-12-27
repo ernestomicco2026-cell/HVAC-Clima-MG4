@@ -1,9 +1,9 @@
 {
   "MG4Clima": {
-    "version": "2.0.1",
-    "apk": "releases/MG4Clima-2.0.1.apk",
-    "size": 609778,
-    "sha256": "7b8384b541a28171d171979a15c9d6164197d93b9f40eef8b33eec7a4e21b096",
-    "notes": "Impostazioni: nuova voce Licenza; X e ingranaggio uguali alle altre app MG4; icona chiara con il tema giorno."
+    "version": "2.0.2",
+    "apk": "releases/MG4Clima-2.0.2.apk",
+    "size": 741132,
+    "sha256": "eab7291839f953d3b311a20947b52cf9eb3bf6406c429c5c0e6b2556d1b6958d",
+    "notes": "Tema giorno/notte che segue sempre MG4 Launcher; cruscotto realistico anche chiaro; frecce della temperatura sempre colorate; officina comune con MG4 Store; novità al centro; nuove icone del ricircolo; correzioni della disinstallazione e della voce Licenza."
   }
 }

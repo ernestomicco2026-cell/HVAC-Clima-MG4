@@ -40,7 +40,10 @@ public final class ClimaActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         overridePendingTransition(0, 0);   // 1.3.1: senza animazione, copre subito l'app originale
-        if (Store.fresh(this)) Store.setNewsSeen(this, BuildInfo.code(this));   // prima installazione: niente "Novità"
+        if (Store.fresh(this)) {   // prima installazione: niente "Novità"
+            Store.setNewsSeen(this, BuildInfo.code(this));
+            Verifiche.novita = Verifiche.OK + " non mostrata: " + NovitaRegole.PRIMA;
+        }
         L.init(this, Store.language(this));
         // 1.3.1: modello scelto a mano uguale a quello che dice il nome del software → si torna al riconoscimento automatico
         if (Model.manual(this) && Store.model(this).equals(Model.fromSoftware())) {
@@ -55,7 +58,6 @@ public final class ClimaActivity extends Activity {
         view.setDashStyle(Store.dashStyle(this));
         view.setDefrostTiles(Store.defrostTiles(this));
         view.setShowLabels(Store.showLabels(this));
-        view.setColoredArrows(Store.coloredArrows(this));   // 1.4.8
         view.setListener(this::onTap);
         root = new FrameLayout(this);
         root.addView(view);
@@ -173,6 +175,7 @@ public final class ClimaActivity extends Activity {
 
     @Override
     protected void onStart() {
+        Tema.listener = this::applyTheme;   // 1.4.3, 2.0.2: il tema cambia anche con la schermata aperta o in secondo piano
         super.onStart();
         client.start(this::onState);
         h.post(clock);
@@ -181,7 +184,9 @@ public final class ClimaActivity extends Activity {
 
     @Override
     protected void onStop() {
+        Tema.listener = null;   // 2.0.2: fino a qui la schermata si vede e segue il tema (anche dietro un'altra finestra)
         resumed = false;   // 1.4.5: anche se onPause non bastasse
+        h.removeCallbacks(newsR);   // 2.0.2
         // diagnostica nei log quando si esce (se ci sono eventi nuovi, al massimo ogni 2 minuti)
         // 1.4.10: solo se c'è un fatto da guardare (errore, ✗, novità, sostituzione); altrimenti il log giornaliero
         if (Store.unsent() && System.currentTimeMillis() - lastSend > 120_000) {
@@ -204,7 +209,9 @@ public final class ClimaActivity extends Activity {
             if (Model.sysUiPanel(this)) SysUiPanel.prepare(this);
         }
         edges();
-        Tema.listener = this::applyTheme;   // 1.4.3: il tema cambia anche con la schermata aperta
+        Tema.start(this);   // 2.0.2: anche se il servizio non fosse partito
+        // 2.0.2: all'apertura già col tema del launcher (senza launcher resta la conferma di 60 s di prima)
+        Tema.evaluate(getApplicationContext(), Tema.launcherPresente(this));
         applyTheme();
         resumed = true;
         front = new java.lang.ref.WeakReference<>(this);   // 1.4.7
@@ -216,7 +223,8 @@ public final class ClimaActivity extends Activity {
         // 1.4.1: il filtro resta acceso nel servizio; la schermata in primo piano riceve (e fa consumare) i tasti
         ClimaGuard.keyListener(this::onFilterKey);
         ClimaGuard.refreshFilter(this);   // 1.4.2: controlla che il flag del filtro sia davvero acceso
-        h.postDelayed(this::maybeNews, 1500);
+        h.removeCallbacks(newsR);
+        h.postDelayed(newsR, 1500);
         h.postDelayed(this::maybeRemote, 3000);   // 1.4.2: avvisi da remoto e versione nuova
         Updater.askListener = this::maybeAskData;   // 1.5.0: domanda della connessione dati
         h.postDelayed(this::maybeAskData, 1000);
@@ -419,7 +427,10 @@ public final class ClimaActivity extends Activity {
                     settings();
                 }), false);
         // 1.4.6 (issue #13): tema Automatico (come il launcher MG4 / il sistema) / Chiaro / Scuro
-        s.row(c0, L.s(R.string.s_theme), L.s(R.string.s_theme_sub),
+        // 2.0.2: con MG4 Launcher il tema lo decide il launcher: qui solo una riga che lo dice (la scelta resta salvata)
+        if (Tema.launcherPresente(this))
+            s.row(c0, L.s(R.string.s_theme), L.s(R.string.s_theme_launcher), null, false);
+        else s.row(c0, L.s(R.string.s_theme), L.s(R.string.s_theme_sub),
                 s.choices(new String[]{L.s(R.string.s_theme_auto), L.s(R.string.s_theme_light), L.s(R.string.s_theme_dark)},
                         Store.themeMode(this), i -> {
                             Store.setThemeMode(this, i);
@@ -433,12 +444,6 @@ public final class ClimaActivity extends Activity {
                     Store.setAnimatedAir(this, v);
                     view.setAnimated(v);
                     Store.event(this, "aria animata " + (v ? "accesa" : "spenta"));
-                }), false);
-        s.row(c0, L.s(R.string.s_arrows), L.s(R.string.s_arrows_sub),   // 1.4.8 (issue #17)
-                s.toggle(Store.coloredArrows(this), v -> {
-                    Store.setColoredArrows(this, v);
-                    view.setColoredArrows(v);
-                    Store.event(this, "frecce della temperatura " + (v ? "colorate" : "senza colore"));
                 }), false);
         s.row(c0, L.s(R.string.s_labels), L.s(R.string.s_labels_sub),
                 s.toggle(Store.showLabels(this), v -> {
@@ -632,6 +637,10 @@ public final class ClimaActivity extends Activity {
             s.row(c5, L.s(R.string.s_verify), L.s(R.string.s_verify_sub), s.button(L.s(AutoTest.resumable(this, "verifica")
                     ? R.string.b_resume : R.string.b_start), v -> confirmVerify()), false);
         long oUntil = Store.bypassUntil(this);
+        if (Officina.comuneAttiva(this))   // 2.0.2: officina comune di MG4 Store (si toglie dallo Store)
+            s.row(c5, L.s(R.string.s_officina), L.f(R.string.s_officina_comune,
+                    new java.text.SimpleDateFormat("dd/MM", java.util.Locale.US).format(new java.util.Date(Officina.fineComune(this)))),
+                    null, false);
         if (System.currentTimeMillis() < oUntil) {
             s.row(c5, L.s(R.string.s_officina), L.f(R.string.s_officina_on,
                     new java.text.SimpleDateFormat("dd/MM", java.util.Locale.US).format(new java.util.Date(oUntil))),
@@ -834,7 +843,7 @@ public final class ClimaActivity extends Activity {
         if (Store.verifyFailed(this, BuildInfo.version(this), ver)) return;   // 1.4.4: già fallita, solo a mano
         boolean pending = ver.equals(Store.pendingVerify(this));
         if (!pending && ver.equals(Store.askedVerify(this))) return;
-        if (System.currentTimeMillis() < Store.bypassUntil(this)) return;
+        if (System.currentTimeMillis() < Store.bypassUntil(this) || Officina.comuneAttiva(this)) return;   // 2.0.2: anche officina comune
         if (testRunning || (sheet != null && sheet.showing())) return;
         // 1.3.1: senza velocità (SWI69: NaN) si chiede lo stesso, la conferma dice di stare fermi; il test si ferma da solo
         if (!last.connected || last.on() || (!Float.isNaN(last.speed) && last.speed > 0f)) return;
@@ -946,7 +955,7 @@ public final class ClimaActivity extends Activity {
             keyTest();
             return;
         }
-        if (sheet != null && sheet.showing()) {   // impostazioni aperte: i tasti non comandano il clima
+        if ((sheet != null && sheet.showing()) || Novita.showing()) {   // impostazioni o novità aperte: i tasti non comandano il clima
             view.joyRelease();   // 1.4.8: niente bagliore rimasto acceso sotto le impostazioni
             return;
         }
@@ -1185,19 +1194,51 @@ public final class ClimaActivity extends Activity {
         }
     }
 
-    /** 1.4.0: popup "Novità" una volta per versione (non alla prima installazione). */
+    /** 2.0.2: ultimo esito delle novità scritto nel log (le attese si ripetono, il log no). */
+    private String ultimoEsitoNovita = "";
+    /** 2.0.2: un solo giro di tentativi alla volta (lo stesso oggetto si può togliere con removeCallbacks). */
+    private final Runnable newsR = this::maybeNews;
+
+    /**
+     * 1.4.0, 2.0.2: finestra "Novità" al centro una volta per versione (non alla prima installazione). Mai in marcia,
+     * durante una chiamata o con la telecamera (o un'altra finestra) sopra: si riprova finché la schermata è aperta.
+     */
     private void maybeNews() {
         int code = BuildInfo.code(this);
-        if (Store.newsSeen(this) >= code || isFinishing() || !resumed) return;
-        if (testRunning || (sheet != null && sheet.showing())) return;
-        Store.setNewsSeen(this, code);
-        if (sheet == null) sheet = new Sheet(this, root, view);
-        Sheet s = sheet.open(L.f(R.string.n_title, BuildInfo.version(this)), L.s(R.string.n_sub));
-        currentSheet = "novita";
-        LinearLayout card = s.card();
-        String[] lines = L.s(R.string.n_body).split("\n");
-        for (int i = 0; i < lines.length; i++) s.bullet(card, lines[i], i == lines.length - 1);
+        if (isFinishing() || !resumed) return;
+        if (Store.newsSeen(this) >= code) return;
+        if (testRunning || (sheet != null && sheet.showing()) || Novita.showing()) {
+            h.removeCallbacks(newsR);
+            h.postDelayed(newsR, 10_000);
+            return;
+        }
+        boolean marcia = !Float.isNaN(last.speed) && last.speed > 0f;
+        boolean chiamata = false;
+        try {
+            int m = ((android.media.AudioManager) getSystemService(AUDIO_SERVICE)).getMode();
+            chiamata = m == android.media.AudioManager.MODE_IN_CALL || m == android.media.AudioManager.MODE_IN_COMMUNICATION
+                    || m == android.media.AudioManager.MODE_RINGTONE;
+        } catch (Throwable ignored) {
+        }
+        String esito = NovitaRegole.decidi(Store.newsSeen(this), code, false, marcia, chiamata, !hasWindowFocus());
+        String[] voci = NovitaRegole.voci(L.s(R.string.n_body));
+        String lingua = L.lang() + " (" + L.nameOf(L.lang()) + ")";
+        if (!NovitaRegole.MOSTRA.equals(esito)) {
+            Verifiche.novita = Verifiche.NA + " " + esito + " · versione " + BuildInfo.version(this) + " · lingua " + lingua
+                    + " · " + voci.length + " voci";
+            if (!esito.equals(ultimoEsitoNovita)) Store.event(this, "verifica.novita: " + Verifiche.novita);
+            ultimoEsitoNovita = esito;
+            h.removeCallbacks(newsR);
+            h.postDelayed(newsR, 10_000);
+            return;
+        }
+        // vista solo quando si chiude (OK o indietro): se la schermata si chiude da sola prima, la si rivede
+        Novita.mostra(root, view, L.f(R.string.n_title, BuildInfo.version(this)), L.s(R.string.n_sub), voci, L.s(R.string.b_ok),
+                () -> Store.setNewsSeen(this, code));
+        Verifiche.novita = (voci.length >= 2 && voci.length <= 5 ? Verifiche.OK : Verifiche.KO) + " mostrata al centro · versione "
+                + BuildInfo.version(this) + " · lingua " + lingua + " · " + voci.length + " voci · tema " + (view.isDayTheme() ? "giorno" : "notte");
         Store.event(this, "novità della " + BuildInfo.version(this) + " mostrate");
+        Store.event(this, "verifica.novita: " + Verifiche.novita);
     }
 
     // ---------------------------------------------------------------------------------- licenza (2.0.1)
@@ -1267,6 +1308,7 @@ public final class ClimaActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        Novita.chiudi();   // 2.0.2: la finestra delle novità non resta legata a una schermata chiusa
         if (velocita != null) {   // 2.0.1
             velocita.recycle();
             velocita = null;
@@ -1280,7 +1322,6 @@ public final class ClimaActivity extends Activity {
         Updater.askListener = null;   // 1.5.0: la domanda dei dati si mostra solo con la schermata davanti
         front = null;
         aperta(false, "onPause");   // 1.4.5
-        Tema.listener = null;
         h.removeCallbacks(autoCloseR);
         ClimaGuard.keyListener(null);   // i tasti tornano subito alle altre app (un tasto già premuto finisce da noi)
         if (view != null) view.joyRelease();   // 1.4.8: il rilascio potrebbe non arrivare più
@@ -1303,6 +1344,11 @@ public final class ClimaActivity extends Activity {
     private void applyTheme() {
         if (view == null) return;
         view.theme();
+        if (Novita.showing()) {   // 2.0.2: la finestra delle novità si rifà coi colori del tema nuovo
+            Novita.chiudi();
+            h.removeCallbacks(newsR);
+            h.post(newsR);
+        }
         bannerColors();
         getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(view.BG));
     }
@@ -1321,52 +1367,8 @@ public final class ClimaActivity extends Activity {
             Store.event(this, "disinstallazione richiesta");
             // 1.5.0: prima si rimette tutto com'era (sbrinamento, pannello, tendina, accessibilità, app originale)
             shadeBlock(false);
-            Ripristino.prima(this, this::uninstallSelf);
+            Ripristino.prima(this, () -> Disinstalla.avvia(getApplicationContext()));   // 2.0.2: strada dello Store
         });
-    }
-
-    private void uninstallSelf() {
-        final String action = "com.mg4.clima.UNINSTALL_RESULT";
-        try {
-            android.content.pm.PackageInstaller inst = getPackageManager().getPackageInstaller();
-            registerReceiver(new android.content.BroadcastReceiver() {
-                @Override
-                public void onReceive(android.content.Context ctx, Intent i) {
-                    int st = i.getIntExtra(android.content.pm.PackageInstaller.EXTRA_STATUS,
-                            android.content.pm.PackageInstaller.STATUS_FAILURE);
-                    String msg = i.getStringExtra(android.content.pm.PackageInstaller.EXTRA_STATUS_MESSAGE);
-                    Store.event(ctx, "disinstallazione esito " + st + (msg == null ? "" : " " + msg));
-                    if (st == android.content.pm.PackageInstaller.STATUS_PENDING_USER_ACTION) {
-                        Intent confirm = i.getParcelableExtra(Intent.EXTRA_INTENT);
-                        if (confirm != null) {
-                            confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                            try {
-                                ctx.startActivity(confirm);
-                                return;
-                            } catch (Exception ignored) {
-                            }
-                        }
-                    }
-                    if (st != android.content.pm.PackageInstaller.STATUS_SUCCESS) {
-                        Ripristino.undo(ctx);   // 1.5.0: MG4 Clima resta, quindi torna attiva come prima
-                        h.post(() -> toast(L.f(R.string.a_uninstall_failed, msg == null ? "codice " + st : msg)));
-                    }
-                }
-            }, new android.content.IntentFilter(action));
-            android.app.PendingIntent pi = android.app.PendingIntent.getBroadcast(this, 0,
-                    new Intent(action).setPackage(getPackageName()), android.app.PendingIntent.FLAG_UPDATE_CURRENT);
-            inst.uninstall(getPackageName(), pi.getIntentSender());
-            // 1.5.0: se dopo un minuto MG4 Clima è ancora qui (disinstallazione annullata senza risposta), torna attiva
-            h.postDelayed(() -> Ripristino.undo(getApplicationContext()), 60_000);
-        } catch (Throwable e) {
-            try {
-                startActivity(new Intent(Intent.ACTION_DELETE, android.net.Uri.parse("package:" + getPackageName()))
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-            } catch (Throwable e2) {
-                Ripristino.undo(this);
-                toast(L.f(R.string.a_uninstall_failed, e2.getClass().getSimpleName()));
-            }
-        }
     }
 
     // ---- 2.0.1: chiusura con un gesto verticale sulla schermata (regole in GestoChiusura) ------------------------
@@ -1392,7 +1394,7 @@ public final class ClimaActivity extends Activity {
     private boolean gestoChiude(android.view.MotionEvent e) {
         int modo = Store.swipeMode(this);
         if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) gestoInCorso = false;
-        if (modo == Store.SWIPE_OFF || (sheet != null && sheet.showing())) return false;
+        if (modo == Store.SWIPE_OFF || (sheet != null && sheet.showing()) || Novita.showing()) return false;
         switch (e.getActionMasked()) {
             case android.view.MotionEvent.ACTION_DOWN:
                 gestoInCorso = true;
@@ -1436,6 +1438,10 @@ public final class ClimaActivity extends Activity {
     /** Chiudendo si torna all'app di prima (1.4.7: mai l'intent HOME). */
     @Override
     public void onBackPressed() {
+        if (Novita.showing()) {   // 2.0.2: la finestra delle novità si chiude come con OK
+            Novita.ok();
+            return;
+        }
         if (sheet != null && sheet.showing()) {
             assignStep = -1;   // associazione del joystick lasciata a metà: si ricomincia da "Associa"
             sheet.close();

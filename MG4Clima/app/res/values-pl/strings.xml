@@ -125,6 +125,8 @@
     <string name="a_verify_fail">Weryfikacja nieudana dla %1$s: zostaje oryginalna aplikacja</string>
     <string name="s_officina" formatted="false">Tryb warsztatowy</string>
     <string name="s_officina_sub" formatted="false">Wstrzymuje zastępowanie przez MG4 Klimatyzacja na kilka dni, aby warsztat zobaczył oryginalną aplikację klimatyzacji. Potem wszystko wraca samo.</string>
+    <string name="s_theme_launcher" formatted="false">Podąża za motywem MG4 Launcher (dzień i noc wybiera się w ustawieniach launchera).</string>
+    <string name="s_officina_comune">Wspólny tryb warsztatowy aktywny do %1$s (z MG4 Store): MG4 Klimatyzacja nie zastępuje oryginalnej aplikacji klimatyzacji.</string>
     <string name="s_officina_1" formatted="false">1 dzień</string>
     <string name="s_officina_3" formatted="false">3 dni</string>
     <string name="s_officina_7" formatted="false">7 dni</string>
@@ -159,7 +161,9 @@
     <string name="s_uninstall_sub" formatted="false">Usuwa MG4 Klimatyzacja z samochodu. Oryginalna aplikacja klimatyzacji zostaje bez zmian.</string>
     <string name="b_uninstall" formatted="false">Odinstaluj</string>
     <string name="c_uninstall_msg" formatted="false">Odinstalować MG4 Klimatyzacja? Oryginalna aplikacja klimatyzacji w samochodzie zostaje bez zmian.</string>
-    <string name="a_uninstall_failed">Odinstalowanie nieudane: %1$s</string>
+    <string name="a_uninstall_failed">Odinstalowanie nieudane (%1$s). Odinstaluj z MG4 Store: otwórz MG4 Store, wybierz MG4 Klimatyzacja i naciśnij Odinstaluj.</string>
+    <string name="a_uninstall_code">kod %1$d</string>
+    <string name="a_uninstall_noanswer" formatted="false">brak odpowiedzi systemu</string>
     <string name="s_license" formatted="false">Licencja</string>
     <string name="s_license_sub" formatted="false">Wolne oprogramowanie, GNU GPL-3.0 lub nowsza</string>
     <string name="l_copyright" formatted="false">MG4 Klimatyzacja © 2026 ernestomicco2026-cell i autorzy wkładów</string>
@@ -198,8 +202,6 @@
     <string name="s_quick" formatted="false">Szybkie otwieranie</string>
     <string name="s_quick_sub" formatted="false">Od razu zakrywa oryginalną aplikację klimatyzacji gotowym ekranem, gdy otwiera się MG4 Klimatyzacja</string>
     <string name="s_labels" formatted="false">Pokaż napisy na przyciskach</string>
-    <string name="s_arrows" formatted="false">Kolorowe strzałki temperatury</string>
-    <string name="s_arrows_sub" formatted="false">Strzałka w górę pomarańczowa (ciepło), w dół niebieska (zimno)</string>
     <string name="s_labels_sub" formatted="false">Wyłączone: tylko większe ikony, jak na ekranie głównym launchera</string>
     <string name="k_factory" formatted="false">fabryczne</string>
     <string name="k_left_try" formatted="false">Sprawdź, czy wysyła własne kody (zwykle nie)</string>
@@ -207,7 +209,7 @@
     <string name="b_try" formatted="false">Sprawdź</string>
     <string name="n_title">Nowości w wersji %1$s</string>
     <string name="n_sub" formatted="false">Co się zmienia w tej wersji</string>
-    <string name="n_body" formatted="false">• Ustawienia: nowa pozycja Licencja; X i koło zębate jak w innych aplikacjach MG4; jasna ikona w motywie dziennym.</string>
+    <string name="n_body" formatted="false">Realistyczna deska rozdzielcza podąża za jasnym i ciemnym motywem.\nStrzałki temperatury zawsze kolorowe: pomarańczowa w górę, niebieska w dół.\nTryb warsztatowy można włączyć dla wszystkich aplikacji z MG4 Store.\nMotyw dzienny i nocny zawsze podąża za MG4 Launcher.</string>
     <string name="s_joy_conflict" formatted="false">Inna aplikacja używa joysticka</string>
     <string name="s_joy_conflict_sub">%1$s może przejmować te same klawisze kierownicy: wyłącz joystick w drugiej aplikacji, aby używać go z MG4 Klimatyzacją</string>
     <string name="s_proj" formatted="false">Klimatyzacja podczas Android Auto i CarPlay</string>

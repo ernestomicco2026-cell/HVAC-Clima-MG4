@@ -44,7 +44,8 @@ public final class ClimaView extends View {
 
     // colori: PALETTE MG4 (1.4.3), uguale al launcher; nessun accento, attivo = colore del testo
     int BG, PANEL, CHIP, TRACK, TEXT, SUB;
-    private int ONTEXT, HEAT, HEATBG, FLOW, FLOW2;
+    private int ONTEXT, HEATBG, FLOW, FLOW2;
+    int HEAT;
     /** Pulsante attivo: ACCENTBG = sfondo (colore del testo), ACCENT = icona e scritta in contrasto. FREDDO solo per A/C. */
     int ACCENT, ACCENTBG, FREDDO;
     private int GLASS1, GLASS2, TOP1, TOP2, FACE1, FACE2, PILLAR, LINE, DARK, BEZEL, COLUMN, CONSOLE, CONSOLE_LINE;
@@ -105,13 +106,8 @@ public final class ClimaView extends View {
     /** 1.4.0: scritte sotto le icone (spente = solo icone più grandi, come nella home del launcher). */
     private boolean labels = true;
 
-    /** 1.4.8 (issue #17): frecce della temperatura colorate (▲ caldo, ▼ freddo), come nel launcher. */
-    private boolean coloredArrows = true;
-
-    public void setColoredArrows(boolean on) {
-        coloredArrows = on;
-        invalidate();
-    }
+    /** 2.0.2 (regola di tutte le app MG4, 20/12): frecce della temperatura sempre colorate. Colori dell'ultimo disegno (verifica.frecce), 0 = non ancora disegnate. */
+    volatile int frecciaSu, frecciaGiu;
 
     public void setShowLabels(boolean on) {
         labels = on;
@@ -131,9 +127,25 @@ public final class ClimaView extends View {
         }
     }
 
+    /** 2.0.2 (issue #21): nome delle immagini da usare; anche il realistico ha giorno e notte. */
+    static String variante(int style, boolean day) {
+        if (style == Store.STYLE_PHOTO) return day ? "realistico_chiaro" : "realistico";
+        return day ? "disegnato_chiaro" : "disegnato";
+    }
+
+    /** 2.0.2 (verifica.tema): immagini caricate davvero, "" prima del primo disegno, "-" se non si sono caricate. */
+    String varianteMostrata() {
+        if (loadedPre.isEmpty()) return "";
+        return imgFailed ? "-" : loadedPre;
+    }
+
+    boolean realistico() {
+        return style == Store.STYLE_PHOTO;
+    }
+
     /** Carica gli strati dello stile scelto (solo quello: l'altro si libera). */
     private boolean ensureImages() {
-        String pre = style == Store.STYLE_PHOTO ? "realistico" : day ? "disegnato_chiaro" : "disegnato";
+        String pre = variante(style, day);
         if (loadedStyle == style && loadedPre.equals(pre) && imgBase != null) return true;
         if (imgFailed && loadedStyle == style && loadedPre.equals(pre)) return false;
         Bitmap b = asset(pre + "_base"), w = asset(pre + "_volante"), h = asset(pre + "_volante_caldo");
@@ -271,10 +283,12 @@ public final class ClimaView extends View {
         flatText(c, time, g.clockX, g.clockY, g.clockSize, scr, Paint.Align.CENTER);
         flatText(c, tempText(), g.tempX, g.tempY, g.tempSize, scr, Paint.Align.LEFT);
         // 1.5.1: la temperatura esterna è già nella colonna, sullo schermo del cruscotto non si ripete
-        fill(0xFF262A30);
+        // 2.0.2: il realistico di giorno ha gli schermi chiari, pallino e righe in grigio chiaro
+        boolean schermiChiari = day && style == Store.STYLE_PHOTO;
+        fill(schermiChiari ? 0xFFD5DAE0 : 0xFF262A30);
         c.drawCircle(g.dotX, g.dotY, g.dotR, p);
-        rr(c, g.l1X, g.l1Y, g.l1W, 7, 3.5f, 0xFF3A3F47, 0, 0);
-        rr(c, g.l1X, g.l2Y, g.l2W, 6, 3, 0xFF262A30, 0, 0);
+        rr(c, g.l1X, g.l1Y, g.l1W, 7, 3.5f, schermiChiari ? 0xFFC9CED4 : 0xFF3A3F47, 0, 0);
+        rr(c, g.l1X, g.l2Y, g.l2W, 6, 3, schermiChiari ? 0xFFDDE1E6 : 0xFF262A30, 0, 0);
         // viso: dalle bocchette vere, dietro al volante
         if (on && dir[1]) {
             int n = 3 + Math.round(fan / 3f);
@@ -355,8 +369,8 @@ public final class ClimaView extends View {
      */
     public void theme() {
         glows.clear();   // 1.4.8: il colore del bagliore cambia tra giorno e notte
-        // lo stile realistico è una foto scura: resta sempre con la palette notte (1.3.0)
-        day = style != Store.STYLE_PHOTO && Tema.isDay(getContext());
+        // 2.0.2 (issue #21): anche il realistico segue il tema (foto schiarita di giorno)
+        day = Tema.isDay(getContext());
         if (day) {
             BG = 0xFFE6E8EB; PANEL = 0xFFFFFFFF; CHIP = 0xFFF1F3F5; TRACK = 0xFFE1E4E8; TEXT = 0xFF111318; SUB = 0xFF555C66;
             HEAT = 0xFFFF7A3D; HEATBG = 0xFFFFF1EA; FREDDO = 0xFF0B6BCB; FLOW = 0xFF7D8793; FLOW2 = 0xFFB9C0C8;
@@ -827,13 +841,15 @@ public final class ClimaView extends View {
         tile(c, cx0, y, cw, box, 22, CHIP);
         String tl = L.s(R.string.v_temperature).toUpperCase(L.locale());
         text(c, tl, cx0 + 22, y + lblY, fit(tl, 15, cw - 44, regular), SUB, Paint.Align.LEFT, regular);
-        // 1.4.6 (issue #14) ▼ a sinistra abbassa, ▲ a destra alza; 1.4.8 (issue #17) frecce colorate di serie
+        // 1.4.6 (issue #14) ▼ a sinistra abbassa, ▲ a destra alza; 2.0.2: frecce sempre colorate (FF7A3D alza, blu freddo abbassa)
         float by = y + btnY;
         int coolBg = mix(CHIP, FREDDO, .14f), warmBg = HEATBG;
-        tile(c, cx0 + 20, by, bs, bs, 20, coloredArrows && usable ? coolBg : TRACK);
-        tile(c, cx0 + cw - 20 - bs, by, bs, bs, 20, coloredArrows && usable ? warmBg : TRACK);
-        icon(c, R.drawable.ic_down, cx0 + 20 + 18, by + 18, 40, 40, !usable ? SUB : coloredArrows ? FREDDO : TEXT);
-        icon(c, R.drawable.ic_up, cx0 + cw - 20 - bs + 18, by + 18, 40, 40, !usable ? SUB : coloredArrows ? HEAT : TEXT);
+        tile(c, cx0 + 20, by, bs, bs, 20, usable ? coolBg : TRACK);
+        tile(c, cx0 + cw - 20 - bs, by, bs, bs, 20, usable ? warmBg : TRACK);
+        frecciaGiu = usable ? FREDDO : SUB;
+        frecciaSu = usable ? HEAT : SUB;
+        icon(c, R.drawable.ic_down, cx0 + 20 + 18, by + 18, 40, 40, frecciaGiu);
+        icon(c, R.drawable.ic_up, cx0 + cw - 20 - bs + 18, by + 18, 40, 40, frecciaSu);
         hit("temp-", cx0, y, cw / 2, box);
         hit("temp+", cx0 + cw / 2, y, cw / 2, box);
         String t = st.temp < 0 ? "–" : st.temp <= st.tempMin ? "LO" : st.temp >= st.tempMax ? "HI" : String.valueOf(st.temp);

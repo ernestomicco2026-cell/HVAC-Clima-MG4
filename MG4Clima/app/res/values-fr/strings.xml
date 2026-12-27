@@ -125,6 +125,8 @@
     <string name="a_verify_fail">Vérification échouée pour %1$s : l\'appli d\'origine reste</string>
     <string name="s_officina" formatted="false">Mode atelier</string>
     <string name="s_officina_sub" formatted="false">Suspend le remplacement par MG4 Climat quelques jours, pour que l\'atelier voie l\'appli climat d\'origine. Ensuite tout revient seul.</string>
+    <string name="s_theme_launcher" formatted="false">Suit le thème de MG4 Launcher (jour et nuit se choisissent dans les réglages du launcher).</string>
+    <string name="s_officina_comune">Mode atelier commun actif jusqu\'au %1$s (depuis MG4 Store) : MG4 Climat ne remplace pas l\'appli climat d\'origine.</string>
     <string name="s_officina_1" formatted="false">1 jour</string>
     <string name="s_officina_3" formatted="false">3 jours</string>
     <string name="s_officina_7" formatted="false">7 jours</string>
@@ -159,7 +161,9 @@
     <string name="s_uninstall_sub" formatted="false">Retire MG4 Climat de la voiture. L\'appli climat d\'origine reste telle quelle.</string>
     <string name="b_uninstall" formatted="false">Désinstaller</string>
     <string name="c_uninstall_msg" formatted="false">Désinstaller MG4 Climat ? L\'appli climat d\'origine de la voiture reste telle quelle.</string>
-    <string name="a_uninstall_failed">Désinstallation échouée : %1$s</string>
+    <string name="a_uninstall_failed">Désinstallation échouée (%1$s). Désinstalle depuis MG4 Store : ouvre MG4 Store, choisis MG4 Climat et appuie sur Désinstaller.</string>
+    <string name="a_uninstall_code">code %1$d</string>
+    <string name="a_uninstall_noanswer" formatted="false">pas de réponse du système</string>
     <string name="s_license" formatted="false">Licence</string>
     <string name="s_license_sub" formatted="false">Logiciel libre, GNU GPL-3.0 ou ultérieure</string>
     <string name="l_copyright" formatted="false">MG4 Climat © 2026 ernestomicco2026-cell et les auteurs des contributions</string>
@@ -198,16 +202,14 @@
     <string name="s_quick" formatted="false">Ouverture rapide</string>
     <string name="s_quick_sub" formatted="false">Couvre aussitôt l\'appli climat d\'origine avec un écran déjà prêt pendant l\'ouverture de MG4 Climat</string>
     <string name="s_labels" formatted="false">Afficher les libellés des boutons</string>
-    <string name="s_arrows" formatted="false">Flèches de température en couleur</string>
-    <string name="s_arrows_sub" formatted="false">Flèche pour monter en orange (chaud), pour baisser en bleu (froid)</string>
     <string name="s_labels_sub" formatted="false">Désactivé : icônes plus grandes seules, comme sur l\'accueil du launcher</string>
     <string name="k_factory" formatted="false">d\'usine</string>
     <string name="k_left_try" formatted="false">Vérifie s\'il envoie ses propres codes (en général non)</string>
     <string name="k_left_none" formatted="false">Le joystick gauche n\'est pas disponible sur cette voiture (il envoie les mêmes touches que le droit)</string>
     <string name="b_try" formatted="false">Tester</string>
-    <string name="n_title">Nouveautés de la %1$s</string>
+    <string name="n_title">Nouveautés de la version %1$s</string>
     <string name="n_sub" formatted="false">Ce qui change dans cette version</string>
-    <string name="n_body" formatted="false">• Réglages : nouvelle option Licence ; X et engrenage identiques aux autres applis MG4 ; icône claire avec le thème jour.</string>
+    <string name="n_body" formatted="false">Le tableau de bord réaliste suit le thème clair et sombre.\nFlèches de température toujours en couleur : orange pour monter, bleu pour baisser.\nLe mode atelier peut être activé pour toutes les applis depuis MG4 Store.\nLe thème jour et nuit suit toujours MG4 Launcher.</string>
     <string name="s_joy_conflict" formatted="false">Une autre appli utilise le joystick</string>
     <string name="s_joy_conflict_sub">%1$s peut prendre les mêmes touches du volant : désactive le joystick dans l\'autre appli pour l\'utiliser avec MG4 Climat</string>
     <string name="s_proj" formatted="false">Climat pendant Android Auto et CarPlay</string>

@@ -61,6 +61,7 @@ final class Updater {
     private Release last;
 
     static synchronized Updater get(Context c) {
+        L.pronto(c);   // 2.0.2: messaggi dell'aggiornamento anche senza schermata aperta
         if (instance == null) instance = new Updater(c.getApplicationContext());
         return instance;
     }

@@ -125,6 +125,8 @@
     <string name="a_verify_fail">Verificação falhou para %1$s: mantenho a app original</string>
     <string name="s_officina" formatted="false">Modo oficina</string>
     <string name="s_officina_sub" formatted="false">Suspende a substituição pelo MG4 Clima durante alguns dias, para a oficina ver a app de climatização original. Depois tudo volta sozinho.</string>
+    <string name="s_theme_launcher" formatted="false">Segue o tema do MG4 Launcher (dia e noite escolhem-se nas definições do launcher).</string>
+    <string name="s_officina_comune">Modo oficina comum ativo até %1$s (do MG4 Store): o MG4 Clima não substitui a app de climatização original.</string>
     <string name="s_officina_1" formatted="false">1 dia</string>
     <string name="s_officina_3" formatted="false">3 dias</string>
     <string name="s_officina_7" formatted="false">7 dias</string>
@@ -159,7 +161,9 @@
     <string name="s_uninstall_sub" formatted="false">Remove o MG4 Clima do carro. A app de climatização original fica como estava.</string>
     <string name="b_uninstall" formatted="false">Desinstalar</string>
     <string name="c_uninstall_msg" formatted="false">Desinstalar o MG4 Clima? A app de climatização original do carro fica como estava.</string>
-    <string name="a_uninstall_failed">Desinstalação falhou: %1$s</string>
+    <string name="a_uninstall_failed">Desinstalação falhou (%1$s). Desinstala pelo MG4 Store: abre o MG4 Store, escolhe MG4 Clima e prime Desinstalar.</string>
+    <string name="a_uninstall_code">código %1$d</string>
+    <string name="a_uninstall_noanswer" formatted="false">sem resposta do sistema</string>
     <string name="s_license" formatted="false">Licença</string>
     <string name="s_license_sub" formatted="false">Software livre, GNU GPL-3.0 ou posterior</string>
     <string name="l_copyright" formatted="false">MG4 Clima © 2026 ernestomicco2026-cell e os autores das contribuições</string>
@@ -198,16 +202,14 @@
     <string name="s_quick" formatted="false">Abertura rápida</string>
     <string name="s_quick_sub" formatted="false">Cobre logo a app de climatização original com um ecrã já pronto enquanto o MG4 Clima abre</string>
     <string name="s_labels" formatted="false">Mostrar textos nos botões</string>
-    <string name="s_arrows" formatted="false">Setas da temperatura coloridas</string>
-    <string name="s_arrows_sub" formatted="false">Seta para subir em laranja (quente), para descer em azul (frio)</string>
     <string name="s_labels_sub" formatted="false">Desligado: só ícones maiores, como no ecrã inicial do launcher</string>
     <string name="k_factory" formatted="false">de fábrica</string>
     <string name="k_left_try" formatted="false">Testa se envia códigos próprios (normalmente não)</string>
     <string name="k_left_none" formatted="false">O joystick esquerdo não está disponível neste carro (envia as mesmas teclas do direito)</string>
     <string name="b_try" formatted="false">Testar</string>
-    <string name="n_title">Novidades da %1$s</string>
+    <string name="n_title">Novidades da versão %1$s</string>
     <string name="n_sub" formatted="false">O que muda nesta versão</string>
-    <string name="n_body" formatted="false">• Definições: nova opção Licença; X e roda dentada iguais às outras apps MG4; ícone claro com o tema de dia.</string>
+    <string name="n_body" formatted="false">O tablier realista segue o tema claro e escuro.\nSetas da temperatura sempre coloridas: laranja para subir, azul para descer.\nO modo oficina pode ser ativado para todas as apps a partir do MG4 Store.\nO tema de dia e de noite segue sempre o MG4 Launcher.</string>
     <string name="s_joy_conflict" formatted="false">Outra app usa o joystick</string>
     <string name="s_joy_conflict_sub">%1$s pode ficar com as mesmas teclas do volante: desative o joystick na outra app para o usar com o MG4 Clima</string>
     <string name="s_proj" formatted="false">Clima durante o Android Auto e o CarPlay</string>

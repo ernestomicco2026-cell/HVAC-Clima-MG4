@@ -40,7 +40,7 @@ for p in glob.glob(os.path.join(HERE, "app/java/**/*.java"), recursive=True):
         src[p] = f.read()
 used = set()
 for text in src.values():
-    used |= set(re.findall(r"R\.string\.([a-z0-9_]+)", text))
+    used |= set(re.findall(r"R\.string\.(?!class\b)([a-z0-9_]+)", text))   # 2.0.2: R.string.class = elenco di tutte le voci
 xml_used = set()
 for p in glob.glob(os.path.join(HERE, "app/AndroidManifest.xml")) + glob.glob(os.path.join(HERE, "app/res/xml/*.xml")):
     with open(p, encoding="utf-8") as f:

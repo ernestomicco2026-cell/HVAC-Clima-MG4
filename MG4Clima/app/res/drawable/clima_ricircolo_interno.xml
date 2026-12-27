@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MG4 Clima · ricircolo interno (aria dell'abitacolo) · simbolo in stile ISO 2575, bianco: il colore lo dà il tint (acceso / spento / non disponibile) -->
+<!-- MG4 Clima · ricircolo interno (auto di profilo, aria che gira dentro) · disegno dalla 2.0.2, bianco: il colore lo dà il tint (acceso / spento / non disponibile) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
-    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="3.4" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M3,40 L3,30 Q3,27 6,26 L12,24.5 L18,13 Q19.6,10.5 22.6,10.5 L32.4,10.5 Q35.2,10.5 36.8,13 L42,23.8 Q45,25.3 45,28.6 L45,40"/>
-    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="3.4" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M15.4,37 A8.8,8.6 0 1,1 32.4,37.6"/>
-    <path android:fillColor="#FFFFFFFF" android:pathData="M31.50,41.00 L30.69,35.26 L35.81,37.12 Z"/>
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2.6" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M15,22 L7,24 Q3,25 3,29 L3,37 Q3,39 5,39 L8.5,39"/>
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2.6" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M23,10 Q25,7 29,7 L46,7"/>
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2.6" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M8.5,39 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0"/>
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2.6" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M19.5,39 L46,39"/>
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2.6" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M15,22 L23,10"/>
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="3.4" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M43.8,19.5 A9,9 0 1,1 36,15"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M42,15 L35,10.8 L35,19.2 Z"/>
 </vector>

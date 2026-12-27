@@ -125,6 +125,8 @@
     <string name="a_verify_fail">Prüfung für %1$s fehlgeschlagen: Original-App bleibt</string>
     <string name="s_officina" formatted="false">Werkstattmodus</string>
     <string name="s_officina_sub" formatted="false">Pausiert den Ersatz durch MG4 Klima für einige Tage, damit die Werkstatt die Original-Klima-App sieht. Danach kehrt alles automatisch zurück.</string>
+    <string name="s_theme_launcher" formatted="false">Folgt dem Design von MG4 Launcher (Tag und Nacht werden in den Launcher-Einstellungen gewählt).</string>
+    <string name="s_officina_comune">Gemeinsamer Werkstattmodus aktiv bis %1$s (aus MG4 Store): MG4 Klima ersetzt die Original-Klima-App nicht.</string>
     <string name="s_officina_1" formatted="false">1 Tag</string>
     <string name="s_officina_3" formatted="false">3 Tage</string>
     <string name="s_officina_7" formatted="false">7 Tage</string>
@@ -159,7 +161,9 @@
     <string name="s_uninstall_sub" formatted="false">Entfernt MG4 Klima aus dem Auto. Die Original-Klima-App bleibt unverändert.</string>
     <string name="b_uninstall" formatted="false">Deinstallieren</string>
     <string name="c_uninstall_msg" formatted="false">MG4 Klima deinstallieren? Die Original-Klima-App des Autos bleibt unverändert.</string>
-    <string name="a_uninstall_failed">Deinstallation fehlgeschlagen: %1$s</string>
+    <string name="a_uninstall_failed">Deinstallation fehlgeschlagen (%1$s). Über MG4 Store deinstallieren: MG4 Store öffnen, MG4 Klima wählen und Deinstallieren drücken.</string>
+    <string name="a_uninstall_code">Code %1$d</string>
+    <string name="a_uninstall_noanswer" formatted="false">keine Antwort vom System</string>
     <string name="s_license" formatted="false">Lizenz</string>
     <string name="s_license_sub" formatted="false">Freie Software, GNU GPL-3.0 oder neuer</string>
     <string name="l_copyright" formatted="false">MG4 Klima © 2026 ernestomicco2026-cell und die Autoren der Beiträge</string>
@@ -198,16 +202,14 @@
     <string name="s_quick" formatted="false">Schnelles Öffnen</string>
     <string name="s_quick_sub" formatted="false">Deckt die Original-Klima-App sofort mit einem fertigen Bildschirm ab, während MG4 Klima öffnet</string>
     <string name="s_labels" formatted="false">Beschriftung der Tasten zeigen</string>
-    <string name="s_arrows" formatted="false">Farbige Temperaturpfeile</string>
-    <string name="s_arrows_sub" formatted="false">Pfeil zum Erhöhen orange (warm), zum Senken blau (kalt)</string>
     <string name="s_labels_sub" formatted="false">Aus: nur größere Symbole, wie auf dem Launcher-Startbildschirm</string>
     <string name="k_factory" formatted="false">Werkseinstellung</string>
     <string name="k_left_try" formatted="false">Prüfen, ob er eigene Codes sendet (meist nicht)</string>
     <string name="k_left_none" formatted="false">Der linke Joystick ist in diesem Auto nicht verfügbar (er sendet dieselben Tasten wie der rechte)</string>
     <string name="b_try" formatted="false">Testen</string>
-    <string name="n_title">Neu in %1$s</string>
+    <string name="n_title">Neu in Version %1$s</string>
     <string name="n_sub" formatted="false">Was sich in dieser Version ändert</string>
-    <string name="n_body" formatted="false">• Einstellungen: neuer Punkt Lizenz; X und Zahnrad wie in den anderen MG4-Apps; helles Symbol beim Tag-Design.</string>
+    <string name="n_body" formatted="false">Das realistische Armaturenbrett folgt dem hellen und dunklen Design.\nTemperaturpfeile immer farbig: orange zum Erhöhen, blau zum Senken.\nDer Werkstattmodus lässt sich für alle Apps über MG4 Store einschalten.\nDas Tag- und Nachtdesign folgt immer MG4 Launcher.</string>
     <string name="s_joy_conflict" formatted="false">Eine andere App nutzt den Joystick</string>
     <string name="s_joy_conflict_sub">%1$s kann dieselben Lenkradtasten übernehmen: schalte den Joystick in der anderen App aus, um ihn mit MG4 Klima zu nutzen</string>
     <string name="s_proj" formatted="false">Klima während Android Auto und CarPlay</string>

@@ -603,7 +603,15 @@ public final class ClimaGuard extends AccessibilityService {
     }
 
     @Override
+    public void onConfigurationChanged(android.content.res.Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        Tema.onConfigurationChanged(this);   // 2.0.2: il launcher ha scritto il tema (UiModeManager) anche a schermata chiusa
+    }
+
+    @Override
     protected void onServiceConnected() {
+        L.pronto(this);   // 2.0.2: i testi servono anche senza schermata (verifiche, finestra pronta, avvisi)
+        Officina.ascolta(this);   // 2.0.2: officina comune con MG4 Store
         panel = Model.sysUiPanel(this);
         hvacPkg = hvacPkg(this);
         hvacMain = hvacMain(this);
@@ -740,6 +748,10 @@ public final class ClimaGuard extends AccessibilityService {
         String at = " · originale comparsa alle " + Store.ms(shownAt);
         if (!Store.replace(this)) {
             Store.event(this, "app clima originale lasciata (sostituzione spenta)" + at);
+            return;
+        }
+        if (Officina.comuneAttiva(this)) {   // 2.0.2
+            Store.event(this, "app clima originale lasciata (officina comune fino al " + Officina.data(Officina.fineComune(this)) + ")" + at);
             return;
         }
         if (Store.bypassed(this)) {

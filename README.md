@@ -32,7 +32,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Clima-2.0.1.apk"><img alt="Scarica / Download 2.0.1" src="https://img.shields.io/badge/Scarica%20%2F%20Download-2.0.1-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Clima-2.0.2.apk"><img alt="Scarica / Download 2.0.2" src="https://img.shields.io/badge/Scarica%20%2F%20Download-2.0.2-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -71,10 +71,16 @@
 <sub><b>Tema notte, solo icone</b> · <i>Night theme, icons only</i></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/realistico.png" alt="Cruscotto realistico" width="100%"><br>
-<sub><b>Cruscotto realistico</b> · <i>Realistic dashboard</i></sub></td>
+<td width="50%" valign="top"><img src="docs/realistico.png" alt="Cruscotto realistico, tema notte" width="100%"><br>
+<sub><b>Cruscotto realistico, notte</b> · <i>Realistic dashboard, night</i></sub></td>
 <td width="50%" valign="top"><img src="docs/raffresca.png" alt="Raffresca: aria azzurra" width="100%"><br>
 <sub><b>Raffresca: aria azzurra</b> · <i>Cooling: blue air</i></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/realistico-giorno.png" alt="Cruscotto realistico, tema giorno" width="100%"><br>
+<sub><b>Cruscotto realistico, giorno</b> · <i>Realistic dashboard, day</i></sub></td>
+<td width="50%" valign="top"><img src="docs/novita-giorno.png" alt="Novità dopo un aggiornamento" width="100%"><br>
+<sub><b>Novità dopo un aggiornamento</b> · <i>What's new after an update</i></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/swi68-guida-destra.png" alt="Guida a destra" width="100%"><br>
@@ -153,7 +159,7 @@ in **Impostazioni → Apertura del clima**.
 **Da computer, con [adb](https://developer.android.com/tools/releases/platform-tools)**
 
 ```bash
-adb install -r -f MG4Clima-2.0.1.apk
+adb install -r -f MG4Clima-2.0.2.apk
 ```
 
 Si può installare anche da [MG4 Store](https://github.com/ernestomicco2026-cell/Store).
@@ -167,7 +173,8 @@ MG4 Clima sostituisce l'app originale solo dopo aver verificato che su quell'aut
 3. Dura circa due minuti: prova i comandi e poi rimette tutto com'era. Se l'auto si muove, si ferma.
 
 Finché la verifica non riesce resta l'app originale. Prima di portare l'auto in officina usa la **Modalità officina**
-(Impostazioni → Strumenti): sospende la sostituzione per 1, 3 o 7 giorni.
+(Impostazioni → Strumenti): sospende la sostituzione per 1, 3 o 7 giorni. MG4 Clima segue anche la modalità officina
+comune attivata da MG4 Store.
 
 ### Aggiornamenti
 
@@ -196,13 +203,17 @@ MG4 Clima è e resterà **gratuito**. Se ti è utile puoi lasciare un'offerta **
 
 ### Versioni
 
+#### 2.0.2
+- **Tema:** giorno e notte seguono sempre MG4 Launcher, anche a schermata aperta; il cruscotto realistico ha anche la versione chiara.
+- **Frecce della temperatura:** sempre colorate, arancione per alzare e blu per abbassare (tolta la voce nelle impostazioni).
+- **Modalità officina:** segue anche quella comune di MG4 Store.
+- **Novità:** finestra al centro dopo un aggiornamento.
+- **Icone e correzioni:** nuove icone per aria esterna e ricircolo; disinstallazione che non si concludeva sulla SWI133; voce Licenza vuota nei controlli.
+
 #### 2.0.1
 - **Impostazioni:** voce Licenza con il testo completo della licenza; X dei pannelli piccola e tonda.
 - **Schermata:** ingranaggio uguale alle altre app MG4.
 - **Icona:** versione chiara con il tema giorno.
-
-#### 2.0.0
-- **Tasti del volante e barra in alto:** gestione riscritta. Il funzionamento non cambia.
 
 ---
 
@@ -247,7 +258,7 @@ can change this in **Settings → Opening the climate**.
 **From a computer, with [adb](https://developer.android.com/tools/releases/platform-tools)**
 
 ```bash
-adb install -r -f MG4Clima-2.0.1.apk
+adb install -r -f MG4Clima-2.0.2.apk
 ```
 
 It can also be installed from [MG4 Store](https://github.com/ernestomicco2026-cell/Store).
@@ -261,7 +272,8 @@ MG4 Clima replaces the original app only after checking that everything works on
 3. It takes about two minutes: it tries the controls, then puts everything back. If the car moves, it stops.
 
 Until the check succeeds the original app stays. Before taking the car to a workshop use **Workshop mode**
-(Settings → Tools): it suspends the replacement for 1, 3 or 7 days.
+(Settings → Tools): it suspends the replacement for 1, 3 or 7 days. MG4 Clima also follows the shared workshop mode
+turned on from MG4 Store.
 
 ### Updates
 
@@ -290,13 +302,17 @@ even **€2** is a precious help. So are a star on the repository or a bug repor
 
 ### Changelog
 
+#### 2.0.2
+- **Theme:** day and night always follow MG4 Launcher, even with the screen open; the realistic dashboard also has a light version.
+- **Temperature arrows:** always in colour, orange to raise and blue to lower (settings item removed).
+- **Workshop mode:** also follows the shared one from MG4 Store.
+- **What's new:** centred window after an update.
+- **Icons and fixes:** new icons for fresh air and recirculation; uninstall not completing on SWI133; empty License item in the checks.
+
 #### 2.0.1
 - **Settings:** License item with the full license text; small round X on panels.
 - **Screen:** gear identical to the other MG4 apps.
 - **Icon:** light version with the day theme.
-
-#### 2.0.0
-- **Steering-wheel keys and top bar:** handling rewritten. Behaviour is unchanged.
 
 ---
 

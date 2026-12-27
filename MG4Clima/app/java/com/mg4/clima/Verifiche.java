@@ -104,6 +104,16 @@ final class Verifiche {
         return b.toString().trim().replace(' ', '+');
     }
 
+    /** 2.0.2: finestra delle novità (scritto dalla schermata). Se nessuno la tocca: già vista per questa versione. */
+    static volatile String novita = null;
+
+    static String novita(Context c) {
+        String n = novita;
+        if (n != null) return n;
+        return Store.newsSeen(c) >= BuildInfo.code(c) ? OK + " già vista per la " + BuildInfo.version(c)
+                : NA + " (non ancora controllata: si controlla all'apertura della schermata)";
+    }
+
     /** 1.5.0: ripristino prima della disinstallazione (scritto da {@link Ripristino}). */
     static volatile String disinstalla = NA + " (disinstallazione non richiesta)";
 
@@ -167,14 +177,64 @@ final class Verifiche {
         return OK + " X e ingranaggio 72 con angoli 22 (ingranaggio del launcher 40×40, colore sub), X piccola 64 tonda (colore testo)";
     }
 
+    // ---- 2.0.2: tema e cruscotto (issue #21) ----------------------------------------------------------------------
+    /** Lettura del tema (1.5.1) + stile del cruscotto, tema in uso e immagini davvero mostrate. */
+    static String tema(Context c, ClimaView v) {
+        String confronto = Tema.confrontoLauncher(c);   // 2.0.2: tema del launcher = tema di Clima
+        if (confronto.startsWith(KO)) return confronto + " · " + Tema.check();
+        String lettura = Tema.check() + " · " + (confronto.startsWith(OK) ? confronto.substring(OK.length() + 1)
+                : confronto.startsWith(NA) ? confronto.substring(NA.length() + 1) : confronto);
+        boolean giorno = Tema.isDay(c);
+        int stile = Store.dashStyle(c);
+        String cruscotto = cruscotto(stile, giorno, v == null ? null : v.varianteMostrata(), v != null && v.isDayTheme());
+        if (cruscotto.startsWith(KO)) return cruscotto + " · lettura del tema: " + lettura;
+        String resto = cruscotto.startsWith(OK) ? cruscotto.substring(OK.length() + 1) : cruscotto.substring(NA.length() + 1);
+        return lettura + " · " + resto;
+    }
+
+    /**
+     * Parte del cruscotto, senza Android (provata nel banco Robolectric): mostrata = null se la schermata non c'è,
+     * "" se non è ancora disegnata, "-" se le immagini non si sono caricate.
+     */
+    static String cruscotto(int stile, boolean temaGiorno, String mostrata, boolean palettaGiorno) {
+        String nome = stile == Store.STYLE_PHOTO ? "realistico" : "disegnato";
+        String attesa = ClimaView.variante(stile, temaGiorno);
+        String inizio = "cruscotto " + nome + " · tema " + (temaGiorno ? "giorno" : "notte");
+        if (mostrata == null) return NA + " " + inizio + " · variante attesa " + attesa + " (schermata non aperta)";
+        if (mostrata.isEmpty()) return NA + " " + inizio + " · variante attesa " + attesa + " (non ancora disegnata)";
+        if (mostrata.equals("-")) return KO + " " + inizio + " · immagini " + attesa + " non caricate (disegno classico)";
+        if (!mostrata.equals(attesa)) return KO + " " + inizio + " · mostrata " + mostrata + " invece di " + attesa;
+        if (palettaGiorno != temaGiorno) return KO + " " + inizio + " · variante " + mostrata + " ma colori " + (palettaGiorno ? "giorno" : "notte");
+        return OK + " " + inizio + " · variante mostrata " + mostrata;
+    }
+
+    // ---- 2.0.2: frecce della temperatura sempre colorate -------------------------------------------------------------
+    static String frecce(ClimaView v) {
+        if (v == null) return NA + " (schermata non aperta) · frecce sempre colorate, nessuna voce nelle impostazioni";
+        return frecce(v.frecciaSu, v.frecciaGiu, v.HEAT, v.FREDDO, v.SUB, v.isDayTheme());
+    }
+
+    /** Senza Android: colori disegnati confrontati con quelli attesi (FF7A3D per alzare, blu freddo per abbassare). */
+    static String frecce(int su, int giu, int caldo, int freddo, int spento, boolean giorno) {
+        String tema = giorno ? "giorno" : "notte";
+        if (su == 0 && giu == 0) return NA + " (frecce non ancora disegnate)";
+        if (su == spento && giu == spento) return NA + " (clima non disponibile: frecce grigie) · tema " + tema;
+        if (su == 0xFFFF7A3D && caldo == 0xFFFF7A3D && giu == freddo)
+            return OK + " alza FF7A3D, abbassa " + hex(giu) + " · tema " + tema + " · sempre colorate";
+        return KO + " alza " + hex(su) + ", abbassa " + hex(giu) + " (attesi FF7A3D e " + hex(freddo) + ") · tema " + tema;
+    }
+
+    private static String hex(int c) {
+        return String.format(java.util.Locale.ROOT, "%06X", c & 0xFFFFFF);
+    }
+
     // ---- 2.0.1: licenza ------------------------------------------------------------------------------------------
     /** ✓ se il testo della licenza nell'APK si apre ed è la GPL 3, e la voce Licenza ha il suo testo. */
     static String licenza(Context c) {
         String t = ClimaActivity.leggiLicenza(c);
         if (t == null) return KO + " testo della licenza assente dall'APK (assets/LICENSE)";
         if (!t.contains("GNU GENERAL PUBLIC LICENSE") || !t.contains("Version 3")) return KO + " assets/LICENSE non è la GNU GPL 3";
-        String voce = L.s(R.string.s_license);
-        if (voce == null || voce.isEmpty()) return KO + " voce Licenza senza testo";
+        if (!L.haTesto(c, R.string.s_license)) return KO + " voce Licenza senza testo";
         return OK + " GPL-3.0-or-later, testo completo nell'APK (" + t.length() + " caratteri), voce Licenza in Strumenti";
     }
 
@@ -231,6 +291,7 @@ final class Verifiche {
 
     /** Tutte le righe, per la diagnostica e i log. Thread qualsiasi. */
     static String lines(Context c) {
+        L.pronto(c);   // 2.0.2: senza schermata aperta i testi non erano pronti e la voce Licenza risultava vuota
         StringBuilder sb = new StringBuilder();
         ClimaActivity a = ClimaActivity.current();
         sb.append("verifica.lato = ").append(lato(c, a == null ? null : a.climaView(), "schermata")).append('\n');
@@ -245,14 +306,18 @@ final class Verifiche {
         sb.append("verifica.log = ").append(LogSend.ruleCheck(c)).append('\n');
         sb.append("verifica.rete = ").append(Rete.check(c)).append('\n');   // 1.5.0
         sb.append("verifica.aggiornamento = ").append(Updater.shaCheck).append('\n');   // 1.5.3
-        sb.append("verifica.tema = ").append(Tema.check()).append('\n');   // 1.5.1
+        sb.append("verifica.tema = ").append(tema(c, a == null ? Pannello.view() : a.climaView())).append('\n');   // 1.5.1, 2.0.2
         sb.append("verifica.rumore = ").append(Verifiche.OK).append(" righe ripetute tenute fuori in questo avvio: sistema riavviato ")
                 .append(Store.deadHidden).append(", errori di rete ").append(Store.netHidden).append('\n');   // 1.5.1
         sb.append("verifica.volante = ").append(volante()).append('\n');   // 2.0.0 (2.0.1: prima verifica.tasti)
         sb.append("verifica.swipe = ").append(swipe(c)).append('\n');   // 2.0.1
         sb.append("verifica.tasti = ").append(tasti()).append('\n');   // 2.0.1: X e ingranaggio (regola comune)
+        sb.append("verifica.testi = ").append(L.verifica(c)).append('\n');   // 2.0.2
         sb.append("verifica.licenza = ").append(licenza(c)).append('\n');   // 2.0.1
         sb.append("verifica.icone = ").append(icone(c)).append('\n');   // 2.0.1
+        sb.append("verifica.frecce = ").append(frecce(a == null ? Pannello.view() : a.climaView())).append('\n');   // 2.0.2
+        sb.append("verifica.officina = ").append(Officina.verifica(c)).append('\n');   // 2.0.2
+        sb.append("verifica.novita = ").append(novita(c)).append('\n');   // 2.0.2
         sb.append("verifica.barra = ").append(barra).append('\n');   // 2.0.0
         sb.append("verifica.disinstalla = ").append(disinstalla).append('\n');   // 1.5.0
         return sb.toString();
