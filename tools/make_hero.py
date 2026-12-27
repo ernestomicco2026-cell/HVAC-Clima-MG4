@@ -4,7 +4,8 @@
 """Immagine di testa del README di MG4 Clima: docs/hero.png (1920x720). Stessa copertina dei launcher (SWI132).
 
 Uso:  python3 tools/make_hero.py [SCHERMATA_NOTTE SCHERMATA_GIORNO [uscita]]
-      di serie: docs/notte-scritte.png e docs/giorno-scritte.png → docs/hero.png
+      di serie: docs/2.0.2-scritte-notte.png e docs/2.0.2-realistico-giorno.png → docs/hero.png
+      In basso a sinistra le due icone dell'app, chiara e scura (tools/icona/ic_clima_giorno-192.png e ic_clima-192.png).
 
 Le due schermate sono quelle di MG4 Clima (1920x720, le stesse di docs/). Vanno dentro una cornice che ricorda lo
 schermo dell'auto, con i colori della palette MG4 (come nel launcher). Nessun logo MG/SAIC: solo il nome dell'app e
@@ -76,8 +77,8 @@ def shadow(size, blur=28, alpha=150):
 
 def main():
     docs = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
-    night = sys.argv[1] if len(sys.argv) > 1 else os.path.join(docs, "notte-scritte.png")
-    day = sys.argv[2] if len(sys.argv) > 2 else os.path.join(docs, "giorno-scritte.png")
+    night = sys.argv[1] if len(sys.argv) > 1 else os.path.join(docs, "2.0.2-scritte-notte.png")
+    day = sys.argv[2] if len(sys.argv) > 2 else os.path.join(docs, "2.0.2-realistico-giorno.png")
     out = sys.argv[3] if len(sys.argv) > 3 else os.path.join(docs, "hero.png")
 
     hero = Image.new("RGBA", (W, H), BG + (255,))
@@ -108,6 +109,13 @@ def main():
     d.text((x, 420), "per la tua MG4", font=regular(38), fill=TEXT)
     d.text((x, 488), "A Tesla-style climate screen", font=italic(32), fill=SUB)
     d.text((x, 530), "for your MG4", font=italic(32), fill=SUB)
+    # icone dell'app, scura e chiara (seguono il tema nel launcher e nello Store)
+    icone = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icona")
+    for i, n in enumerate(("ic_clima-192.png", "ic_clima_giorno-192.png")):
+        p = os.path.join(icone, n)
+        if os.path.exists(p):
+            ic = Image.open(p).convert("RGBA").resize((88, 88), Image.LANCZOS)
+            hero.alpha_composite(ic, (x + i * 108, 596))
 
     hero.convert("RGB").save(out, optimize=True)
     print("scritta", os.path.normpath(out))

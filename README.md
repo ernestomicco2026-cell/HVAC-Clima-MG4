@@ -1,4 +1,4 @@
-# MG4 Clima — HVAC
+# MG4 Clima
 
 <p align="center"><img src="docs/hero.png" alt="MG4 Clima per l'infotainment MG4 SWI68, SWI69, SWI132 e SWI133, tema notte e giorno (simulazione) · MG4 Clima for the MG4 SWI68, SWI69, SWI132 and SWI133 infotainment, night and day theme (mock-up)" width="100%"></p>
 
@@ -15,7 +15,8 @@
 <p align="center">
 🇮🇹 <a href="#italiano">Italiano</a> · 🇬🇧 <a href="#english">English</a> ·
 <a href="#quale-versione-installare--which-version-should-i-install">Quale versione? / Which version?</a> ·
-<a href="#versioni">Novità</a> / <a href="#changelog">What's new</a>
+<a href="#versioni">Novità</a> / <a href="#changelog">What's new</a> ·
+<a href="CHANGELOG.md">Versioni precedenti / Older versions</a>
 </p>
 
 > ⚠️ **Compatibilità / Compatibility:** **un unico APK** per **SWI68 SAIC 1.0+**, **SWI69 Color Radio**, **SWI132** e
@@ -41,28 +42,28 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/giorno-scritte.png" alt="Tema giorno con le scritte" width="100%"><br>
+<td width="50%" valign="top"><img src="docs/2.0.2-scritte-giorno.png" alt="Tema giorno con le scritte · Day theme with labels" width="100%"><br>
 <sub><b>Tema giorno con le scritte</b> · <i>Day theme with labels</i></sub></td>
-<td width="50%" valign="top"><img src="docs/notte-icone.png" alt="Tema notte, solo icone" width="100%"><br>
+<td width="50%" valign="top"><img src="docs/2.0.2-icone-notte.png" alt="Tema notte, solo icone · Night theme, icons only" width="100%"><br>
 <sub><b>Tema notte, solo icone</b> · <i>Night theme, icons only</i></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/realistico.png" alt="Cruscotto realistico, tema notte" width="100%"><br>
-<sub><b>Cruscotto realistico, notte</b> · <i>Realistic dashboard, night</i></sub></td>
-<td width="50%" valign="top"><img src="docs/raffresca.png" alt="Raffresca: aria azzurra" width="100%"><br>
+<td width="50%" valign="top"><img src="docs/2.0.2-realistico-giorno.png" alt="Cruscotto realistico, ora anche chiaro · Realistic dashboard, now also light" width="100%"><br>
+<sub><b>Cruscotto realistico, ora anche chiaro</b> · <i>Realistic dashboard, now also light</i></sub></td>
+<td width="50%" valign="top"><img src="docs/2.0.2-raffresca-notte.png" alt="Raffresca: aria azzurra · Cooling: blue air" width="100%"><br>
 <sub><b>Raffresca: aria azzurra</b> · <i>Cooling: blue air</i></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/realistico-giorno.png" alt="Cruscotto realistico, tema giorno" width="100%"><br>
-<sub><b>Cruscotto realistico, giorno</b> · <i>Realistic dashboard, day</i></sub></td>
-<td width="50%" valign="top"><img src="docs/novita-giorno.png" alt="Novità dopo un aggiornamento" width="100%"><br>
-<sub><b>Novità dopo un aggiornamento</b> · <i>What's new after an update</i></sub></td>
+<td width="50%" valign="top"><img src="docs/2.0.2-guida-destra-giorno.png" alt="Guida a destra · Right-hand drive" width="100%"><br>
+<sub><b>Guida a destra</b> · <i>Right-hand drive</i></sub></td>
+<td width="50%" valign="top"><img src="docs/2.0.2-sbrinamento-notte.png" alt="Sbrinamento rapido acceso · Quick defrost on" width="100%"><br>
+<sub><b>Sbrinamento rapido acceso</b> · <i>Quick defrost on</i></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/swi68-guida-destra.png" alt="Guida a destra" width="100%"><br>
-<sub><b>Guida a destra</b> · <i>Right-hand drive</i></sub></td>
-<td width="50%" valign="top"><img src="docs/sbrinamento-rapido-acceso-notte.png" alt="Sbrinamento rapido acceso" width="100%"><br>
-<sub><b>Sbrinamento rapido acceso</b> · <i>Quick defrost on</i></sub></td>
+<td width="50%" valign="top"><img src="docs/2.0.2-novita-giorno.png" alt="Novità dopo un aggiornamento · What's new after an update" width="100%"><br>
+<sub><b>Novità dopo un aggiornamento</b> · <i>What's new after an update</i></sub></td>
+<td width="50%" valign="top"><img src="docs/2.0.2-sistema-notte.png" alt="Impostazioni: Licenza e Disinstalla · Settings: License and Uninstall" width="100%"><br>
+<sub><b>Impostazioni: Licenza e Disinstalla</b> · <i>Settings: License and Uninstall</i></sub></td>
 </tr>
 </table>
 
@@ -85,14 +86,6 @@ Il software della tua auto è scritto in **Impostazioni**, sotto il titolo · Yo
 
 ---
 
-## Video recensione / Video review
-
-<a href="https://www.youtube.com/watch?v=AvaCQh5QNcQ"><img width="640" alt="Video recensione di MG4 Clima su YouTube · MG4 Clima video review on YouTube" src="https://img.youtube.com/vi/AvaCQh5QNcQ/hqdefault.jpg" /></a>
-
-**[E il climatizzatore diventa in stile Tesla](https://www.youtube.com/watch?v=AvaCQh5QNcQ)**, la recensione di Ciro "Kankunen" Cunato su YouTube (in italiano). Grazie! ·
-MG4 Clima review by Ciro "Kankunen" Cunato on YouTube (in Italian). Thank you!
-
----
 
 ## Italiano
 
@@ -127,6 +120,9 @@ in **Impostazioni → Apertura del clima**.
 
 ### Installazione
 
+**Da MG4 Store** (il modo più semplice): apri [MG4 Store](https://github.com/ernestomicco2026-cell/Store), scegli
+MG4 Clima e premi **Installa**. Da lì arrivano anche gli aggiornamenti.
+
 **Da chiavetta USB**
 1. Scarica l'APK con il pulsante in alto e copialo su una chiavetta **FAT32** o **exFAT**.
 2. Nell'auto apri un file manager e tocca l'APK.
@@ -137,8 +133,6 @@ in **Impostazioni → Apertura del clima**.
 ```bash
 adb install -r -f MG4Clima-2.0.2.apk
 ```
-
-Si può installare anche da [MG4 Store](https://github.com/ernestomicco2026-cell/Store).
 
 ### Prima verifica
 
@@ -156,6 +150,7 @@ comune attivata da MG4 Store.
 
 MG4 Clima controlla da sola se c'è una versione nuova. In Wi-Fi la scarica; con la connessione dati dell'auto prima chiede.
 Prima di installare controlla dimensione, SHA-256 e firma. Per problemi seri può aggiornarsi da sola, solo ad auto ferma.
+Gli aggiornamenti si trovano anche in MG4 Store.
 
 ### Tornare al clima originale
 
@@ -180,16 +175,18 @@ MG4 Clima è e resterà **gratuito**. Se ti è utile puoi lasciare un'offerta **
 ### Versioni
 
 #### 2.0.2
+**Novità**
 - **Tema:** giorno e notte seguono sempre MG4 Launcher, anche a schermata aperta; il cruscotto realistico ha anche la versione chiara.
 - **Frecce della temperatura:** sempre colorate, arancione per alzare e blu per abbassare (tolta la voce nelle impostazioni).
 - **Modalità officina:** segue anche quella comune di MG4 Store.
 - **Novità:** finestra al centro dopo un aggiornamento.
-- **Icone e correzioni:** nuove icone per aria esterna e ricircolo; disinstallazione che non si concludeva sulla SWI133; voce Licenza vuota nei controlli.
+- **Icone:** nuove icone per aria esterna e ricircolo.
 
-#### 2.0.1
-- **Impostazioni:** voce Licenza con il testo completo della licenza; X dei pannelli piccola e tonda.
-- **Schermata:** ingranaggio uguale alle altre app MG4.
-- **Icona:** versione chiara con il tema giorno.
+**Correzioni**
+- Disinstallazione che non si concludeva sulla SWI133.
+- Voce Licenza vuota nei controlli.
+
+Versioni precedenti: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -226,6 +223,9 @@ can change this in **Settings → Opening the climate**.
 
 ### Installation
 
+**From MG4 Store** (the easiest way): open [MG4 Store](https://github.com/ernestomicco2026-cell/Store), choose
+MG4 Clima and press **Install**. Updates come from there too.
+
 **From a USB stick**
 1. Download the APK with the button at the top and copy it to a **FAT32** or **exFAT** stick.
 2. In the car, open a file manager and tap the APK.
@@ -236,8 +236,6 @@ can change this in **Settings → Opening the climate**.
 ```bash
 adb install -r -f MG4Clima-2.0.2.apk
 ```
-
-It can also be installed from [MG4 Store](https://github.com/ernestomicco2026-cell/Store).
 
 ### First check
 
@@ -255,6 +253,7 @@ turned on from MG4 Store.
 
 MG4 Clima checks for new versions by itself. On Wi-Fi it downloads them; on the car's mobile data it asks first. Before
 installing it checks size, SHA-256 and signature. For serious problems it can update itself, only with the car stopped.
+Updates are also available in MG4 Store.
 
 ### Going back to the original climate
 
@@ -279,29 +278,35 @@ even **€2** is a precious help. So are a star on the repository or a bug repor
 ### Changelog
 
 #### 2.0.2
+**New**
 - **Theme:** day and night always follow MG4 Launcher, even with the screen open; the realistic dashboard also has a light version.
 - **Temperature arrows:** always in colour, orange to raise and blue to lower (settings item removed).
 - **Workshop mode:** also follows the shared one from MG4 Store.
 - **What's new:** centred window after an update.
-- **Icons and fixes:** new icons for fresh air and recirculation; uninstall not completing on SWI133; empty License item in the checks.
+- **Icons:** new icons for fresh air and recirculation.
 
-#### 2.0.1
-- **Settings:** License item with the full license text; small round X on panels.
-- **Screen:** gear identical to the other MG4 apps.
-- **Icon:** light version with the day theme.
+**Fixes**
+- Uninstall not completing on SWI133.
+- Empty License item in the checks.
+
+Older versions: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
-## Note / Notes
+## Ringraziamenti / Thanks
 
-- Per compilare: `cd MG4Clima && ./build.sh`, istruzioni in [`CLAUDE.md`](CLAUDE.md) · To build: `cd MG4Clima && ./build.sh`, instructions in [`CLAUDE.md`](CLAUDE.md) (in Italian).
-- Il cruscotto realistico deriva da una foto di una MG4; marchi e immagini appartengono ai rispettivi proprietari · The realistic dashboard comes from a photo of an MG4; trademarks and images belong to their respective owners.
-- Icone nello stile ISO 2575; lettere in carattere Inter (licenza OFL) · Icons in the ISO 2575 style; letters in the Inter typeface (OFL licence).
+<a href="https://www.youtube.com/watch?v=AvaCQh5QNcQ"><img width="640" alt="Video recensione di MG4 Clima su YouTube · MG4 Clima video review on YouTube" src="https://img.youtube.com/vi/AvaCQh5QNcQ/hqdefault.jpg" /></a>
+
+**[E il climatizzatore diventa in stile Tesla](https://www.youtube.com/watch?v=AvaCQh5QNcQ)**, la recensione di Ciro "Kankunen" Cunato su YouTube (in italiano). Grazie! ·
+MG4 Clima review by Ciro "Kankunen" Cunato on YouTube (in Italian). Thank you!
+
+Grazie a chi manda i log e apre le segnalazioni: è così che MG4 Clima funziona su tutte le MG4 ·
+Thanks to everyone who sends logs and opens issues: that is how MG4 Clima works on every MG4.
 
 ---
 
 ## Licenza / License
 
-**IT:** MG4 Clima è software libero: il codice di questo repository è pubblicato con licenza [GNU GPL-3.0 o successive (GPL-3.0-or-later)](LICENSE). Puoi usarlo, studiarlo, modificarlo e ridistribuirlo, a condizione di mantenere la stessa licenza, i crediti e il codice sorgente pubblico. È fornito senza alcuna garanzia. Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi. Marchi, loghi, file e materiali di terzi (compresi quelli di MG e SAIC) restano dei rispettivi proprietari. Il carattere Inter resta con licenza OFL.
+**IT:** MG4 Clima è software libero: il codice di questo repository è pubblicato con licenza [GNU GPL-3.0 o successive (GPL-3.0-or-later)](LICENSE). Puoi usarlo, studiarlo, modificarlo e ridistribuirlo, a condizione di mantenere la stessa licenza, i crediti e il codice sorgente pubblico. È fornito senza alcuna garanzia. Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi. Marchi, loghi, file e materiali di terzi (compresi quelli di MG e SAIC) restano dei rispettivi proprietari. Il cruscotto realistico deriva da una foto di una MG4; le icone sono nello stile ISO 2575; il carattere Inter resta con licenza OFL. Per compilare: `cd MG4Clima && ./build.sh`, istruzioni in [`CLAUDE.md`](CLAUDE.md).
 
-**EN:** MG4 Clima is free software: the code in this repository is released under the [GNU GPL-3.0 or later (GPL-3.0-or-later)](LICENSE) license. You may use, study, modify and redistribute it, provided you keep the same license, the credits and the source code public. It comes with no warranty. Copyright © 2026 ernestomicco2026-cell and the authors of the contributions. Third-party trademarks, logos, files and materials (including those of MG and SAIC) belong to their owners. The Inter typeface remains under the OFL license.
+**EN:** MG4 Clima is free software: the code in this repository is released under the [GNU GPL-3.0 or later (GPL-3.0-or-later)](LICENSE) license. You may use, study, modify and redistribute it, provided you keep the same license, the credits and the source code public. It comes with no warranty. Copyright © 2026 ernestomicco2026-cell and the authors of the contributions. Third-party trademarks, logos, files and materials (including those of MG and SAIC) belong to their owners. The realistic dashboard comes from a photo of an MG4; the icons follow the ISO 2575 style; the Inter typeface remains under the OFL license. To build: `cd MG4Clima && ./build.sh`, instructions in [`CLAUDE.md`](CLAUDE.md) (in Italian).
