@@ -180,9 +180,11 @@ final class Verifiche {
     // ---- 2.0.2: tema e cruscotto (issue #21) ----------------------------------------------------------------------
     /** Lettura del tema (1.5.1) + stile del cruscotto, tema in uso e immagini davvero mostrate. */
     static String tema(Context c, ClimaView v) {
+        String chiave = Tema.verificaChiave(c);   // 2.0.3: chiave comune mg4_tema
+        if (chiave.startsWith(KO)) return chiave + " · " + Tema.check();
         String confronto = Tema.confrontoLauncher(c);   // 2.0.2: tema del launcher = tema di Clima
         if (confronto.startsWith(KO)) return confronto + " · " + Tema.check();
-        String lettura = Tema.check() + " · " + (confronto.startsWith(OK) ? confronto.substring(OK.length() + 1)
+        String lettura = Tema.check() + " · " + chiave.substring(chiave.startsWith(OK) ? OK.length() + 1 : NA.length() + 1) + " · " + (confronto.startsWith(OK) ? confronto.substring(OK.length() + 1)
                 : confronto.startsWith(NA) ? confronto.substring(NA.length() + 1) : confronto);
         boolean giorno = Tema.isDay(c);
         int stile = Store.dashStyle(c);
@@ -316,6 +318,7 @@ final class Verifiche {
         sb.append("verifica.licenza = ").append(licenza(c)).append('\n');   // 2.0.1
         sb.append("verifica.icone = ").append(icone(c)).append('\n');   // 2.0.1
         sb.append("verifica.frecce = ").append(frecce(a == null ? Pannello.view() : a.climaView())).append('\n');   // 2.0.2
+        sb.append("verifica.salta = ").append(Updater.verificaSalta(c)).append('\n');   // 2.0.3
         sb.append("verifica.officina = ").append(Officina.verifica(c)).append('\n');   // 2.0.2
         sb.append("verifica.novita = ").append(novita(c)).append('\n');   // 2.0.2
         sb.append("verifica.barra = ").append(barra).append('\n');   // 2.0.0

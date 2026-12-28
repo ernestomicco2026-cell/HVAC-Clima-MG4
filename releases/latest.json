@@ -1,9 +1,9 @@
 {
   "MG4Clima": {
-    "version": "2.0.2",
-    "apk": "releases/MG4Clima-2.0.2.apk",
-    "size": 741132,
-    "sha256": "eab7291839f953d3b311a20947b52cf9eb3bf6406c429c5c0e6b2556d1b6958d",
-    "notes": "Tema giorno/notte che segue sempre MG4 Launcher; cruscotto realistico anche chiaro; frecce della temperatura sempre colorate; officina comune con MG4 Store; novità al centro; nuove icone del ricircolo; correzioni della disinstallazione e della voce Licenza."
+    "version": "2.0.3",
+    "apk": "releases/MG4Clima-2.0.3.apk",
+    "size": 749324,
+    "sha256": "29f512c81819903fc9107dde2c4a075e1c9fc62641afaef897039fb5a4674d34",
+    "notes": "Il tema segue MG4 Launcher anche quando cambia mentre Clima è aperto; modalità officina unica per tutte le app MG4, attivabile da Clima; rispetta «Salta questa versione» di MG4 Store."
   }
 }

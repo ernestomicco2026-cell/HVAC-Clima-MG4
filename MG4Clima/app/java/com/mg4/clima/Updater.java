@@ -45,6 +45,9 @@ final class Updater {
         String version = "", notes = "", apk = "", sha256 = "", minima = "";
         long size;
         boolean newer;
+        /** 2.0.3: versione saltata in MG4 Store (mg4_salta_com.mg4.clima) e valore letto della chiave. */
+        boolean saltata;
+        String salto = "";
     }
 
     interface Listener {
@@ -180,6 +183,14 @@ final class Updater {
 
     private void start(Release r, String cosa) {
         if (busy || r == null || r.apk.isEmpty()) return;
+        if (Officina.attiva(ctx)) {   // 2.0.3: in officina niente aggiornamenti (ripartono alla fine)
+            Store.event(ctx, "aggiornamenti: rimandato (officina) · " + cosa + " " + r.version);
+            return;
+        }
+        if (!cosa.endsWith("obbligatorio") && SaltaRegole.saltata(salto(ctx), r.version)) {   // 2.0.3: saltata in MG4 Store (riletta adesso)
+            Store.event(ctx, "aggiornamenti: " + r.version + " saltata in MG4 Store: non installata");
+            return;
+        }
         if (r.sha256.isEmpty()) {   // 1.5.3: senza sha256 non si scarica e non si installa (Wi-Fi o dati)
             shaCheck = Verifiche.OK + " " + cosa + " " + r.version + " rifiutato: sha256 mancante in latest.json";
             Store.event(ctx, "aggiornamenti: sha256 mancante: non installato (" + cosa + " " + r.version + ")");
@@ -254,6 +265,14 @@ final class Updater {
             Ask a = waiting;
             if (a == null || busy) return;
             if (!Rete.now(ctx).wifi()) return;
+            if (Officina.attiva(ctx)) return;   // 2.0.3: si riprende alla fine dell'officina
+            if (!a.cosa.endsWith("obbligatorio") && SaltaRegole.saltata(salto(ctx), a.r.version)) {   // 2.0.3
+                waiting = null;
+                question = null;
+                Rete.cancelWifiJob(ctx);
+                Store.event(ctx, "aggiornamenti: " + a.r.version + " saltata in MG4 Store: scaricamento in attesa annullato");
+                return;
+            }
             waiting = null;
             question = null;
             Rete.cancelWifiJob(ctx);
@@ -390,7 +409,42 @@ final class Updater {
         r.minima = o.optString("minima", "");
         r.size = o.optLong("size", 0);
         r.newer = !r.apk.isEmpty() && compare(r.version, BuildInfo.version(ctx)) > 0;
+        r.salto = salto(ctx);
+        r.saltata = SaltaRegole.saltata(r.salto, r.version);
         return r;
+    }
+
+    /** 2.0.3: versione saltata dall'utente in MG4 Store ("" se nessuna). Settings.Global: si legge sempre. */
+    static String salto(Context ctx) {
+        try {
+            String v = android.provider.Settings.Global.getString(ctx.getContentResolver(), SaltaRegole.PREFISSO + ctx.getPackageName());
+            return v == null ? "" : v.trim();
+        } catch (Throwable e) {
+            return "";
+        }
+    }
+
+    /** 2.0.3: la versione è saltata adesso (chiave riletta) e non è obbligatoria (minima più nuova dell'installata). */
+    static boolean saltataOra(Context ctx, Release r) {
+        if (r == null) return false;
+        boolean obbl = !r.minima.isEmpty() && compare(BuildInfo.version(ctx), r.minima) < 0;
+        return !SaltaRegole.proporre(r.newer, SaltaRegole.saltata(salto(ctx), r.version), obbl) && r.newer;
+    }
+
+    /** 2.0.3: riga verifica.salta (chiave, ultima versione, esito). */
+    static String verificaSalta(Context ctx) {
+        String k = salto(ctx);
+        Release r = Remote.latest();
+        if (r == null) return Verifiche.NA + " mg4_salta=" + (k.isEmpty() ? "vuota" : k) + " · ultima versione non ancora letta";
+        boolean salt = SaltaRegole.saltata(k, r.version);
+        boolean obbl = !r.minima.isEmpty() && compare(BuildInfo.version(ctx), r.minima) < 0;
+        Updater u = instance;
+        Ask w = u == null ? null : u.waiting, q = u == null ? null : u.question;
+        if (salt && !obbl && ((w != null && w.r.version.equals(r.version)) || (q != null && q.r.version.equals(r.version))))
+            return Verifiche.KO + " mg4_salta=" + k + " · " + r.version + " saltata ma ancora in attesa di scaricamento";
+        return Verifiche.OK + " mg4_salta=" + (k.isEmpty() ? "vuota" : k) + " · ultima " + r.version
+                + (r.newer ? (salt ? (obbl ? " · saltata ma obbligatoria: si installa" : " · saltata: non proposta") : " · proposta")
+                : " · già installata");
     }
 
     /** 1.4.2: il file scaricato è firmato con la stessa chiave dell'app installata. */

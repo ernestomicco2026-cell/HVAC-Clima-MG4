@@ -61,6 +61,14 @@ final class Remote {
         }, FIRST_MS);
     }
 
+    /** 2.0.3: controllo completo su un thread di sfondo (mai sul thread principale né dentro un lock). */
+    static void checkSoon(Context ctx) {
+        final Context app = ctx.getApplicationContext();
+        Handler b = bg;
+        if (b != null) b.post(() -> checkNow(app));
+        else new Thread(() -> checkNow(app), "mg4-clima-controllo").start();
+    }
+
     /** Controllo completo (thread di sfondo). */
     static void checkNow(Context ctx) {
         checkUpdate(ctx);
@@ -96,7 +104,7 @@ final class Remote {
                 return;
             }
             if (!forced) {
-                updState = base + " · nuova versione disponibile (avviso)";
+                updState = base + (r.saltata ? " · nuova versione saltata in MG4 Store (non proposta)" : " · nuova versione disponibile (avviso)");
                 return;
             }
             forced(ctx, r, base);
@@ -108,6 +116,10 @@ final class Remote {
 
     /** Aggiornamento forzato: auto ferma, file completo e verificato, al massimo 3 tentativi per versione. */
     private static void forced(Context ctx, Updater.Release r, String base) {
+        if (Officina.attiva(ctx)) {   // 2.0.3: anche l'obbligatorio aspetta la fine dell'officina
+            updState = base + " · forzato: rimandato (officina)";
+            return;
+        }
         int tries = Store.forcedTries(ctx, r.version);
         if (tries >= MAX_TRIES) {
             updState = base + " · forzato: fermo dopo " + tries + " tentativi non riusciti (resta l'avviso)";

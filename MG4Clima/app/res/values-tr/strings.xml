@@ -117,21 +117,26 @@
     <string name="b_cancel" formatted="false">İptal</string>
     <string name="c_update" formatted="false">Güncelleme</string>
     <string name="c_update_msg">MG4 Klima %1$s yüklensin mi? Ekran birkaç saniye kapanır.</string>
-    <string name="b_activate" formatted="false">Etkinleştir</string>
     <string name="s_verify" formatted="false">Klima uygulamasını doğrula</string>
     <string name="s_verify_sub" formatted="false">Orijinal klima uygulamasının yeni sürümü henüz tanınmıyor: komutları deniyorum, çalışırsa uygulamayı değiştiriyorum. Araç durmuş, klima kapalı olmalı.</string>
     <string name="c_verify_msg" formatted="false">Klima komutlarını orijinal uygulamada deniyorum, çalışırsa MG4 Klima ile değiştiriyorum. Yaklaşık iki dakika sürer. Test her şeyi eski haline getirir.</string>
     <string name="a_verify_ok">Doğrulama başarılı: klima uygulaması %1$s tanındı</string>
     <string name="a_verify_fail">%1$s için doğrulama başarısız: orijinal uygulama kalıyor</string>
     <string name="s_officina" formatted="false">Atölye modu</string>
-    <string name="s_officina_sub" formatted="false">MG4 Klima değişimini birkaç gün durdurur, böylece servis orijinal klima uygulamasını görür. Sonra her şey kendiliğinden geri döner.</string>
-    <string name="s_theme_launcher" formatted="false">MG4 Launcher temasını izler (gündüz ve gece başlatıcı ayarlarından seçilir).</string>
-    <string name="s_officina_comune">Ortak atölye modu %1$s tarihine kadar aktif (MG4 Store\'dan): MG4 Klima orijinal klima uygulamasının yerini almaz.</string>
+    <string name="s_theme_launcher" formatted="false">Tema MG4 Launcher\'ı izler</string>
+    <string name="o_title" formatted="false">Atölye modu (tüm MG4 uygulamaları)</string>
+    <string name="o_sub" formatted="false">Orijinal MG uygulamalarını geri getirir ve tüm MG4 uygulamalarının güncellemelerini ve uyarılarını durdurur.</string>
+    <string name="o_on">%1$s %2$s saatine kadar açık</string>
+    <string name="o_activate" formatted="false">Aç</string>
+    <string name="o_end" formatted="false">Bitir</string>
+    <string name="o_store" formatted="false">MG4 Store\'u aç</string>
+    <string name="o_store_missing" formatted="false">MG4 Store yüklü değil.</string>
+    <string name="o_confirm_title" formatted="false">Tüm MG4 uygulamaları için atölye modu açılsın mı?</string>
+    <string name="o_confirm_msg" formatted="false">• Orijinal MG uygulamaları geri gelir (klima da).\n• Güncelleme, yenilik penceresi veya uyarı yok.\n• Sonunda her şey kendiliğinden eski haline döner; buradan daha önce bitirebilirsin.</string>
+    <string name="o_not_written" formatted="false">Atölye modu buradan açılamadı: MG4 Store\'u kullan.</string>
     <string name="s_officina_1" formatted="false">1 gün</string>
     <string name="s_officina_3" formatted="false">3 gün</string>
     <string name="s_officina_7" formatted="false">7 gün</string>
-    <string name="s_officina_on">%1$s tarihine kadar aktif</string>
-    <string name="c_officina_msg">%1$d gün boyunca MG4 Klima orijinal klima uygulamasını değiştirmez. Bu ekrandan istediğin zaman iptal edebilirsin.</string>
     <string name="s_swipe" formatted="false">Kaydırarak kapat</string>
     <string name="s_swipe_sub" formatted="false">Ana ekrana dönmek için panelde veya ekran kenarından dikey kaydır</string>
     <string name="s_swipe_off" formatted="false">Kapalı</string>
@@ -162,6 +167,8 @@
     <string name="b_uninstall" formatted="false">Kaldır</string>
     <string name="c_uninstall_msg" formatted="false">MG4 Klima kaldırılsın mı? Aracın orijinal klima uygulaması olduğu gibi kalır.</string>
     <string name="a_uninstall_failed">Kaldırma başarısız (%1$s). MG4 Store\'dan kaldır: MG4 Store\'u aç, MG4 Klima\'yı seç ve Kaldır\'a bas.</string>
+    <string name="u_officina" formatted="false">Atölye modu açık: güncellemeler bitince devam eder.</string>
+    <string name="u_skipped">%1$s sürümü MG4 Store\'da atlandı: önerilmez. Sonraki önerilir.</string>
     <string name="a_uninstall_code">kod %1$d</string>
     <string name="a_uninstall_noanswer" formatted="false">sistemden yanıt yok</string>
     <string name="s_license" formatted="false">Lisans</string>
@@ -209,7 +216,7 @@
     <string name="b_try" formatted="false">Dene</string>
     <string name="n_title">%1$s sürümündeki yenilikler</string>
     <string name="n_sub" formatted="false">Bu sürümde neler değişiyor</string>
-    <string name="n_body" formatted="false">Gerçekçi gösterge paneli açık ve koyu temayı izler.\nSıcaklık okları her zaman renkli: artırmak için turuncu, azaltmak için mavi.\nAtölye modu tüm uygulamalar için MG4 Store\'dan açılabilir.\nGündüz ve gece teması her zaman MG4 Launcher\'ı izler.</string>
+    <string name="n_body" formatted="false">Tema, Klima açıkken değişse bile MG4 Launcher\'ı izler.\nTüm MG4 uygulamaları için tek atölye modu, buradan açılabilir.</string>
     <string name="s_joy_conflict" formatted="false">Başka bir uygulama joysticki kullanıyor</string>
     <string name="s_joy_conflict_sub">%1$s aynı direksiyon tuşlarını alabilir: MG4 Klima ile kullanmak için diğer uygulamada joysticki kapat</string>
     <string name="s_proj" formatted="false">Android Auto ve CarPlay sırasında klima</string>

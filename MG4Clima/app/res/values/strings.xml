@@ -117,21 +117,26 @@
     <string name="b_cancel" formatted="false">Cancel</string>
     <string name="c_update" formatted="false">Update</string>
     <string name="c_update_msg">Install MG4 Climate %1$s? The screen closes for a few seconds.</string>
-    <string name="b_activate" formatted="false">Activate</string>
     <string name="s_verify" formatted="false">Verify climate app</string>
     <string name="s_verify_sub" formatted="false">A new version of the original climate app isn\'t recognised yet: I test the commands and, if they work, replace it. Car stopped and climate off.</string>
     <string name="c_verify_msg" formatted="false">I test the climate commands on the original app and, if they work, replace it with MG4 Climate. It takes about two minutes. The test puts everything back as it was.</string>
     <string name="a_verify_ok">Verification passed: climate app %1$s recognised</string>
     <string name="a_verify_fail">Verification failed for %1$s: keeping the original app</string>
     <string name="s_officina" formatted="false">Workshop mode</string>
-    <string name="s_officina_sub" formatted="false">Pauses the MG4 Climate replacement for a few days, so the workshop sees the original climate app. Then everything returns automatically.</string>
-    <string name="s_theme_launcher" formatted="false">Follows the MG4 Launcher theme (day and night are chosen in the launcher settings).</string>
-    <string name="s_officina_comune">Shared workshop mode active until %1$s (from MG4 Store): MG4 Climate does not replace the original climate app.</string>
+    <string name="s_theme_launcher" formatted="false">The theme follows MG4 Launcher</string>
+    <string name="o_title" formatted="false">Workshop mode (all MG4 apps)</string>
+    <string name="o_sub" formatted="false">Brings back the original MG apps and stops updates and alerts of all MG4 apps.</string>
+    <string name="o_on">On until %1$s at %2$s</string>
+    <string name="o_activate" formatted="false">Turn on</string>
+    <string name="o_end" formatted="false">End</string>
+    <string name="o_store" formatted="false">Open MG4 Store</string>
+    <string name="o_store_missing" formatted="false">MG4 Store is not installed.</string>
+    <string name="o_confirm_title" formatted="false">Turn on workshop mode for all MG4 apps?</string>
+    <string name="o_confirm_msg" formatted="false">• The original MG apps come back (the climate too).\n• No updates, no what\'s-new windows or alerts.\n• At the end everything goes back by itself; you can end it earlier from here.</string>
+    <string name="o_not_written" formatted="false">Workshop mode could not be turned on from here: use MG4 Store.</string>
     <string name="s_officina_1" formatted="false">1 day</string>
     <string name="s_officina_3" formatted="false">3 days</string>
     <string name="s_officina_7" formatted="false">7 days</string>
-    <string name="s_officina_on">Active until %1$s</string>
-    <string name="c_officina_msg">For %1$d days MG4 Climate won\'t replace the original climate app. You can cancel any time from this screen.</string>
     <string name="s_swipe" formatted="false">Close with swipe</string>
     <string name="s_swipe_sub" formatted="false">Swipe vertically on the panel or from the screen edge to return home</string>
     <string name="s_swipe_off" formatted="false">Off</string>
@@ -162,6 +167,8 @@
     <string name="b_uninstall" formatted="false">Uninstall</string>
     <string name="c_uninstall_msg" formatted="false">Uninstall MG4 Climate? The car\'s original climate app stays as it is.</string>
     <string name="a_uninstall_failed">Uninstall failed (%1$s). Uninstall from MG4 Store: open MG4 Store, choose MG4 Climate and press Uninstall.</string>
+    <string name="u_officina" formatted="false">Workshop mode on: updates resume when it ends.</string>
+    <string name="u_skipped">Version %1$s skipped in MG4 Store: it is not offered. The next one will be.</string>
     <string name="a_uninstall_code">code %1$d</string>
     <string name="a_uninstall_noanswer" formatted="false">no answer from the system</string>
     <string name="s_license" formatted="false">License</string>
@@ -209,7 +216,7 @@
     <string name="b_try" formatted="false">Try</string>
     <string name="n_title">What\'s new in version %1$s</string>
     <string name="n_sub" formatted="false">What changes in this version</string>
-    <string name="n_body" formatted="false">The realistic dashboard follows the light and dark theme.\nTemperature arrows always in colour: orange to raise, blue to lower.\nWorkshop mode can be turned on for all apps from MG4 Store.\nThe day and night theme always follows MG4 Launcher.</string>
+    <string name="n_body" formatted="false">The theme follows MG4 Launcher even when it changes while Clima is open.\nOne workshop mode for all MG4 apps, which you can turn on from here.</string>
     <string name="s_joy_conflict" formatted="false">Another app uses the joystick</string>
     <string name="s_joy_conflict_sub">%1$s can take the same steering-wheel keys: turn the joystick off in the other app to use it with MG4 Climate</string>
     <string name="s_proj" formatted="false">Climate during Android Auto and CarPlay</string>

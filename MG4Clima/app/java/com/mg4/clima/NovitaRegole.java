@@ -14,8 +14,14 @@ final class NovitaRegole {
      * Ritorna {@link #MOSTRA}, {@link #VISTA}, {@link #PRIMA} oppure "rimandata: motivo".
      */
     static String decidi(int vista, int codice, boolean primaInstallazione, boolean marcia, boolean chiamata, boolean coperta) {
+        return decidi(vista, codice, primaInstallazione, false, marcia, chiamata, coperta);
+    }
+
+    /** 2.0.3: in officina la finestra si rimanda alla fine. */
+    static String decidi(int vista, int codice, boolean primaInstallazione, boolean officina, boolean marcia, boolean chiamata, boolean coperta) {
         if (primaInstallazione) return PRIMA;
         if (vista >= codice) return VISTA;
+        if (officina) return "rimandata: officina";
         if (marcia) return "rimandata: auto in marcia";
         if (chiamata) return "rimandata: chiamata in corso";
         if (coperta) return "rimandata: telecamera o altra finestra sopra";

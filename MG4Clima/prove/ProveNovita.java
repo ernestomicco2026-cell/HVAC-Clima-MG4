@@ -21,6 +21,8 @@ public class ProveNovita {
         eq("in marcia", "rimandata: auto in marcia", NovitaRegole.decidi(201, 202, false, true, false, false));
         eq("chiamata", "rimandata: chiamata in corso", NovitaRegole.decidi(201, 202, false, false, true, false));
         eq("telecamera sopra", "rimandata: telecamera o altra finestra sopra", NovitaRegole.decidi(201, 202, false, false, false, true));
+        eq("officina", "rimandata: officina", NovitaRegole.decidi(201, 202, false, true, false, false, false));
+        eq("officina ma già vista", NovitaRegole.VISTA, NovitaRegole.decidi(202, 202, false, true, false, false, false));
         eq("già vista anche in marcia", NovitaRegole.VISTA, NovitaRegole.decidi(202, 202, false, true, true, true));
         eq("voci: 4", 4, NovitaRegole.voci("Uno.\nDue.\n\nTre.\n• Quattro.").length);
         eq("voci: punto a mano tolto", "Quattro.", NovitaRegole.voci("• Quattro.")[0]);

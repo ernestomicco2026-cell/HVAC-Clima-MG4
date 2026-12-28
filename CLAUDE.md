@@ -67,6 +67,15 @@ cd MG4Clima && ./build.sh
 - L'APK esce in `MG4Clima/build/MG4Clima-<VERSION_NAME>.apk` (la cartella `build/` è esclusa da git).
   Va copiato in `releases/` solo per una nuova versione, e solo con l'ok di Ernesto.
 
+## Regole comuni con le altre app MG4 (dalla 2.0.3)
+- Tema: se Settings.Global «mg4_tema» vale «giorno» o «notte» decide il launcher (osservatore, cambio subito); vuota o altro
+  valore = scelta di Clima (con un launcher vecchio, che non scrive la chiave, come la 2.0.2). Regole in `TemaRegole`.
+- Officina: c'è solo quella comune, Settings.Global «mg4_officina_fino» (ms UTC come testo; vuota, «0», testo o passata =
+  spenta) e «mg4_officina_da». Clima la accende e la termina dal riquadro «Modalità officina (tutte le app MG4)»; in
+  officina torna il clima originale, niente aggiornamenti, Novità o avvisi. Regole in `OfficinaRegole`.
+- «Salta questa versione» di MG4 Store: Settings.Global «mg4_salta_com.mg4.clima»; gli obbligatori non si saltano (`SaltaRegole`).
+- Prima dello sblocco nessuna lettura della memoria normale (CE): Store usa la memoria protetta; Settings.Global si legge sempre.
+
 ## Licenza
 - Licenza: GNU GPL-3.0 o successive (file `LICENSE`, paragrafo nel README, voce Licenza in Sistema, riga SPDX in cima
   ai file di codice): non toglierli. Il codice sorgente resta pubblico.

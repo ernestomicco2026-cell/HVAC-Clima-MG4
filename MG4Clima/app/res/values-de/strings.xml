@@ -117,21 +117,26 @@
     <string name="b_cancel" formatted="false">Abbrechen</string>
     <string name="c_update" formatted="false">Aktualisierung</string>
     <string name="c_update_msg">MG4 Klima %1$s installieren? Der Bildschirm schließt sich für einige Sekunden.</string>
-    <string name="b_activate" formatted="false">Aktivieren</string>
     <string name="s_verify" formatted="false">Klima-App prüfen</string>
     <string name="s_verify_sub" formatted="false">Eine neue Version der Original-Klima-App ist noch nicht erkannt: Ich teste die Befehle und ersetze die App, wenn sie funktionieren. Auto steht, Klima aus.</string>
     <string name="c_verify_msg" formatted="false">Ich teste die Klimabefehle an der Original-App und ersetze sie bei Erfolg durch MG4 Klima. Dauert etwa zwei Minuten. Der Test stellt alles wieder her.</string>
     <string name="a_verify_ok">Prüfung bestanden: Klima-App %1$s erkannt</string>
     <string name="a_verify_fail">Prüfung für %1$s fehlgeschlagen: Original-App bleibt</string>
     <string name="s_officina" formatted="false">Werkstattmodus</string>
-    <string name="s_officina_sub" formatted="false">Pausiert den Ersatz durch MG4 Klima für einige Tage, damit die Werkstatt die Original-Klima-App sieht. Danach kehrt alles automatisch zurück.</string>
-    <string name="s_theme_launcher" formatted="false">Folgt dem Design von MG4 Launcher (Tag und Nacht werden in den Launcher-Einstellungen gewählt).</string>
-    <string name="s_officina_comune">Gemeinsamer Werkstattmodus aktiv bis %1$s (aus MG4 Store): MG4 Klima ersetzt die Original-Klima-App nicht.</string>
+    <string name="s_theme_launcher" formatted="false">Das Design folgt MG4 Launcher</string>
+    <string name="o_title" formatted="false">Werkstattmodus (alle MG4-Apps)</string>
+    <string name="o_sub" formatted="false">Stellt die originalen MG-Apps wieder her und stoppt Updates und Hinweise aller MG4-Apps.</string>
+    <string name="o_on">Aktiv bis %1$s um %2$s</string>
+    <string name="o_activate" formatted="false">Einschalten</string>
+    <string name="o_end" formatted="false">Beenden</string>
+    <string name="o_store" formatted="false">MG4 Store öffnen</string>
+    <string name="o_store_missing" formatted="false">MG4 Store ist nicht installiert.</string>
+    <string name="o_confirm_title" formatted="false">Werkstattmodus für alle MG4-Apps einschalten?</string>
+    <string name="o_confirm_msg" formatted="false">• Die originalen MG-Apps kommen zurück (auch die Klimaanlage).\n• Keine Updates, keine Neuigkeiten-Fenster oder Hinweise.\n• Am Ende ist alles von selbst wieder wie vorher; hier kannst du früher beenden.</string>
+    <string name="o_not_written" formatted="false">Der Werkstattmodus konnte hier nicht eingeschaltet werden: nutze MG4 Store.</string>
     <string name="s_officina_1" formatted="false">1 Tag</string>
     <string name="s_officina_3" formatted="false">3 Tage</string>
     <string name="s_officina_7" formatted="false">7 Tage</string>
-    <string name="s_officina_on">Aktiv bis %1$s</string>
-    <string name="c_officina_msg">Für %1$d Tage ersetzt MG4 Klima die Original-Klima-App nicht. Du kannst jederzeit auf diesem Bildschirm abbrechen.</string>
     <string name="s_swipe" formatted="false">Mit Wischgeste schließen</string>
     <string name="s_swipe_sub" formatted="false">Senkrecht auf dem Feld oder vom Bildschirmrand wischen, um zum Startbildschirm zu gelangen</string>
     <string name="s_swipe_off" formatted="false">Aus</string>
@@ -162,6 +167,8 @@
     <string name="b_uninstall" formatted="false">Deinstallieren</string>
     <string name="c_uninstall_msg" formatted="false">MG4 Klima deinstallieren? Die Original-Klima-App des Autos bleibt unverändert.</string>
     <string name="a_uninstall_failed">Deinstallation fehlgeschlagen (%1$s). Über MG4 Store deinstallieren: MG4 Store öffnen, MG4 Klima wählen und Deinstallieren drücken.</string>
+    <string name="u_officina" formatted="false">Werkstattmodus aktiv: Updates laufen danach weiter.</string>
+    <string name="u_skipped">Version %1$s in MG4 Store übersprungen: wird nicht angeboten. Die nächste schon.</string>
     <string name="a_uninstall_code">Code %1$d</string>
     <string name="a_uninstall_noanswer" formatted="false">keine Antwort vom System</string>
     <string name="s_license" formatted="false">Lizenz</string>
@@ -209,7 +216,7 @@
     <string name="b_try" formatted="false">Testen</string>
     <string name="n_title">Neu in Version %1$s</string>
     <string name="n_sub" formatted="false">Was sich in dieser Version ändert</string>
-    <string name="n_body" formatted="false">Das realistische Armaturenbrett folgt dem hellen und dunklen Design.\nTemperaturpfeile immer farbig: orange zum Erhöhen, blau zum Senken.\nDer Werkstattmodus lässt sich für alle Apps über MG4 Store einschalten.\nDas Tag- und Nachtdesign folgt immer MG4 Launcher.</string>
+    <string name="n_body" formatted="false">Das Design folgt MG4 Launcher auch, wenn es sich bei geöffnetem Klima ändert.\nEin Werkstattmodus für alle MG4-Apps, hier einschaltbar.</string>
     <string name="s_joy_conflict" formatted="false">Eine andere App nutzt den Joystick</string>
     <string name="s_joy_conflict_sub">%1$s kann dieselben Lenkradtasten übernehmen: schalte den Joystick in der anderen App aus, um ihn mit MG4 Klima zu nutzen</string>
     <string name="s_proj" formatted="false">Klima während Android Auto und CarPlay</string>

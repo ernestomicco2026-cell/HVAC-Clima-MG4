@@ -428,7 +428,7 @@ public final class ClimaActivity extends Activity {
                 }), false);
         // 1.4.6 (issue #13): tema Automatico (come il launcher MG4 / il sistema) / Chiaro / Scuro
         // 2.0.2: con MG4 Launcher il tema lo decide il launcher: qui solo una riga che lo dice (la scelta resta salvata)
-        if (Tema.launcherPresente(this))
+        if (Tema.seguoLauncher(this))   // 2.0.3: chiave mg4_tema (o launcher vecchio): una riga sola, la scelta resta salvata
             s.row(c0, L.s(R.string.s_theme), L.s(R.string.s_theme_launcher), null, false);
         else s.row(c0, L.s(R.string.s_theme), L.s(R.string.s_theme_sub),
                 s.choices(new String[]{L.s(R.string.s_theme_auto), L.s(R.string.s_theme_light), L.s(R.string.s_theme_dark)},
@@ -586,9 +586,14 @@ public final class ClimaActivity extends Activity {
         Updater up = Updater.get(this);
         Updater.Release rel = up.last() != null ? up.last() : Remote.latest();   // 1.4.2: anche dal controllo automatico
         String ut = up.lastText().isEmpty() ? L.f(R.string.s_installed, BuildInfo.version(this)) : up.lastText();
-        if (rel != null && rel.newer && !rel.notes.isEmpty() && !up.busy()) ut += "\n" + rel.notes;
+        // 2.0.3: versione saltata in MG4 Store (chiave riletta adesso; un obbligatorio non si salta) e officina
+        boolean saltata = rel != null && rel.newer && Updater.saltataOra(this, rel);
+        boolean inOfficina = Officina.attiva(this);
+        if (rel != null && rel.newer && inOfficina && !up.busy()) ut = L.s(R.string.u_officina);
+        else if (saltata && !up.busy()) ut = L.f(R.string.u_skipped, rel.version);
+        else if (rel != null && rel.newer && !rel.notes.isEmpty() && !up.busy()) ut += "\n" + rel.notes;
         View ub = up.busy() ? s.busyButton("…")
-                : rel != null && rel.newer ? s.primary(L.s(R.string.b_update), v -> confirmUpdate(rel))
+                : rel != null && rel.newer && !saltata && !inOfficina ? s.primary(L.s(R.string.b_update), v -> confirmUpdate(rel))
                 : s.button(L.s(R.string.b_check), v -> up.check());
         updText = s.row(c3, L.f(R.string.s_version, BuildInfo.version(this)), ut, ub, false);
         // 1.5.0: regola delle reti (in Wi-Fi da soli, con la connessione dati si chiede prima)
@@ -636,24 +641,6 @@ public final class ClimaActivity extends Activity {
         if (ClimaGuard.hasOriginalApp(this) && !ClimaGuard.originalKnown(this))
             s.row(c5, L.s(R.string.s_verify), L.s(R.string.s_verify_sub), s.button(L.s(AutoTest.resumable(this, "verifica")
                     ? R.string.b_resume : R.string.b_start), v -> confirmVerify()), false);
-        long oUntil = Store.bypassUntil(this);
-        if (Officina.comuneAttiva(this))   // 2.0.2: officina comune di MG4 Store (si toglie dallo Store)
-            s.row(c5, L.s(R.string.s_officina), L.f(R.string.s_officina_comune,
-                    new java.text.SimpleDateFormat("dd/MM", java.util.Locale.US).format(new java.util.Date(Officina.fineComune(this)))),
-                    null, false);
-        if (System.currentTimeMillis() < oUntil) {
-            s.row(c5, L.s(R.string.s_officina), L.f(R.string.s_officina_on,
-                    new java.text.SimpleDateFormat("dd/MM", java.util.Locale.US).format(new java.util.Date(oUntil))),
-                    s.button(L.s(R.string.b_cancel), v -> {
-                        Store.bypass(this, 0);
-                        Store.event(this, "modalità officina annullata");
-                        settings();
-                    }), false);
-        } else {
-            s.row(c5, L.s(R.string.s_officina), L.s(R.string.s_officina_sub),
-                    s.choices(new String[]{L.s(R.string.s_officina_1), L.s(R.string.s_officina_3), L.s(R.string.s_officina_7)}, -1,
-                            i -> confirmOfficina(new int[]{1, 3, 7}[i])), false);
-        }
         s.row(c5, L.s(R.string.s_keys), L.s(R.string.s_keys_sub), s.button(L.s(R.string.b_open), v -> keyTest()), false);
         s.row(c5, L.s(R.string.s_test), L.s(R.string.s_test_sub), s.button(L.s(AutoTest.resumable(this, "test")
                 ? R.string.b_resume : R.string.b_start), v -> confirmTest()), false);
@@ -661,6 +648,8 @@ public final class ClimaActivity extends Activity {
         s.row(c5, L.s(R.string.s_send_diag), L.s(R.string.s_send_diag_sub),
                 s.button(L.s(R.string.b_send), v -> LogSend.send(this, "manuale", r -> h.post(() -> toast(
                         "ok".equals(r) ? L.s(R.string.a_diag_sent) : r)))), true);
+        // 2.0.3: officina comune di tutte le app MG4 (regola comune): accendibile e spegnibile anche da qui
+        officinaCard(s);
         // 1.5.0: Disinstalla in fondo, in una scheda a sé, pulsante ROSSO della palette (Confirm.DANGER del launcher SWI68)
         LinearLayout c6 = s.card();
         s.row(c6, L.s(R.string.s_license), L.s(R.string.s_license_sub), s.button(L.s(R.string.b_open), v -> licenza()), false);   // 2.0.1
@@ -721,6 +710,7 @@ public final class ClimaActivity extends Activity {
         Updater up = Updater.get(this);
         Updater.Ask a = up.question();
         if (a == null || isFinishing() || !resumed || testRunning || askShowing) return;
+        if (Officina.attiva(this)) return;   // 2.0.3: la domanda si rifà dopo l'officina
         if (sheet == null) sheet = new Sheet(this, root, view);
         askShowing = true;
         String msg = L.f(R.string.c_data_msg, Updater.mbText(a.mb()))
@@ -787,15 +777,67 @@ public final class ClimaActivity extends Activity {
                 });
     }
 
-    /** Modalità officina (1.3.0): la sostituzione resta sospesa per N giorni, poi torna da sola. */
+    private static boolean officinaSenzaPermessoScritto;
+
+    /** 2.0.3: giorni scelti per la modalità officina (1, 3 o 7). */
+    private int officinaGiorni = 1;
+
+    /**
+     * 2.0.3: riquadro «Modalità officina (tutte le app MG4)», uguale in tutte le app. Spenta: 1/3/7 giorni e «Attiva»
+     * (con conferma). Attiva: «Attiva fino al … alle …» e «Termina». Senza il permesso di scrivere: solo lo stato e
+     * «Apri MG4 Store», mai un errore in rosso.
+     */
+    private void officinaCard(Sheet s) {
+        s.label(L.s(R.string.o_title));
+        LinearLayout co = s.card();
+        long fine = Officina.fine(this);
+        boolean puo = Officina.puoScrivere(this);
+        View store = s.button(L.s(R.string.o_store), v -> {
+            if (!Officina.apriStore(this)) toast(L.s(R.string.o_store_missing));
+        });
+        if (fine > 0) {
+            String quando = L.f(R.string.o_on, new java.text.SimpleDateFormat("dd/MM", java.util.Locale.US).format(new java.util.Date(fine)),
+                    new java.text.SimpleDateFormat("HH:mm", java.util.Locale.US).format(new java.util.Date(fine)));
+            s.row(co, L.s(R.string.s_officina), quando, puo ? s.button(L.s(R.string.o_end), v -> {
+                if (!Officina.termina(this)) Store.event(this, "officina: Termina non riuscita (chiave non scritta)");
+                settings();
+            }) : store, true);
+            return;
+        }
+        if (!puo) {
+            if (!officinaSenzaPermessoScritto) {   // una riga per avvio, non a ogni ridisegno
+                officinaSenzaPermessoScritto = true;
+                Store.event(this, "officina: Clima non può scrivere la chiave comune (manca WRITE_SECURE_SETTINGS): solo lo stato e «Apri MG4 Store»");
+            }
+            s.row(co, L.s(R.string.s_officina), L.s(R.string.o_sub), store, true);
+            return;
+        }
+        int[] giorni = {1, 3, 7};
+        int sel = officinaGiorni == 7 ? 2 : officinaGiorni == 3 ? 1 : 0;
+        LinearLayout destra = new LinearLayout(this);
+        destra.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        destra.addView(s.choices(new String[]{L.s(R.string.s_officina_1), L.s(R.string.s_officina_3), L.s(R.string.s_officina_7)}, sel,
+                i -> {
+                    officinaGiorni = giorni[i];
+                    settings();
+                }));
+        View attiva = s.primary(L.s(R.string.o_activate), v -> confirmOfficina(officinaGiorni));
+        float dens = getResources().getDisplayMetrics().density;
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, Math.round(60 * dens));   // alto come le scelte
+        lp.leftMargin = Math.round(16 * dens);
+        destra.addView(attiva, lp);
+        s.row(co, L.s(R.string.s_officina), L.s(R.string.o_sub), destra, true);
+    }
+
+    /** 2.0.3: conferma prima di accendere l'officina per tutte le app (modello Confirm del launcher). */
     private void confirmOfficina(int days) {
-        sheet.confirm(L.s(R.string.s_officina), L.f(R.string.c_officina_msg, days),
-                L.s(R.string.b_cancel), L.s(R.string.b_activate), () -> {
-                    sheet.close();
-                    Store.bypass(this, days * 24L * 3600_000L);
-                    Store.event(this, "modalità officina per " + days + " giorni");
-                    toast(L.f(R.string.s_officina_on, new java.text.SimpleDateFormat("dd/MM", java.util.Locale.US)
-                            .format(new java.util.Date(Store.bypassUntil(this)))));
+        long fine = OfficinaRegole.fineTra(days, System.currentTimeMillis());
+        String quando = L.f(R.string.o_on, new java.text.SimpleDateFormat("dd/MM", java.util.Locale.US).format(new java.util.Date(fine)),
+                new java.text.SimpleDateFormat("HH:mm", java.util.Locale.US).format(new java.util.Date(fine)));
+        sheet.confirm(L.s(R.string.o_confirm_title), L.s(R.string.o_confirm_msg) + "\n\n" + quando,
+                L.s(R.string.b_cancel), L.s(R.string.o_activate), () -> {
+                    if (!Officina.scrivi(this, fine)) toast(L.s(R.string.o_not_written));
+                    settings();
                 });
     }
 
@@ -1168,11 +1210,12 @@ public final class ClimaActivity extends Activity {
      */
     private void maybeRemote() {
         if (isFinishing() || !resumed || testRunning || (sheet != null && sheet.showing())) return;
+        if (Officina.attiva(this)) return;   // 2.0.3: in officina nessun avviso (neanche la domanda della rete)
         if (askShowing || Updater.get(this).question() != null) return;   // 1.5.0: prima la domanda della rete
         if (sheet == null) sheet = new Sheet(this, root, view);
         Remote.Notice n = Remote.pending();
         Updater.Release r = Remote.latest();
-        boolean canUpdate = r != null && r.newer && !r.apk.isEmpty();
+        boolean canUpdate = r != null && r.newer && !r.apk.isEmpty() && !Updater.saltataOra(this, r);   // 2.0.3: saltata in MG4 Store
         if (n != null) {
             Remote.shown(this, n);
             Runnable ok = () -> Remote.confirmed(this, n);
@@ -1220,7 +1263,7 @@ public final class ClimaActivity extends Activity {
                     || m == android.media.AudioManager.MODE_RINGTONE;
         } catch (Throwable ignored) {
         }
-        String esito = NovitaRegole.decidi(Store.newsSeen(this), code, false, marcia, chiamata, !hasWindowFocus());
+        String esito = NovitaRegole.decidi(Store.newsSeen(this), code, false, Officina.attiva(this), marcia, chiamata, !hasWindowFocus());
         String[] voci = NovitaRegole.voci(L.s(R.string.n_body));
         String lingua = L.lang() + " (" + L.nameOf(L.lang()) + ")";
         if (!NovitaRegole.MOSTRA.equals(esito)) {

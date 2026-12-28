@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Clima-2.0.2.apk"><img alt="Scarica / Download 2.0.2" src="https://img.shields.io/badge/Scarica%20%2F%20Download-2.0.2-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Clima-2.0.3.apk"><img alt="Scarica / Download 2.0.3" src="https://img.shields.io/badge/Scarica%20%2F%20Download-2.0.3-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -60,10 +60,16 @@
 <sub><b>Sbrinamento rapido acceso</b> · <i>Quick defrost on</i></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/2.0.2-novita-giorno.png" alt="Novità dopo un aggiornamento · What's new after an update" width="100%"><br>
+<td width="50%" valign="top"><img src="docs/2.0.3-novita-giorno.png" alt="Novità dopo un aggiornamento · What's new after an update" width="100%"><br>
 <sub><b>Novità dopo un aggiornamento</b> · <i>What's new after an update</i></sub></td>
-<td width="50%" valign="top"><img src="docs/2.0.2-sistema-notte.png" alt="Impostazioni: Licenza e Disinstalla · Settings: License and Uninstall" width="100%"><br>
-<sub><b>Impostazioni: Licenza e Disinstalla</b> · <i>Settings: License and Uninstall</i></sub></td>
+<td width="50%" valign="top"><img src="docs/2.0.3-officina-spenta-notte.png" alt="Modalità officina per tutte le app MG4 · Workshop mode for all MG4 apps" width="100%"><br>
+<sub><b>Modalità officina per tutte le app MG4</b> · <i>Workshop mode for all MG4 apps</i></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/2.0.3-impostazioni-tema-giorno.png" alt="Il tema segue MG4 Launcher · The theme follows MG4 Launcher" width="100%"><br>
+<sub><b>Il tema segue MG4 Launcher</b> · <i>The theme follows MG4 Launcher</i></sub></td>
+<td width="50%" valign="top"><img src="docs/2.0.3-officina-attiva-notte.png" alt="Officina attiva: Termina · Workshop mode on: End" width="100%"><br>
+<sub><b>Officina attiva: Termina</b> · <i>Workshop mode on: End</i></sub></td>
 </tr>
 </table>
 
@@ -101,7 +107,7 @@ originale funziona come sempre. Usa gli stessi servizi e gli stessi comandi dell
 - **Tutti i comandi**: AUTO con tre intensità, A/C, ECO, direzione dell'aria, ricircolo, parabrezza, lunotto, sedili e volante riscaldati (dove ci sono).
 - **Sbrinamento rapido**: un tasto accende insieme quello che serve, poi rimette tutto com'era.
 - **Android Auto e CarPlay** (opzione): un tocco al centro della barra in alto apre MG4 Clima, e chiudendola torni dov'eri.
-- **Tema giorno/notte**, pulsanti con scritte o solo icone, chiusura automatica facoltativa.
+- **Tema giorno/notte** (con MG4 Launcher lo decide il launcher), pulsanti con scritte o solo icone, chiusura automatica facoltativa.
 - **8 lingue**: italiano, inglese, spagnolo, tedesco, portoghese, francese, turco e polacco.
 
 ### Joystick del volante
@@ -131,7 +137,7 @@ MG4 Clima e premi **Installa**. Da lì arrivano anche gli aggiornamenti.
 **Da computer, con [adb](https://developer.android.com/tools/releases/platform-tools)**
 
 ```bash
-adb install -r -f MG4Clima-2.0.2.apk
+adb install -r -f MG4Clima-2.0.3.apk
 ```
 
 ### Prima verifica
@@ -142,9 +148,10 @@ MG4 Clima sostituisce l'app originale solo dopo aver verificato che su quell'aut
 2. Apri MG4 Clima e conferma la verifica, oppure **Impostazioni → Strumenti → Verifica app clima**.
 3. Dura circa due minuti: prova i comandi e poi rimette tutto com'era. Se l'auto si muove, si ferma.
 
-Finché la verifica non riesce resta l'app originale. Prima di portare l'auto in officina usa la **Modalità officina**
-(Impostazioni → Strumenti): sospende la sostituzione per 1, 3 o 7 giorni. MG4 Clima segue anche la modalità officina
-comune attivata da MG4 Store.
+Finché la verifica non riesce resta l'app originale. Prima di portare l'auto in officina usa la **Modalità officina
+(tutte le app MG4)** in Impostazioni → Strumenti, per 1, 3 o 7 giorni: tornano le app originali MG (anche il clima) e si
+fermano aggiornamenti e avvisi di tutte le app MG4. È la stessa di MG4 Store e delle altre app: si attiva e si termina da
+qualunque di loro.
 
 ### Aggiornamenti
 
@@ -174,17 +181,11 @@ MG4 Clima è e resterà **gratuito**. Se ti è utile puoi lasciare un'offerta **
 
 ### Versioni
 
-#### 2.0.2
+#### 2.0.3
 **Novità**
-- **Tema:** giorno e notte seguono sempre MG4 Launcher, anche a schermata aperta; il cruscotto realistico ha anche la versione chiara.
-- **Frecce della temperatura:** sempre colorate, arancione per alzare e blu per abbassare (tolta la voce nelle impostazioni).
-- **Modalità officina:** segue anche quella comune di MG4 Store.
-- **Novità:** finestra al centro dopo un aggiornamento.
-- **Icone:** nuove icone per aria esterna e ricircolo.
-
-**Correzioni**
-- Disinstallazione che non si concludeva sulla SWI133.
-- Voce Licenza vuota nei controlli.
+- **Tema:** segue MG4 Launcher anche quando cambia mentre Clima è aperto; con il launcher la scelta del tema lascia il posto alla riga «Il tema segue MG4 Launcher».
+- **Modalità officina:** una sola per tutte le app MG4, si attiva e si termina anche da Clima; in officina torna il clima originale. L'officina di Clima già attiva passa da sola in quella comune.
+- **MG4 Store:** la versione saltata con «Salta questa versione» non viene proposta.
 
 Versioni precedenti: [CHANGELOG.md](CHANGELOG.md).
 
@@ -204,7 +205,7 @@ climate works as always. It uses the same car services and the same commands as 
 - **All the controls**: AUTO with three levels, A/C, ECO, air direction, recirculation, windscreen, rear window, heated seats and wheel (where present).
 - **Quick defrost**: one button turns on everything needed, then puts it all back as it was.
 - **Android Auto and CarPlay** (option): a tap in the middle of the top bar opens MG4 Clima, and closing it takes you back.
-- **Day/night theme**, buttons with labels or icons only, optional automatic closing.
+- **Day/night theme** (with MG4 Launcher the launcher decides it), buttons with labels or icons only, optional automatic closing.
 - **8 languages**: Italian, English, Spanish, German, Portuguese, French, Turkish and Polish.
 
 ### Steering-wheel joystick
@@ -234,7 +235,7 @@ MG4 Clima and press **Install**. Updates come from there too.
 **From a computer, with [adb](https://developer.android.com/tools/releases/platform-tools)**
 
 ```bash
-adb install -r -f MG4Clima-2.0.2.apk
+adb install -r -f MG4Clima-2.0.3.apk
 ```
 
 ### First check
@@ -245,9 +246,9 @@ MG4 Clima replaces the original app only after checking that everything works on
 2. Open MG4 Clima and confirm the check, or use **Settings → Tools → Verify climate app**.
 3. It takes about two minutes: it tries the controls, then puts everything back. If the car moves, it stops.
 
-Until the check succeeds the original app stays. Before taking the car to a workshop use **Workshop mode**
-(Settings → Tools): it suspends the replacement for 1, 3 or 7 days. MG4 Clima also follows the shared workshop mode
-turned on from MG4 Store.
+Until the check succeeds the original app stays. Before taking the car to a workshop use **Workshop mode (all MG4
+apps)** in Settings → Tools, for 1, 3 or 7 days: the original MG apps come back (the climate too) and updates and alerts
+of all MG4 apps stop. It is the same one as in MG4 Store and the other apps: it can be turned on and ended from any of them.
 
 ### Updates
 
@@ -277,17 +278,11 @@ even **€2** is a precious help. So are a star on the repository or a bug repor
 
 ### Changelog
 
-#### 2.0.2
+#### 2.0.3
 **New**
-- **Theme:** day and night always follow MG4 Launcher, even with the screen open; the realistic dashboard also has a light version.
-- **Temperature arrows:** always in colour, orange to raise and blue to lower (settings item removed).
-- **Workshop mode:** also follows the shared one from MG4 Store.
-- **What's new:** centred window after an update.
-- **Icons:** new icons for fresh air and recirculation.
-
-**Fixes**
-- Uninstall not completing on SWI133.
-- Empty License item in the checks.
+- **Theme:** follows MG4 Launcher even when it changes while Clima is open; with the launcher the theme choice is replaced by the line “The theme follows MG4 Launcher”.
+- **Workshop mode:** one for all MG4 apps, which can also be turned on and ended from Clima; in workshop mode the original climate app comes back. A Clima workshop mode already on moves to the shared one by itself.
+- **MG4 Store:** a version skipped with “Skip this version” is not offered.
 
 Older versions: [CHANGELOG.md](CHANGELOG.md).
 

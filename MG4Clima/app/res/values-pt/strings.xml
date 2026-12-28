@@ -117,21 +117,26 @@
     <string name="b_cancel" formatted="false">Cancelar</string>
     <string name="c_update" formatted="false">Atualização</string>
     <string name="c_update_msg">Instalar o MG4 Clima %1$s? O ecrã fecha durante alguns segundos.</string>
-    <string name="b_activate" formatted="false">Ativar</string>
     <string name="s_verify" formatted="false">Verificar app de climatização</string>
     <string name="s_verify_sub" formatted="false">Uma nova versão da app de climatização original ainda não é reconhecida: testo os comandos e, se funcionarem, substituo-a. Carro parado e climatização desligada.</string>
     <string name="c_verify_msg" formatted="false">Testo os comandos de climatização na app original e, se funcionarem, substituo-a pelo MG4 Clima. Demora cerca de dois minutos. O teste repõe tudo como estava.</string>
     <string name="a_verify_ok">Verificação concluída: app de climatização %1$s reconhecida</string>
     <string name="a_verify_fail">Verificação falhou para %1$s: mantenho a app original</string>
     <string name="s_officina" formatted="false">Modo oficina</string>
-    <string name="s_officina_sub" formatted="false">Suspende a substituição pelo MG4 Clima durante alguns dias, para a oficina ver a app de climatização original. Depois tudo volta sozinho.</string>
-    <string name="s_theme_launcher" formatted="false">Segue o tema do MG4 Launcher (dia e noite escolhem-se nas definições do launcher).</string>
-    <string name="s_officina_comune">Modo oficina comum ativo até %1$s (do MG4 Store): o MG4 Clima não substitui a app de climatização original.</string>
+    <string name="s_theme_launcher" formatted="false">O tema segue o MG4 Launcher</string>
+    <string name="o_title" formatted="false">Modo oficina (todas as apps MG4)</string>
+    <string name="o_sub" formatted="false">Repõe as apps originais MG e para atualizações e avisos de todas as apps MG4.</string>
+    <string name="o_on">Ativa até %1$s às %2$s</string>
+    <string name="o_activate" formatted="false">Ativar</string>
+    <string name="o_end" formatted="false">Terminar</string>
+    <string name="o_store" formatted="false">Abrir MG4 Store</string>
+    <string name="o_store_missing" formatted="false">O MG4 Store não está instalado.</string>
+    <string name="o_confirm_title" formatted="false">Ativar o modo oficina para todas as apps MG4?</string>
+    <string name="o_confirm_msg" formatted="false">• Voltam as apps originais MG (também a climatização).\n• Nenhuma atualização, nenhuma janela de novidades ou aviso.\n• No fim tudo volta sozinho; podes terminar antes a partir daqui.</string>
+    <string name="o_not_written" formatted="false">Não foi possível ativar o modo oficina a partir daqui: usa o MG4 Store.</string>
     <string name="s_officina_1" formatted="false">1 dia</string>
     <string name="s_officina_3" formatted="false">3 dias</string>
     <string name="s_officina_7" formatted="false">7 dias</string>
-    <string name="s_officina_on">Ativa até %1$s</string>
-    <string name="c_officina_msg">Durante %1$d dias o MG4 Clima não substitui a app de climatização original. Podes cancelar a qualquer momento neste ecrã.</string>
     <string name="s_swipe" formatted="false">Fechar com deslizar</string>
     <string name="s_swipe_sub" formatted="false">Desliza na vertical no painel ou a partir da borda do ecrã para voltar ao início</string>
     <string name="s_swipe_off" formatted="false">Desligado</string>
@@ -162,6 +167,8 @@
     <string name="b_uninstall" formatted="false">Desinstalar</string>
     <string name="c_uninstall_msg" formatted="false">Desinstalar o MG4 Clima? A app de climatização original do carro fica como estava.</string>
     <string name="a_uninstall_failed">Desinstalação falhou (%1$s). Desinstala pelo MG4 Store: abre o MG4 Store, escolhe MG4 Clima e prime Desinstalar.</string>
+    <string name="u_officina" formatted="false">Modo oficina ativo: as atualizações recomeçam no fim.</string>
+    <string name="u_skipped">Versão %1$s ignorada no MG4 Store: não é proposta. A seguinte sim.</string>
     <string name="a_uninstall_code">código %1$d</string>
     <string name="a_uninstall_noanswer" formatted="false">sem resposta do sistema</string>
     <string name="s_license" formatted="false">Licença</string>
@@ -209,7 +216,7 @@
     <string name="b_try" formatted="false">Testar</string>
     <string name="n_title">Novidades da versão %1$s</string>
     <string name="n_sub" formatted="false">O que muda nesta versão</string>
-    <string name="n_body" formatted="false">O tablier realista segue o tema claro e escuro.\nSetas da temperatura sempre coloridas: laranja para subir, azul para descer.\nO modo oficina pode ser ativado para todas as apps a partir do MG4 Store.\nO tema de dia e de noite segue sempre o MG4 Launcher.</string>
+    <string name="n_body" formatted="false">O tema segue o MG4 Launcher mesmo quando muda com o Clima aberto.\nModo oficina único para todas as apps MG4, que se ativa a partir daqui.</string>
     <string name="s_joy_conflict" formatted="false">Outra app usa o joystick</string>
     <string name="s_joy_conflict_sub">%1$s pode ficar com as mesmas teclas do volante: desative o joystick na outra app para o usar com o MG4 Clima</string>
     <string name="s_proj" formatted="false">Clima durante o Android Auto e o CarPlay</string>
