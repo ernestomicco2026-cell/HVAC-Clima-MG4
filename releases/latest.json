@@ -1,9 +1,9 @@
 {
   "MG4Clima": {
-    "version": "2.0.3",
-    "apk": "releases/MG4Clima-2.0.3.apk",
-    "size": 749324,
-    "sha256": "29f512c81819903fc9107dde2c4a075e1c9fc62641afaef897039fb5a4674d34",
-    "notes": "Il tema segue MG4 Launcher anche quando cambia mentre Clima è aperto; modalità officina unica per tutte le app MG4, attivabile da Clima; rispetta «Salta questa versione» di MG4 Store."
+    "version": "2.0.4",
+    "apk": "releases/MG4Clima-2.0.4.apk",
+    "size": 753420,
+    "sha256": "eb4f98fbe58c12a8bfb5001553293eb4e2b8728150a2a6092eaf3cce95fea93d",
+    "notes": "Con Android Auto o CarPlay a tutto schermo un tocco in alto non apre più il clima (issue #22); avvio più sicuro all'accensione dell'auto (nessuna lettura della memoria normale prima dello sblocco)."
   }
 }

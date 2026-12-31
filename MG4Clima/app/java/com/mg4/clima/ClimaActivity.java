@@ -1268,7 +1268,7 @@ public final class ClimaActivity extends Activity {
         String lingua = L.lang() + " (" + L.nameOf(L.lang()) + ")";
         if (!NovitaRegole.MOSTRA.equals(esito)) {
             Verifiche.novita = Verifiche.NA + " " + esito + " · versione " + BuildInfo.version(this) + " · lingua " + lingua
-                    + " · " + voci.length + " voci";
+                    + " · " + voci.length + (voci.length == 1 ? " voce" : " voci");
             if (!esito.equals(ultimoEsitoNovita)) Store.event(this, "verifica.novita: " + Verifiche.novita);
             ultimoEsitoNovita = esito;
             h.removeCallbacks(newsR);
@@ -1278,8 +1278,8 @@ public final class ClimaActivity extends Activity {
         // vista solo quando si chiude (OK o indietro): se la schermata si chiude da sola prima, la si rivede
         Novita.mostra(root, view, L.f(R.string.n_title, BuildInfo.version(this)), L.s(R.string.n_sub), voci, L.s(R.string.b_ok),
                 () -> Store.setNewsSeen(this, code));
-        Verifiche.novita = (voci.length >= 2 && voci.length <= 5 ? Verifiche.OK : Verifiche.KO) + " mostrata al centro · versione "
-                + BuildInfo.version(this) + " · lingua " + lingua + " · " + voci.length + " voci · tema " + (view.isDayTheme() ? "giorno" : "notte");
+        Verifiche.novita = (voci.length >= 1 && voci.length <= 5 ? Verifiche.OK : Verifiche.KO) + " mostrata al centro · versione "
+                + BuildInfo.version(this) + " · lingua " + lingua + " · " + voci.length + (voci.length == 1 ? " voce" : " voci") + " · tema " + (view.isDayTheme() ? "giorno" : "notte");
         Store.event(this, "novità della " + BuildInfo.version(this) + " mostrate");
         Store.event(this, "verifica.novita: " + Verifiche.novita);
     }

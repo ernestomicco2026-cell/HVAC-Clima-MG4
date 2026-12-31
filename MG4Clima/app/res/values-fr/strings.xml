@@ -216,7 +216,7 @@
     <string name="b_try" formatted="false">Tester</string>
     <string name="n_title">Nouveautés de la version %1$s</string>
     <string name="n_sub" formatted="false">Ce qui change dans cette version</string>
-    <string name="n_body" formatted="false">Le thème suit MG4 Launcher même quand il change pendant que Climat est ouvert.\nUn seul mode atelier pour toutes les applis MG4, activable d\'ici.</string>
+    <string name="n_body" formatted="false">Avec Android Auto ou CarPlay en plein écran, un appui en haut n\'ouvre plus la climatisation.</string>
     <string name="s_joy_conflict" formatted="false">Une autre appli utilise le joystick</string>
     <string name="s_joy_conflict_sub">%1$s peut prendre les mêmes touches du volant : désactive le joystick dans l\'autre appli pour l\'utiliser avec MG4 Climat</string>
     <string name="s_proj" formatted="false">Climat pendant Android Auto et CarPlay</string>

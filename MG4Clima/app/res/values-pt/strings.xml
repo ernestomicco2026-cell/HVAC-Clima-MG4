@@ -216,7 +216,7 @@
     <string name="b_try" formatted="false">Testar</string>
     <string name="n_title">Novidades da versão %1$s</string>
     <string name="n_sub" formatted="false">O que muda nesta versão</string>
-    <string name="n_body" formatted="false">O tema segue o MG4 Launcher mesmo quando muda com o Clima aberto.\nModo oficina único para todas as apps MG4, que se ativa a partir daqui.</string>
+    <string name="n_body" formatted="false">Com o Android Auto ou o CarPlay em ecrã inteiro, um toque em cima já não abre o clima.</string>
     <string name="s_joy_conflict" formatted="false">Outra app usa o joystick</string>
     <string name="s_joy_conflict_sub">%1$s pode ficar com as mesmas teclas do volante: desative o joystick na outra app para o usar com o MG4 Clima</string>
     <string name="s_proj" formatted="false">Clima durante o Android Auto e o CarPlay</string>

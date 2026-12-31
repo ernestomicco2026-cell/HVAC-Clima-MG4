@@ -255,6 +255,9 @@ public final class HomeRescue extends BroadcastReceiver {
     private static void log(Context c, String line) {
         Log.i(TAG, line);
         try {
+            // MG4 Clima 2.0.4: preferenze nella memoria normale, solo dopo lo sblocco (regola comune)
+            android.os.UserManager um = (android.os.UserManager) c.getSystemService(Context.USER_SERVICE);
+            if (um != null && !um.isUserUnlocked()) throw new IllegalStateException("utente bloccato");
             SharedPreferences sp = c.getSharedPreferences("mg4homerescue", Context.MODE_PRIVATE);
             String at = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(new Date());
             sp.edit().putString("ultimo", at + " " + line).apply();

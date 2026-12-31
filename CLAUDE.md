@@ -76,6 +76,21 @@ cd MG4Clima && ./build.sh
 - «Salta questa versione» di MG4 Store: Settings.Global «mg4_salta_com.mg4.clima»; gli obbligatori non si saltano (`SaltaRegole`).
 - Prima dello sblocco nessuna lettura della memoria normale (CE): Store usa la memoria protetta; Settings.Global si legge sempre.
 
+## Avvio prima dello sblocco (regola comune, dalla 2.0.4)
+- Ogni accesso alla memoria normale (preferenze di sempre, getFilesDir, getCacheDir, memoria esterna, database) passa da
+  `Sblocco.ce(contesto, "cosa")`; i lavori che la usano si registrano con `Sblocco.dopo(contesto, "nome", lavoro)` e partono
+  una volta sola allo sblocco (ACTION_USER_UNLOCKED). Regole e conti in `AvvioRegole` (prove in `prove/ProveAvvio.java`).
+- Punti che partono prima dello sblocco: BootReceiver, ClimaGuard (servizio di accessibilità), ProjectionZone, AttesaWifi,
+  HomeRescue, ClimaActivity (l'applicazione è directBootAware). Nuovo codice in questi punti: solo memoria protetta o
+  Settings.Global, il resto con `Sblocco`.
+- Log: riga `clima.avvio: utente sbloccato …` (una per accensione) e `verifica.avvioBloccato`.
+- Al banco `Versione204Test.Guardia` segna ogni accesso alla memoria normale con l'utente bloccato: deve restare vuoto.
+
+## Zona della barra (dalla 2.0.4, issue #22)
+- La zona sopra la barra serve solo se la barra SAIC si vede: decide `ZonaBarra` (elenco delle finestre, poi il segnale
+  SYSTEM_UI_FLAG_FULLSCREEN della vista di controllo 1×1; se nessuno dei due funziona, zona come prima e riga nel log).
+- Log `clima.proiezione: zona tolta / rimessa …` e `verifica.zonaBarra` (tocchi con la barra nascosta: devono essere 0).
+
 ## Licenza
 - Licenza: GNU GPL-3.0 o successive (file `LICENSE`, paragrafo nel README, voce Licenza in Sistema, riga SPDX in cima
   ai file di codice): non toglierli. Il codice sorgente resta pubblico.

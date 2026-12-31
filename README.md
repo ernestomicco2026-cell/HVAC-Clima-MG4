@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Clima-2.0.3.apk"><img alt="Scarica / Download 2.0.3" src="https://img.shields.io/badge/Scarica%20%2F%20Download-2.0.3-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Clima-2.0.4.apk"><img alt="Scarica / Download 2.0.4" src="https://img.shields.io/badge/Scarica%20%2F%20Download-2.0.4-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -60,7 +60,7 @@
 <sub><b>Sbrinamento rapido acceso</b> · <i>Quick defrost on</i></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/2.0.3-novita-giorno.png" alt="Novità dopo un aggiornamento · What's new after an update" width="100%"><br>
+<td width="50%" valign="top"><img src="docs/2.0.4-novita-giorno.png" alt="Novità dopo un aggiornamento · What's new after an update" width="100%"><br>
 <sub><b>Novità dopo un aggiornamento</b> · <i>What's new after an update</i></sub></td>
 <td width="50%" valign="top"><img src="docs/2.0.3-officina-spenta-notte.png" alt="Modalità officina per tutte le app MG4 · Workshop mode for all MG4 apps" width="100%"><br>
 <sub><b>Modalità officina per tutte le app MG4</b> · <i>Workshop mode for all MG4 apps</i></sub></td>
@@ -106,7 +106,7 @@ originale funziona come sempre. Usa gli stessi servizi e gli stessi comandi dell
 - **Temperatura, ventola e accensione** dal lato del guidatore o dalla parte che scegli. Con la guida a destra la schermata si specchia e i sedili si invertono da soli.
 - **Tutti i comandi**: AUTO con tre intensità, A/C, ECO, direzione dell'aria, ricircolo, parabrezza, lunotto, sedili e volante riscaldati (dove ci sono).
 - **Sbrinamento rapido**: un tasto accende insieme quello che serve, poi rimette tutto com'era.
-- **Android Auto e CarPlay** (opzione): un tocco al centro della barra in alto apre MG4 Clima, e chiudendola torni dov'eri.
+- **Android Auto e CarPlay** (opzione): un tocco al centro della barra in alto apre MG4 Clima, e chiudendola torni dov'eri. Con la proiezione a tutto schermo la barra non c'è e i tocchi in alto restano ad Android Auto o CarPlay.
 - **Tema giorno/notte** (con MG4 Launcher lo decide il launcher), pulsanti con scritte o solo icone, chiusura automatica facoltativa.
 - **8 lingue**: italiano, inglese, spagnolo, tedesco, portoghese, francese, turco e polacco.
 
@@ -137,7 +137,7 @@ MG4 Clima e premi **Installa**. Da lì arrivano anche gli aggiornamenti.
 **Da computer, con [adb](https://developer.android.com/tools/releases/platform-tools)**
 
 ```bash
-adb install -r -f MG4Clima-2.0.3.apk
+adb install -r -f MG4Clima-2.0.4.apk
 ```
 
 ### Prima verifica
@@ -181,11 +181,10 @@ MG4 Clima è e resterà **gratuito**. Se ti è utile puoi lasciare un'offerta **
 
 ### Versioni
 
-#### 2.0.3
-**Novità**
-- **Tema:** segue MG4 Launcher anche quando cambia mentre Clima è aperto; con il launcher la scelta del tema lascia il posto alla riga «Il tema segue MG4 Launcher».
-- **Modalità officina:** una sola per tutte le app MG4, si attiva e si termina anche da Clima; in officina torna il clima originale. L'officina di Clima già attiva passa da sola in quella comune.
-- **MG4 Store:** la versione saltata con «Salta questa versione» non viene proposta.
+#### 2.0.4
+**Correzioni**
+- **Android Auto e CarPlay a tutto schermo** ([issue #22](https://github.com/ernestomicco2026-cell/HVAC-Clima-MG4/issues/22)): quando la barra SAIC in alto non si vede (per esempio con MG4 Link), la zona invisibile che apre MG4 Clima si toglie e i tocchi arrivano ad Android Auto o CarPlay. Quando la barra torna, torna anche la zona.
+- **Accensione dell'auto:** prima dello sblocco del sistema MG4 Clima non legge più le impostazioni e i file della memoria normale; aggiornamenti e controlli partono subito dopo lo sblocco.
 
 Versioni precedenti: [CHANGELOG.md](CHANGELOG.md).
 
@@ -204,7 +203,7 @@ climate works as always. It uses the same car services and the same commands as 
 - **Temperature, fan and power** on the driver's side or on the side you choose. With right-hand drive the screen is mirrored and the seats are swapped automatically.
 - **All the controls**: AUTO with three levels, A/C, ECO, air direction, recirculation, windscreen, rear window, heated seats and wheel (where present).
 - **Quick defrost**: one button turns on everything needed, then puts it all back as it was.
-- **Android Auto and CarPlay** (option): a tap in the middle of the top bar opens MG4 Clima, and closing it takes you back.
+- **Android Auto and CarPlay** (option): a tap in the middle of the top bar opens MG4 Clima, and closing it takes you back. With projection in full screen the bar is gone and taps at the top stay with Android Auto or CarPlay.
 - **Day/night theme** (with MG4 Launcher the launcher decides it), buttons with labels or icons only, optional automatic closing.
 - **8 languages**: Italian, English, Spanish, German, Portuguese, French, Turkish and Polish.
 
@@ -235,7 +234,7 @@ MG4 Clima and press **Install**. Updates come from there too.
 **From a computer, with [adb](https://developer.android.com/tools/releases/platform-tools)**
 
 ```bash
-adb install -r -f MG4Clima-2.0.3.apk
+adb install -r -f MG4Clima-2.0.4.apk
 ```
 
 ### First check
@@ -278,11 +277,10 @@ even **€2** is a precious help. So are a star on the repository or a bug repor
 
 ### Changelog
 
-#### 2.0.3
-**New**
-- **Theme:** follows MG4 Launcher even when it changes while Clima is open; with the launcher the theme choice is replaced by the line “The theme follows MG4 Launcher”.
-- **Workshop mode:** one for all MG4 apps, which can also be turned on and ended from Clima; in workshop mode the original climate app comes back. A Clima workshop mode already on moves to the shared one by itself.
-- **MG4 Store:** a version skipped with “Skip this version” is not offered.
+#### 2.0.4
+**Fixes**
+- **Android Auto and CarPlay in full screen** ([issue #22](https://github.com/ernestomicco2026-cell/HVAC-Clima-MG4/issues/22)): when the SAIC bar at the top is not visible (for example with MG4 Link), the invisible area that opens MG4 Clima is removed and taps reach Android Auto or CarPlay. When the bar comes back, so does the area.
+- **Car start-up:** before the system is unlocked MG4 Clima no longer reads settings and files from normal storage; updates and checks start right after the unlock.
 
 Older versions: [CHANGELOG.md](CHANGELOG.md).
 

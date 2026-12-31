@@ -5,6 +5,12 @@ The latest version is in the [README](README.md#changelog). Versions up to 1.5.4
 
 ## Italiano
 
+### 2.0.3
+**Novità**
+- **Tema:** segue MG4 Launcher anche quando cambia mentre Clima è aperto; con il launcher la scelta del tema lascia il posto alla riga «Il tema segue MG4 Launcher».
+- **Modalità officina:** una sola per tutte le app MG4, si attiva e si termina anche da Clima; in officina torna il clima originale. L'officina di Clima già attiva passa da sola in quella comune.
+- **MG4 Store:** la versione saltata con «Salta questa versione» non viene proposta.
+
 ### 2.0.2
 **Novità**
 - **Tema:** giorno e notte seguono sempre MG4 Launcher, anche a schermata aperta; il cruscotto realistico ha anche la versione chiara.
@@ -26,6 +32,12 @@ The latest version is in the [README](README.md#changelog). Versions up to 1.5.4
 - **Tasti del volante e barra in alto:** gestione riscritta. Il funzionamento non cambia.
 
 ## English
+
+### 2.0.3
+**New**
+- **Theme:** follows MG4 Launcher even when it changes while Clima is open; with the launcher the theme choice is replaced by the line “The theme follows MG4 Launcher”.
+- **Workshop mode:** one for all MG4 apps, which can also be turned on and ended from Clima; in workshop mode the original climate app comes back. A Clima workshop mode already on moves to the shared one by itself.
+- **MG4 Store:** a version skipped with “Skip this version” is not offered.
 
 ### 2.0.2
 **New**

@@ -322,6 +322,8 @@ final class Verifiche {
         sb.append("verifica.officina = ").append(Officina.verifica(c)).append('\n');   // 2.0.2
         sb.append("verifica.novita = ").append(novita(c)).append('\n');   // 2.0.2
         sb.append("verifica.barra = ").append(barra).append('\n');   // 2.0.0
+        sb.append("verifica.avvioBloccato = ").append(Sblocco.verifica()).append('\n');   // 2.0.4
+        sb.append("verifica.zonaBarra = ").append(ProjectionZone.verifica(c)).append('\n');   // 2.0.4
         sb.append("verifica.disinstalla = ").append(disinstalla).append('\n');   // 1.5.0
         return sb.toString();
     }

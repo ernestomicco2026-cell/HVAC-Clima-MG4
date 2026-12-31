@@ -183,6 +183,7 @@ final class Updater {
 
     private void start(Release r, String cosa) {
         if (busy || r == null || r.apk.isEmpty()) return;
+        if (!Sblocco.ce(ctx, "aggiornamento")) return;   // 2.0.4: il file è nella memoria normale (cache)
         if (Officina.attiva(ctx)) {   // 2.0.3: in officina niente aggiornamenti (ripartono alla fine)
             Store.event(ctx, "aggiornamenti: rimandato (officina) · " + cosa + " " + r.version);
             return;
@@ -264,6 +265,7 @@ final class Updater {
         bg.post(() -> {
             Ask a = waiting;
             if (a == null || busy) return;
+            if (!Sblocco.ce(ctx, "aggiornamento")) return;   // 2.0.4
             if (!Rete.now(ctx).wifi()) return;
             if (Officina.attiva(ctx)) return;   // 2.0.3: si riprende alla fine dell'officina
             if (!a.cosa.endsWith("obbligatorio") && SaltaRegole.saltata(salto(ctx), a.r.version)) {   // 2.0.3
@@ -307,6 +309,7 @@ final class Updater {
 
     private void run(Ask a, String rete, boolean withOk) {
         Release r = a.r;
+        if (!Sblocco.ce(ctx, "aggiornamento")) return;   // 2.0.4
         busy = true;
         status(L.s(R.string.u_downloading), r, true);
         Rete.downloadStarted(rete, !"wifi".equals(rete) && Store.askOnData(ctx), withOk);

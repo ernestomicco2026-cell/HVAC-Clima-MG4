@@ -153,8 +153,7 @@ public final class ClimaGuard extends AccessibilityService {
         @Override
         public void run() {
             try {
-                android.os.UserManager um = (android.os.UserManager) getSystemService(USER_SERVICE);
-                if (um == null || um.isUserUnlocked()) {
+                if (Sblocco.pronto(ClimaGuard.this)) {   // 2.0.4: regola comune (prima: UserManager qui)
                     if (hvac == null) {
                         hvac = new HvacClient(ClimaGuard.this);
                         // 1.0.2: avviso immediato dal servizio clima (SWI68/SWI133), oltre al controllo periodico
@@ -663,7 +662,9 @@ public final class ClimaGuard extends AccessibilityService {
         final Context app = getApplicationContext();   // 1.4.5: riga clima.homeRescue nel log di Clima
         com.mg4.homerescue.HomeRescue.sink = (k, v) -> Store.event(app, "clima.homeRescue = " + v);
         Ritorno.bind(this);   // 1.4.4: sessione Android Auto / CarPlay (AllGo) per il ritorno alla chiusura
-        Remote.start(this);   // 1.4.2: aggiornamenti e avvisi da remoto (dopo 2 minuti, poi ogni 6 ore)
+        Remote.start(this);   // 1.4.2: aggiornamenti e avvisi da remoto (dopo 2 minuti, poi ogni 6 ore; 2.0.4: dallo sblocco)
+        // 2.0.4: allo sblocco il tema si rilegge subito dalle impostazioni di sempre (prima solo dalla memoria protetta)
+        Sblocco.dopo(this, "tema riletto", () -> Tema.evaluate(app, true));
         ProjectionZone.attach(this);
         if (!panel && !menuReceiverOn) {   // 1.5.2: solo SWI69/SWI132, solo lettura
             try {
@@ -724,6 +725,7 @@ public final class ClimaGuard extends AccessibilityService {
     public void onAccessibilityEvent(AccessibilityEvent e) {
         if (e != null && e.getEventType() == AccessibilityEvent.TYPE_WINDOWS_CHANGED) {
             if (panel) onWindows();
+            if (Store.projectionZone(this)) ProjectionZone.onWindowsChanged(this);   // 2.0.4: barra visibile o no
             return;
         }
         if (e == null || e.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return;

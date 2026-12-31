@@ -216,7 +216,7 @@
     <string name="b_try" formatted="false">Testen</string>
     <string name="n_title">Neu in Version %1$s</string>
     <string name="n_sub" formatted="false">Was sich in dieser Version ändert</string>
-    <string name="n_body" formatted="false">Das Design folgt MG4 Launcher auch, wenn es sich bei geöffnetem Klima ändert.\nEin Werkstattmodus für alle MG4-Apps, hier einschaltbar.</string>
+    <string name="n_body" formatted="false">Bei Android Auto oder CarPlay im Vollbild öffnet ein Tippen oben das Klima nicht mehr.</string>
     <string name="s_joy_conflict" formatted="false">Eine andere App nutzt den Joystick</string>
     <string name="s_joy_conflict_sub">%1$s kann dieselben Lenkradtasten übernehmen: schalte den Joystick in der anderen App aus, um ihn mit MG4 Klima zu nutzen</string>
     <string name="s_proj" formatted="false">Klima während Android Auto und CarPlay</string>

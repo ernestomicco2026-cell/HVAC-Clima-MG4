@@ -772,8 +772,10 @@ public final class Store {
         sb.append(Verifiche.lines(c));   // 1.4.9: controlli automatici (✓ / ✗ / non disponibile)
         sb.append("clima.aperta = ").append(ClimaActivity.apertaText()).append(" · davanti ").append(ClimaGuard.foreground())
                 .append(" · pannello ").append(Pannello.stateText()).append('\n');
-        String hr = com.mg4.homerescue.HomeRescue.last(c);
-        sb.append("clima.homeRescue = ").append(hr == null ? "niente da segnalare" : hr).append('\n');
+        // 2.0.4: HomeRescue tiene l'ultima riga nella memoria normale: prima dello sblocco non si legge
+        boolean ce = Sblocco.ce(c, "homeRescue");
+        String hr = ce ? com.mg4.homerescue.HomeRescue.last(c) : null;
+        sb.append("clima.homeRescue = ").append(!ce ? "non letto prima dello sblocco" : hr == null ? "niente da segnalare" : hr).append('\n');
         sb.append("clima.chiusura = ").append(ritorno).append(" · chiusura automatica ")
                 .append(autoClose(c) == 0 ? "mai" : autoClose(c) + " s").append('\n');
         sb.append("clima.proiezione = ").append(ProjectionZone.stateText(c)).append('\n');
@@ -796,6 +798,7 @@ public final class Store {
 
     private static void write(Context c, boolean log) {
         lastWrite = System.currentTimeMillis();
+        if (!Sblocco.ce(c, "diagnostica")) return;   // 2.0.4: memoria esterna dell'utente, non c'è prima dello sblocco
         try {
             File dir = c.getApplicationContext().getExternalFilesDir(null);
             if (dir == null) return;

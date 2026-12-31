@@ -45,9 +45,16 @@ final class Remote {
         boolean important, updateButton;
     }
 
-    /** Dal servizio, una volta per collegamento: primo controllo dopo 2 minuti, poi ogni 6 ore. */
-    static synchronized void start(Context c) {
+    /**
+     * Dal servizio, una volta per collegamento: primo controllo dopo 2 minuti, poi ogni 6 ore. 2.0.4: i controlli usano
+     * la memoria normale (file dell'aggiornamento): partono allo sblocco dell'utente, una volta sola.
+     */
+    static void start(Context c) {
         final Context ctx = c.getApplicationContext();
+        Sblocco.dopo(ctx, "controllo aggiornamenti", () -> avvia(ctx));
+    }
+
+    private static synchronized void avvia(final Context ctx) {
         if (bg != null) return;
         HandlerThread t = new HandlerThread("mg4-clima-remote");
         t.start();

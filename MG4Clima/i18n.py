@@ -290,14 +290,14 @@ S = {
     "n_sub": ("Cosa cambia in questa versione", "What changes in this version", "Qué cambia en esta versión", "Was sich in dieser Version ändert", "O que muda nesta versão", "Ce qui change dans cette version", "Bu sürümde neler değişiyor", "Co się zmienia w tej wersji"),
     # una voce per riga (2-5 voci brevi, niente dettagli tecnici): i punti li disegna la finestra
     "n_body": (
-        "Il tema segue MG4 Launcher anche quando cambia mentre Clima è aperto.\nModalità officina unica per tutte le app MG4, attivabile da qui.",
-        "The theme follows MG4 Launcher even when it changes while Clima is open.\nOne workshop mode for all MG4 apps, which you can turn on from here.",
-        "El tema sigue a MG4 Launcher también cuando cambia con Clima abierta.\nUn único modo taller para todas las apps MG4, que se activa desde aquí.",
-        "Das Design folgt MG4 Launcher auch, wenn es sich bei geöffnetem Klima ändert.\nEin Werkstattmodus für alle MG4-Apps, hier einschaltbar.",
-        "O tema segue o MG4 Launcher mesmo quando muda com o Clima aberto.\nModo oficina único para todas as apps MG4, que se ativa a partir daqui.",
-        "Le thème suit MG4 Launcher même quand il change pendant que Climat est ouvert.\nUn seul mode atelier pour toutes les applis MG4, activable d'ici.",
-        "Tema, Klima açıkken değişse bile MG4 Launcher'ı izler.\nTüm MG4 uygulamaları için tek atölye modu, buradan açılabilir.",
-        "Motyw podąża za MG4 Launcher także wtedy, gdy zmienia się przy otwartej Klimatyzacji.\nJeden tryb warsztatowy dla wszystkich aplikacji MG4, włączany stąd."),
+        "Con Android Auto o CarPlay a tutto schermo, un tocco in alto non apre più il clima.",
+        "With Android Auto or CarPlay in full screen, a tap at the top no longer opens the climate app.",
+        "Con Android Auto o CarPlay a pantalla completa, un toque arriba ya no abre el clima.",
+        "Bei Android Auto oder CarPlay im Vollbild öffnet ein Tippen oben das Klima nicht mehr.",
+        "Com o Android Auto ou o CarPlay em ecrã inteiro, um toque em cima já não abre o clima.",
+        "Avec Android Auto ou CarPlay en plein écran, un appui en haut n'ouvre plus la climatisation.",
+        "Android Auto veya CarPlay tam ekrandayken üste dokunmak artık klimayı açmıyor.",
+        "Przy Android Auto lub CarPlay na pełnym ekranie dotknięcie u góry nie otwiera już klimatyzacji."),
 
     "s_joy_conflict": ("Un'altra app usa il joystick", "Another app uses the joystick", "Otra app usa el joystick", "Eine andere App nutzt den Joystick", "Outra app usa o joystick", "Une autre appli utilise le joystick", "Başka bir uygulama joysticki kullanıyor", "Inna aplikacja używa joysticka"),
     "s_joy_conflict_sub": ("%1$s può prendere gli stessi tasti del volante: disattiva il joystick nell'altra app per usarlo con MG4 Clima", "%1$s can take the same steering-wheel keys: turn the joystick off in the other app to use it with MG4 Climate", "%1$s puede tomar las mismas teclas del volante: desactiva el joystick en la otra app para usarlo con MG4 Clima", "%1$s kann dieselben Lenkradtasten übernehmen: schalte den Joystick in der anderen App aus, um ihn mit MG4 Klima zu nutzen", "%1$s pode ficar com as mesmas teclas do volante: desative o joystick na outra app para o usar com o MG4 Clima", "%1$s peut prendre les mêmes touches du volant : désactive le joystick dans l'autre appli pour l'utiliser avec MG4 Climat", "%1$s aynı direksiyon tuşlarını alabilir: MG4 Klima ile kullanmak için diğer uygulamada joysticki kapat", "%1$s może przejmować te same klawisze kierownicy: wyłącz joystick w drugiej aplikacji, aby używać go z MG4 Klimatyzacją"),

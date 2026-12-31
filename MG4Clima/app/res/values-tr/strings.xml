@@ -216,7 +216,7 @@
     <string name="b_try" formatted="false">Dene</string>
     <string name="n_title">%1$s sürümündeki yenilikler</string>
     <string name="n_sub" formatted="false">Bu sürümde neler değişiyor</string>
-    <string name="n_body" formatted="false">Tema, Klima açıkken değişse bile MG4 Launcher\'ı izler.\nTüm MG4 uygulamaları için tek atölye modu, buradan açılabilir.</string>
+    <string name="n_body" formatted="false">Android Auto veya CarPlay tam ekrandayken üste dokunmak artık klimayı açmıyor.</string>
     <string name="s_joy_conflict" formatted="false">Başka bir uygulama joysticki kullanıyor</string>
     <string name="s_joy_conflict_sub">%1$s aynı direksiyon tuşlarını alabilir: MG4 Klima ile kullanmak için diğer uygulamada joysticki kapat</string>
     <string name="s_proj" formatted="false">Android Auto ve CarPlay sırasında klima</string>

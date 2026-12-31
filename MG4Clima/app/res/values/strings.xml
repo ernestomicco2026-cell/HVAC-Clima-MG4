@@ -216,7 +216,7 @@
     <string name="b_try" formatted="false">Try</string>
     <string name="n_title">What\'s new in version %1$s</string>
     <string name="n_sub" formatted="false">What changes in this version</string>
-    <string name="n_body" formatted="false">The theme follows MG4 Launcher even when it changes while Clima is open.\nOne workshop mode for all MG4 apps, which you can turn on from here.</string>
+    <string name="n_body" formatted="false">With Android Auto or CarPlay in full screen, a tap at the top no longer opens the climate app.</string>
     <string name="s_joy_conflict" formatted="false">Another app uses the joystick</string>
     <string name="s_joy_conflict_sub">%1$s can take the same steering-wheel keys: turn the joystick off in the other app to use it with MG4 Climate</string>
     <string name="s_proj" formatted="false">Climate during Android Auto and CarPlay</string>

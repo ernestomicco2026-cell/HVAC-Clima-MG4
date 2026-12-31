@@ -85,6 +85,7 @@ final class Tema {
         h.post(() -> Store.event(app, riga));
     }
 
+    /** Memoria normale: solo dopo lo sblocco (chi la chiama controlla prima {@link #unlocked}). */
     private static SharedPreferences sp(Context c) {
         return c.getSharedPreferences("mg4clima_tema2", Context.MODE_PRIVATE);
     }
@@ -172,14 +173,9 @@ final class Tema {
 
     private static boolean unlocked(Context c) {
         if (sbloccato) return true;
-        try {
-            android.os.UserManager um = (android.os.UserManager) c.getSystemService(Context.USER_SERVICE);
-            boolean u = um == null || um.isUserUnlocked();
-            if (u) sbloccato = true;
-            return u;
-        } catch (Throwable e) {
-            return true;   // ripiego: come nella 1.5.0
-        }
+        boolean u = Sblocco.pronto(c);   // 2.0.4: regola comune, conti in verifica.avvioBloccato
+        if (u) sbloccato = true;
+        return u;
     }
 
     /**
